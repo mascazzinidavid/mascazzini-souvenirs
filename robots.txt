@@ -1,7 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /server.py
-Disallow: /test_store.py
-Disallow: /LEEME.md
-Disallow: /catalogo-inicial.csv
 Sitemap: https://mascazzinisouvenirs.onrender.com/sitemap.xml
