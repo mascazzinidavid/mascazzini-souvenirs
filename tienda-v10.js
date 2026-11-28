@@ -81,3 +81,29 @@ let foot=document.querySelector('.foot-grid');if(foot){let d=document.createElem
 linkify();const observer10=new MutationObserver(()=>{observer10.disconnect();linkify();observer10.observe(document.body,{childList:true,subtree:true})});observer10.observe(document.body,{childList:true,subtree:true});
 // The updated service worker uses network-first navigation, preserving offline pages previously visited.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// V1.0.1 — navigation shared by every independent route.
+(function(){
+ const links=[['index.html','Inicio'],['catalogo.html','Catálogo'],['colecciones.html','Colecciones'],['navidad.html','Navidad'],['egresados.html','Egresados'],['mayoristas.html','Mayoristas'],['personalizar.html','Personalizar'],['eventos.html','Eventos']];
+ const file=location.pathname.split('/').pop()||'index.html';
+ let current=file;
+ if(['souvenirs-por-mayor.html','proveedores-cotillones.html','club.html'].includes(file)) current='mayoristas.html';
+ else if(file==='souvenirs-personalizados.html') current='personalizar.html';
+ else if(['arboles-de-navidad.html','colgantes-navidenos.html','pesebres.html'].includes(file))current='navidad.html';
+ else if(isCatalog&&!links.some(x=>x[0]===file)&&!ROUTE.favorites)current=ROUTE.collection?'colecciones.html':'catalogo.html';
+ else if(isProduct){const item=bySku.get(params.get('sku')||'');current=item&&['Navidad','Egresados'].includes(item.collection)?collectionPath(item.collection):'catalogo.html'}
+ for(const selector of ['.nav','.mobile-nav']){
+  const n=document.querySelector(selector);if(!n)continue;
+  const mega=selector==='.nav'?n.querySelector('button'):null;
+  n.replaceChildren();
+  for(const [url,label] of links){
+   // Desktop retains the existing functional megamenu; a direct collection page is available on mobile.
+   const a=mega&&url==='colecciones.html'?mega:document.createElement('a');
+   if(a===mega){a.textContent='Colecciones ▾';a.setAttribute('aria-controls','v9mega');a.setAttribute('aria-label','Explorar colecciones')}
+   else{a.href=url;a.textContent=label}
+   if(url===current){a.classList.add('nav-current');if(a!==mega)a.setAttribute('aria-current',file===url?'page':'location')}
+   n.append(a);
+  }
+ }
+ const bottom=document.querySelector('.v07-mobile');if(bottom){const selected=file==='favoritos.html'?'#mobilefav':file==='bolsa.html'?'#mobilebag':file==='index.html'?'a':(isCatalog||isProduct)?'#mobilecatalog':null;if(selected)bottom.querySelector(selected)?.classList.add('nav-current')}
+})();
