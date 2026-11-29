@@ -85,7 +85,7 @@ let mobile=document.querySelector('.mobile-nav');if(mobile){let a=document.creat
 let foot=document.querySelector('.foot-grid');if(foot){let d=document.createElement('div');d.innerHTML='<strong>Herramientas</strong><a href="personalizar.html">Personalizador</a><a href="eventos.html">Combos y eventos</a><a href="club.html">Club Mascazzini</a><a href="asistente.html">Guía de compra</a><a href="seguimiento.html">Información de pedidos</a><a href="nosotros.html">Nosotros</a>';foot.append(d)}
 linkify();const observer10=new MutationObserver(()=>{observer10.disconnect();linkify();observer10.observe(document.body,{childList:true,subtree:true})});observer10.observe(document.body,{childList:true,subtree:true});
 // The updated service worker uses network-first navigation, preserving offline pages previously visited.
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.scope.startsWith(location.origin+'/')).map(r=>r.unregister()))).catch(()=>{});if('caches' in window)caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mascazzini-')).map(k=>caches.delete(k)))).catch(()=>{});}
 
 // V1.0.1 — navigation shared by every independent route.
 (function(){
