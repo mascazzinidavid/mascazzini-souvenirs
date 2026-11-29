@@ -1,5 +1,9 @@
 (()=>{'use strict';
 const dlg=document.querySelector('.ux-menu-dialog');if(!dlg||dlg.classList.contains('ms-menu-premium'))return;
+// Canonical navigation: independent of older category lists or cached data.
+const entries=[['Souvenirs','souvenirs'],['Centros de mesa','centros-de-mesa'],['Navidad','navidad'],['Egresados','egresados'],['Bandejas','bandejas'],['Bomboneras','bomboneras'],['Cajas de té','cajas-de-te'],['Cajas infantiles','cajas-infantiles'],['Llaveros','llaveros'],['Maceteros','maceteros'],['Porta celulares','porta-celulares'],['Portarretratos','portarretratos'],['Portavelas','portavelas'],['Servilleteros','servilleteros']];
+const grid=dlg.querySelector('.ux-menu-links');if(grid){grid.replaceChildren(...entries.map(([label,slug])=>{const a=document.createElement('a');a.href=slug+'.html';a.textContent=label;return a;}));}
+dlg.dataset.menuVersion='1008';
 const icons={
 'Souvenirs':'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C5 8 4 2 8 3c2 0 4 5 4 5s2-5 4-5c4-1 3 5-4 5"/>',
 'Centros de mesa':'<path d="M3 12h18c-1 4-4 6-9 6s-8-2-9-6Zm9 6v3m-4 0h8M12 12V5m0 4C6 9 5 4 5 4c5 0 7 3 7 5Zm0 0c6 0 7-5 7-5-5 0-7 3-7 5Z"/>',
