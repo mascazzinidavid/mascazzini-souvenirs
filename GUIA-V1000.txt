@@ -1,0 +1,7 @@
+MASCAZZINI SOUVENIRS V10.0 — Candidata de lanzamiento
+1. Guardá una copia del repositorio y exportá el respaldo JSON del administrador anterior. No publiques el administrador ni respaldos.
+2. Si ya cargaste precios reales, conservá el archivo precios-publicos.js de tu repositorio: el del ZIP es una plantilla vacía.
+3. Subí los archivos de imagenes/ primero, manteniendo su ruta; después los archivos raíz. Si ya existen los mismos nombres, no hace falta volver a subirlos. GitHub web puede limitar las cargas por tanda. Confirmá los cambios en main.
+4. Render debe publicar el nuevo commit. Verificá /catalogo.html, las fotos, el buscador, un presupuesto y Mascazzinito en celular y escritorio antes de difundir el enlace. La actualización de caché puede necesitar recargar o cerrar y abrir la web.
+5. Abrí el nuevo administrador HTML localmente y restaurá tu respaldo si no ves los datos anteriores. Nunca lo subas al repositorio público. Los pedidos se importan manualmente; no hay cobros ni recepción automática ni sincronización privada.
+Todos los productos son de fibrofácil (MDF); no se agregan precios ficticios. La confirmación comercial se realiza con el taller.
