@@ -1,0 +1,33 @@
+MASCAZZINI SOUVENIRS — V11.4.0 CANDIDATA INTERNA
+Cierre de desarrollo. NO es una versión certificada para producción.
+Base: V11.3.0. No se publicó en GitHub, Render ni Firebase. No se contrataron APIs.
+
+CAMBIOS
+- Administración: la lectura inicial ya no migra ni escribe precios de manera automática; se advierte si existen campos comerciales antiguos. La sincronización requiere confirmación expresa.
+- Se limpia la pantalla y la sesión ante un fallo de inicio de sesión, y al cerrar sesión.
+- Portal comercial: antes de enviar una solicitud, se verifica aprobación y se recarga el catálogo; si cambió un precio o desapareció un modelo, se exige revisar la bolsa. Se mantiene la confirmación manual del taller. No es una transacción de venta ni una reserva de stock.
+- Exportación CSV del portal: protección adicional de celdas frente a fórmulas con espacios o controles iniciales.
+- Identificadores de actualización 1140 y rótulo 11.4.0.
+- Borrador de reglas Firestore, guía y herramienta para crear una copia de pruebas sin configuración de producción.
+
+PRIMEROS PASOS (SIN PUBLICAR)
+1. Descomprimir el ZIP en carpeta independiente. Conservar V11.3.0 y el último commit publicado como puntos de retorno.
+2. Para pruebas offline ejecutar: python preparar-staging-v1140.py ../mascazzini-pruebas
+   Iniciar allí: python -m http.server 8080 --bind 127.0.0.1
+   Abrir http://127.0.0.1:8080/ desde el mismo equipo. No enviar WhatsApp reales. El catálogo estático puede verse; el login requiere configurar Firebase de pruebas.
+3. Crear un proyecto Firebase independiente (Auth Email/Password y Firestore). Usar usuarios y registros ficticios. Completar gestion-config.js SOLO en esa copia con los datos del proyecto de pruebas. Nunca reutilizar producción. Revisar cuotas antes de habilitar servicios.
+4. Revisar el borrador firestore-candidata-v1140.rules.txt con las reglas vigentes y el emulador. Reemplazar el marcador UID_ADMIN_DE_PRUEBA solo en pruebas. No copiarlo a producción sin validar. Los datos privados son documentos JSON agregados; las reglas no validan el JSON interno ni permiten separar campos por empleado. No confiar en ocultar botones o en noindex como control de acceso.
+5. Probar la matriz de aceptación incluida. Solo después considerar una publicación autorizada por David, con respaldo privado de datos, commit anterior y reversión comprobable.
+
+GUÍA DE ADMINISTRACIÓN
+- Inicio: prioridades diarias, resumen, notificaciones y panel ejecutivo.
+- Ventas: Productos, Clientes, Pedidos, Comercial y cobranzas, Presupuestos, Flujo de pedidos. Verificar cliente, precio y plazo antes de confirmar. Mayorista 10% desde $100.000; Comunidad 25% desde $250.000 a precio minorista, cuentas aprobadas. No modificar precios sin revisar.
+- Taller: Inventario, Producción, Costos, Agenda, Sobrantes, tiempos y cupos, mantenimiento, calidad. Los tiempos son estimaciones. Confirmar en RDWorks y controlar piezas.
+- Marketing: campañas, catálogos, etiquetas, calendario, objetivos. Las campañas necesitan publicación de configuración; no son descuentos automáticos.
+- Administración: gastos, diagnóstico, configuración y respaldo. Los respaldos locales no incluyen la base completa de Firebase. Exportar por separado los registros privados desde el panel Resumen. No subir respaldos a GitHub ni servirlos desde el sitio público. Guardarlos en lugar protegido. Verificar restauración en prueba.
+
+PENDIENTES REALES
+- Reglas y autenticación reales, pruebas de concurrencia y revocación, pruebas integrales de navegador móvil/escritorio, WhatsApp, restauración y rollback.
+- Roles separados por empleado requieren migrar los datos agregados y verificar reglas del servidor. No se implementan roles ficticios por interfaz.
+- Sincronizar los módulos locales entre dispositivos con control de permisos y conflictos; seguimiento minorista seguro; pagos y envíos integrados si se necesitan (pueden tener comisiones).
+- Auditoría de privacidad, seguridad y rendimiento real. La IA actual es un asistente de reglas y catálogo, no un modelo generativo externo. No se garantiza posicionamiento Google.

@@ -1,0 +1,11 @@
+MASCAZZINI PREMIUM PRO V11.0.3 — DESARROLLO NO PUBLICADO
+Base: V11.0.2. No se modificaron precios ni catálogo, ni reglas o datos de Firebase, GitHub o Render.
+NOVEDADES
+- Asistente y Compra PRO: asesor guiado por ocasión, categoría, texto, cantidad y presupuesto total. Ordena precios minoristas confirmados y distingue modelos a consultar. Agrega cantidades a la bolsa existente. Acceso rápido desde Mascazzinito.
+- Bolsa: simulador de mínimos y ahorro comercial informativo (no concede descuentos ni sustituye el total de la bolsa).
+- Gestión autenticada > Marketing y demanda: generador local de publicidad PNG cuadrada o vertical, dos estilos, titular editable, precio minorista opcional y foto existente. No genera fotos nuevas. Consolidación manual de archivos JSON de recuentos locales voluntarios, con deduplicación de copias idénticas. No mide todas las visitas ni ventas ni identifica usuarios.
+- Seguimiento: acceso al portal autenticado existente para solicitudes comerciales; pedidos minoristas siguen por WhatsApp. No se implementa consulta pública de datos privados.
+- Estilos responsivos, contraste en módulos nuevos, reducción de movimiento, versión uniforme 11.0.3, aviso visible si no carga un script.
+PRUEBAS: node pruebas-v1101.cjs, node pruebas-v1102.cjs, node pruebas-v1103.cjs; node --check en scripts nuevos; 55 páginas revisadas sin referencias locales faltantes; 294 SKU únicos y 16 variantes de comunión con imagen conservados. Chromium inició pero la política del entorno bloqueó la navegación local (ERR_BLOCKED_BY_ADMINISTRATOR). No se completaron las pruebas visuales, funcionales en navegador o Firebase real. No se garantiza ausencia de errores.
+PENDIENTE: pruebas completas de flujo de compra, autenticación y reglas de Firebase, revisión móvil y accesibilidad, seguimiento seguro minorista y centralización automática con consentimiento y reglas adecuadas. El asistente continúa basado en reglas y catálogo; IA del dispositivo según compatibilidad. Sin API paga nueva, sujetos a cuotas existentes.
+PRUEBA LOCAL: descomprimir en carpeta independiente y ejecutar python -m http.server 8080; abrir http://localhost:8080/index.html. No introducir datos personales reales en pruebas. Antes de publicar comparar con el repositorio vigente y respaldar los datos. No subir todavía.

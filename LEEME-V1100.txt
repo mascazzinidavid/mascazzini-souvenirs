@@ -1,0 +1,7 @@
+MASCAZZINI V11.0.0 — REDISEÑO VISUAL / DESARROLLO
+Base: V10.0.29 Mascazzinito PRO (no publicada en el momento de preparar esta versión).
+Novedades: capa visual común, home con compras por ocasión y selección de comunión, tarjetas y botones renovados, estilos de personalizador, chat, ventas por mayor y panel de administración, etiqueta de versión en el pie de página.
+Sin dependencias externas nuevas. Se mantienen fuentes de sistema si Inter o Montserrat no están instaladas.
+No se cambiaron registros de productos, precios, reglas de autenticación ni lógica de compra/IA. No hay nuevas funciones comerciales fuera de la interfaz en este incremento.
+Pruebas: sintaxis de JS nuevo y estructura CSS; referencias directas a JS/CSS y lista de scripts de tienda verificadas, 16 variantes nuevas de comunión presentes y fuentes principales comparadas con la base. No se pudo completar navegación real: navegador bloqueó el acceso local por política del entorno. Antes de publicar, probar home, catálogo, producto, personalizador, chat, bolsa y login en un entorno de pruebas. No reemplazar reglas de Firebase con archivos de versiones antiguas.
+Descomprimir en un directorio y servir con servidor HTTP local. No se ha subido a GitHub ni Render. Mantener la copia V10.0.29 como respaldo. Para un futuro despliegue, comparar con repositorio real antes de subir y conservar los cambios remotos no presentes en este paquete.

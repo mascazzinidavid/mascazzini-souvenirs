@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'), M=require('./motor-v1105.js');
+let p={id:'1',total:1000,estado:'Confirmado'};
+assert.equal(M.balance(p).due,null);assert.equal(M.balance(p).paid,null);
+p={...p,cobros:[]};assert.equal(M.balance(p).due,100000);
+p=M.movement(p,{tipo:'Cobro',importe:'300.10'});assert.equal(M.balance(p).due,69990);
+p=M.movement(p,{tipo:'Cobro',importe:699.9});assert.equal(M.balance(p).due,0);
+assert.throws(()=>M.movement(p,{tipo:'Cobro',importe:1}));
+p=M.movement(p,{tipo:'Devolución',importe:50});assert.equal(M.balance(p).due,5000);
+assert.throws(()=>M.movement(p,{tipo:'Devolución',importe:951}));assert.throws(()=>M.movement(p,{tipo:'Cobro',importe:-1}));assert.throws(()=>M.movement(p,{tipo:'Cobro',importe:'NaN'}));
+assert.throws(()=>M.movement({...p,estado:'Cancelado'},{tipo:'Cobro',importe:1}));
+assert.equal(M.balance({...p,total:null}).due,null);assert.equal(M.balance({...p,total:900}).credit,5000);assert.equal(M.balance({...p,cobros:[{tipo:'Devolución',importe:1}]}).valid,false);
+let s=M.summary([p,{total:200,estado:'Cancelado'},{total:500},{total:null,cobros:[]}]);assert.equal(s.due,5000);assert.equal(s.unknown,2);assert.equal(s.cancelled,1);assert.equal(s.total,150000);assert.equal(s.paid,95000);
+assert.equal(M.profitability([{material:100,mano:50,otros:0,venta:300}])[0].resultado,15000);assert.equal(M.profitability([{material:100,mano:null,otros:0,venta:300}])[0].resultado,null);assert.equal(M.profitability([{material:100,mano:50,otros:0,venta:300}])[0].margen,50);
+console.log('22 comprobaciones de cobros, saldos, devoluciones, cancelaciones y rentabilidad aprobadas.');

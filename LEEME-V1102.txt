@@ -1,0 +1,12 @@
+MASCAZZINI V11.0.2 — PREMIUM PRO · DESARROLLO NO PUBLICADO
+Base V11.0.1. Conserva catálogo, fotos, tarifas, funciones existentes y estructura de datos. 55 páginas, 294 SKU únicos, 16 variantes de Comunión.
+NOVEDADES:
+- Personalizar: Estudio de texto marcado, muestra tipográfica separada con nombre, frase, fecha, alineación y tamaño. Descarga PNG; instrucciones se incorporan a observaciones con límite validado. No sustituye la vista del producto ni genera archivos DXF; los calados mantienen la cursiva conectada original.
+- Gestión > Agenda PRO: planificación con pedidos registrados y minutos restantes ingresados por el administrador. Capacidad por día, sábado opcional, alertas por fecha, descarga privada. Simulación de hasta 180 días; no estima trabajo automáticamente ni confirma entregas.
+- Gestión > Agenda PRO: comprobante manual de estado a partir del registro seleccionado. Sin datos personales ni importes. No es seguimiento público ni actualización automática.
+- Modo oscuro en los módulos nuevos y control de tema para gestión. Las pantallas heredadas aún requieren revisión visual de contraste.
+- Privacidad: estadísticas de visitas a productos, locales y opcionales, con exportación y borrado. No representan demanda centralizada; no se envían al servidor.
+- Versionado y carga dinámica actualizados a 1102. No se modifican reglas ni datos de Firebase ni GitHub/Render.
+PRUEBAS: node pruebas-v1101.cjs; node pruebas-v1102.cjs; node --check en scripts nuevos; referencias HTML y carga de scripts locales sin faltantes. Se comprobó el catálogo y cálculos. Chromium no inició correctamente en el entorno, por lo que falta validar visualmente todas las pantallas y probar autenticación y Firebase real. No se garantiza cero errores.
+PRUEBA LOCAL: descomprimir en una carpeta separada, ejecutar python -m http.server 8080 desde esa carpeta y abrir http://localhost:8080/index.html. No usar información de clientes real en pruebas. Antes de publicar, comparar con repositorio vigente, validar roles, permisos y flujo completo desde celular y PC. No subir todavía.
+PENDIENTES: seguimiento online seguro por comprador, estadísticas centralizadas con consentimiento y reglas apropiadas, disponibilidad real de producción vinculada a los pedidos, revisión visual y pruebas de integración completas. Sin nuevos servicios pagos; cuotas gratuitas de infraestructura existentes aplican.

@@ -1,0 +1,1 @@
+(()=>{const sku=new URLSearchParams(location.search).get('sku'),p=bySku.get(sku);if(!p)return;const ok=p.personalizable!==false&&['Souvenirs','Centros de mesa'].includes(p.category)&&!/diametro|circular|redondo|(^|\s)aro(\s|$)|[øØ]/.test(norm([p.size,p.name].join(' ')));for(const a of document.querySelectorAll('a[href*="personalizar.html?sku="]'))if(!ok)a.remove();})();

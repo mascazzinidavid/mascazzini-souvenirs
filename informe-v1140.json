@@ -1,0 +1,15 @@
+{
+  "version": "11.4.0",
+  "paginas": 55,
+  "graficos_conservados": 1090,
+  "referencias_locales": 3422,
+  "referencias_faltantes": 0,
+  "archivos_anteriores_perdidos": 0,
+  "scripts_sintaxis": 144,
+  "pruebas_nuevas_logica": 17,
+  "suites_anteriores": 15,
+  "staging_sin_config_real": true,
+  "reglas_firestore_probadas": false,
+  "navegacion_integral_probada": false,
+  "firebase_real_probado": false
+}

@@ -1,0 +1,7 @@
+MASCAZZINI PREMIUM PRO 11.1.3 — DESARROLLO, NO PUBLICADO
+Base: V11.1.2. No cambia precios ni reglas de Firebase. Sin nuevas API pagas.
+- Prioridades diarias: al abrir gestión se calculan avisos de pedidos, inventario, saldos, costos, mantenimiento y presupuestos. Enlaces a los módulos correspondientes. No ejecuta acciones ni envía notificaciones en segundo plano.
+- Respaldo central: exportación y restauración de tres conjuntos locales (taller, presupuestos/calidad y operaciones/gastos). Validación previa, confirmación explícita, copia previa cuando existen datos válidos y reversión ante error de escritura en la medida en que el almacenamiento lo permita. No incluye datos sincronizados, claves, clientes, bolsas ni estadísticas. La copia anterior de Firebase sigue en Resumen. No guardar respaldos privados en GitHub.
+- Buscador: alias para comunión y bautismo y variantes comunes; no es un motor semántico general.
+Pruebas: node pruebas-v1113.cjs (20), suites anteriores (12), pruebas-menu-v1113.py (5 aisladas, Chromium). Revisar navegación real antes de publicar.
+CANDIDATURA AL LANZAMIENTO: pendiente probar en entorno de staging aislado, autenticación y permisos de Firebase con cuentas de prueba, compra y WhatsApp, catálogo y personalizador en móvil/desktop, restauración local real y contraste visual. Verificar versión.json, respaldo y procedimiento de reversión antes de desplegar. No subir todavía hasta autorización explícita.

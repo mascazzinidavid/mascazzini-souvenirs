@@ -1,0 +1,20 @@
+Prioridad;Prueba;Resultado esperado;Estado
+P0;Visitante sin sesión;Solo catálogo público, sin acceso a datos privados;Pendiente Firebase real
+P0;Cuenta pendiente;No puede aprobarse ni leer precios restringidos ni crear solicitudes;Pendiente Firebase real
+P0;Cuenta aprobada;Accede únicamente a su perfil y solicitudes, no a otros usuarios;Pendiente Firebase real
+P0;Administrador;Lee módulos y guarda cambios solo con permisos válidos;Pendiente Firebase real
+P0;Inicio sesión administración;Ninguna escritura durante carga inicial;Prueba simulada incluida
+P0;Cuenta revocada;Nueva solicitud rechazada, sin acceso a precios restringidos;Pendiente Firebase real
+P0;Dos dispositivos editan pedido;Conflicto detectado, sin sobrescribir registros;Pendiente Firebase real
+P0;Presupuesto a pedido a producción;Importes correctos y órdenes no duplicadas;Pendiente Firebase real
+P0;Cambio de precio en portal;Exige nueva revisión antes de enviar;Prueba de lógica incluida
+P0;Bolsa y WhatsApp;Cantidad SKU y totales correctos, sin mensajes reales durante pruebas;Pendiente navegador integral
+P0;Respaldo y reversión;Restauración verificada en copia separada;Pendiente ensayo real
+P1;Móvil 360/390/430 px y escritorio;Sin solapamientos, navegación usable;Pendiente revisión integral
+P1;Rendimiento;Medir LCP INP CLS y carga de catálogo con red móvil;Pendiente medición real
+P1;QR impreso;Lectura correcta con teléfono;Pendiente impresión
+P1;SEO;Canonical, sitemap y noindex verificados en hosting real;Pendiente despliegue autorizado
+P1;Privacidad;Revisar textos, consentimiento, datos almacenados y exportaciones;Pendiente revisión
+P2;Empleados;Permisos granulares del servidor y datos separados;No implementado
+P2;Seguimiento minorista;Autorización por comprador, sin exponer datos de terceros;No implementado
+P2;Módulos locales;Sincronización autorizada y conflictos resueltos;No implementado

@@ -1,0 +1,64 @@
+// BORRADOR PARA PROYECTO DE PRUEBAS. NO DESPLEGAR EN PRODUCCIÓN.
+// Sustituir UID_ADMIN_DE_PRUEBA por el UID real de una cuenta del proyecto de pruebas.
+// No concede permisos a empleados. Probar con Firebase Emulator Suite antes de desplegar.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.uid == 'UID_ADMIN_DE_PRUEBA';
+    }
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function approved(uid) {
+      return owner(uid) && exists(/databases/$(database)/documents/comercios/$(uid)) &&
+        get(/databases/$(database)/documents/comercios/$(uid)).data.estado == 'Aprobado' &&
+        get(/databases/$(database)/documents/comercios/$(uid)).data.nivel in ['Comercial','Mayorista','Revendedor'];
+    }
+    function payload() {
+      return request.resource.data.keys().hasOnly(['contenido']) &&
+        request.resource.data.contenido is string && request.resource.data.contenido.size() <= 850000;
+    }
+    function registration() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['tipo','estado','nivel','comercio','localidad','provincia','contacto','telefono','rubro','red','email']) &&
+        d.keys().hasAll(['tipo','estado','nivel','comercio','localidad','provincia','contacto','telefono','rubro','red','email']) &&
+        d.tipo == 'Comercial' && d.estado == 'Pendiente' && d.nivel == 'Sin aprobar' &&
+        d.email == request.auth.token.email &&
+        d.comercio is string && d.comercio.size() > 0 && d.comercio.size() <= 120 &&
+        d.localidad is string && d.localidad.size() > 0 && d.localidad.size() <= 100 &&
+        d.provincia is string && d.provincia.size() > 0 && d.provincia.size() <= 100 &&
+        d.contacto is string && d.contacto.size() > 0 && d.contacto.size() <= 100 &&
+        d.telefono is string && d.telefono.size() > 0 && d.telefono.size() <= 40 &&
+        d.rubro is string && d.rubro.size() > 0 && d.rubro.size() <= 100 && d.red is string && d.red.size() <= 180;
+    }
+    match /publico/catalogo {
+      allow get: if true;
+      allow create, update: if admin() && payload();
+    }
+    match /comercial/precios {
+      allow get: if admin() || (request.auth != null && approved(request.auth.uid));
+      allow create, update: if admin() && payload();
+    }
+    match /privado/{modulo} {
+      allow get: if admin() && modulo in ['pedidos','clientes','inventario','produccion','costos'];
+      allow create, update: if admin() && modulo in ['pedidos','clientes','inventario','produccion','costos'] && payload();
+    }
+    match /comercios/{uid} {
+      allow get: if admin() || owner(uid);
+      allow list: if admin();
+      allow create: if owner(uid) && registration();
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','nivel']) &&
+        ((request.resource.data.estado == 'Aprobado' && request.resource.data.nivel == 'Comercial') ||
+         (request.resource.data.estado == 'Rechazado' && request.resource.data.nivel == 'Sin aprobar'));
+      match /solicitudes/{id} {
+        allow get, list: if admin() || approved(uid);
+        allow create: if approved(uid) && request.resource.data.keys().hasOnly(['contenido','estado','fecha']) &&
+          request.resource.data.contenido is string && request.resource.data.contenido.size() > 0 &&
+          request.resource.data.contenido.size() <= 30000 && request.resource.data.estado == 'Recibida' &&
+          request.resource.data.fecha is string && request.resource.data.fecha.size() <= 40;
+        allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']) &&
+          request.resource.data.estado in ['En revisión','Confirmada','Rechazada','Entregada'];
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

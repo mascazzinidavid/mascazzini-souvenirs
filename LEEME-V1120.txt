@@ -1,0 +1,8 @@
+MASCAZZINI PREMIUM PRO 11.2.0 — CANDIDATA INTERNA, NO PUBLICADA
+Base: 11.1.3. No modifica precios, imágenes ni reglas de Firebase. No incorpora APIs pagas.
+- Estética editorial: portada, catálogo, producto, bolsa y ajustes de gestión, conservando logo y fotografías.
+- Filtro de precio de lista unitario en pesos, separación de productos a consultar y orden descendente de precio; PDF/CSV respetan filtro (orden del archivo conserva orden de catálogo). Compartir búsqueda mediante URL con parámetros; no comparte favoritos privados ni carritos.
+- Fichas: recomendaciones relacionadas priorizando otras categorías de la misma colección, reemplaza el módulo anterior cuando existe.
+- Seguridad: exportación CSV del catálogo neutraliza prefijos de fórmula en campos; no equivale a auditoría completa. Reglas Firebase no están en el ZIP y deben probarse en staging. Carga dinámica con build=1120.
+- Pruebas: 17 de lógica nuevas, 13 suites anteriores, 7 comprobaciones DOM aisladas del catálogo. Navegación integral bloqueada por ERR_BLOCKED_BY_ADMINISTRATOR. No se validaron visualmente todas las páginas ni Firebase real; recomendaciones y compartir enlace requieren prueba integral.
+- Antes de lanzamiento: no publicar aún. Usar un staging con proyecto Firebase de prueba separado, probar permisos (usuario sin sesión, comercio pendiente/aprobado, administrador), compra, WhatsApp, presupuestos, personalización, restauración y administración en móvil/desktop; validar política de seguridad en servidor, medir rendimiento real, verificar versión.json y preparar reversión. Los archivos de prueba y documentación se incluyen para revisión; no son necesarios en el sitio de producción. No subir archivos de respaldo privados.

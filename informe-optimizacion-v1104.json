@@ -1,0 +1,50 @@
+{
+  "files": {
+    "catalogo-fotos-v1002.js": {
+      "before": 7826192,
+      "after": 193102,
+      "references": 486
+    },
+    "plantillas-v1022.js": {
+      "before": 8403049,
+      "after": 32085,
+      "references": 76
+    },
+    "comunion-v1028.js": {
+      "before": 459473,
+      "after": 12845,
+      "references": 8
+    },
+    "comunion-plantillas-v1028.js": {
+      "before": 382776,
+      "after": 474,
+      "references": 6
+    },
+    "menu-premium-v1008.js": {
+      "before": 79451,
+      "after": 5640,
+      "references": 1
+    },
+    "mascazzini-chat-v1103.js": {
+      "before": 64092,
+      "after": 42521,
+      "references": 1
+    },
+    "datos-v10.js": {
+      "before": 372124,
+      "after": 190190,
+      "references": 278
+    },
+    "index.html": {
+      "before": 650385,
+      "after": 24801,
+      "references": 16
+    },
+    "ayuda.html": {
+      "before": 83696,
+      "after": 3969,
+      "references": 1
+    }
+  },
+  "unique_images": 579
+}

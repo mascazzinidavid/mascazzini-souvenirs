@@ -1,0 +1,12 @@
+/* Capa de accesibilidad y refinamiento responsivo. No sustituye el sistema visual V11. */
+.ms114-skip{position:fixed;top:8px;left:8px;z-index:2147483647;transform:translateY(-160%);background:#242424;color:#fff!important;border:2px solid #f4c419;border-radius:10px;padding:12px 16px;font-weight:700;text-decoration:none}
+.ms114-skip:focus{transform:translateY(0)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #ad1822!important;outline-offset:3px!important}
+body.dark :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#f4c419!important}
+main[tabindex="-1"]:focus{outline:none}
+:where(input,select,textarea){max-width:100%;box-sizing:border-box}
+:where(.ms113-card,.ms113-grid,.panel,.hp-herotext,.product-card,.ms114-mobile){min-width:0;overflow-wrap:anywhere}
+:where(.panel) table{max-width:100%}
+@media(max-width:600px){:where(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important;min-height:44px}:where(.ms113-card button,.ms113-card a.btn,.toolbar button,.v11-private #tabs button){min-height:44px;white-space:normal}:where(.ms113-grid){grid-template-columns:minmax(0,1fr)}.ms114-skip{max-width:calc(100vw - 16px)}.v11-private .toolbar{flex-wrap:wrap}.v11-private #tabs{max-width:100%;overflow-x:auto}.v11-private #work{max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid Highlight!important}}

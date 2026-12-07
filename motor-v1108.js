@@ -1,0 +1,11 @@
+(function(g){'use strict';
+function num(v,min,max,integer=false){if(v===''||v===null||typeof v==='boolean'||!Number.isFinite(Number(v))||Number(v)<min||Number(v)>max||(integer&&!Number.isInteger(Number(v))))throw Error('Revisá los valores ingresados.');return Number(v)}
+function date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v+'T00:00:00Z'))||new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)throw Error('Fecha inválida.');return v}
+function text(v,max,required=true){if(typeof v!=='string'||v.trim().length>max||(required&&!v.trim()))throw Error('Completá los textos requeridos.');return v.trim()}
+function laser(o){let q=num(o.qty,1,100000,true),cut=num(o.cut,0,100000),mark=num(o.mark,0,100000),cs=num(o.cutSpeed,0.1,10000),ms=num(o.markSpeed,0.1,10000),passes=num(o.passes,1,20,true),sheets=num(o.sheets,1,10000,true),setup=num(o.setup,0,600),handling=num(o.handling,0,600),extra=num(o.extra,0,200);if(!cut&&!mark)throw Error('Ingresá al menos una longitud de trayectoria.');let cutting=q*cut*passes/cs/60,marking=q*mark/ms/60,base=cutting+marking,total=base*(1+extra/100)+setup+sheets*handling;return {cutting,marking,total,hours:total/60}}
+function purchase(o){let qty=num(o.qty,.001,100000),unit=num(o.unit,0,1e9),shipping=num(o.shipping,0,1e9),total=Math.round((qty*unit+shipping)*100)/100;return {qty,unit,shipping,total,effective:total/qty}}
+function maintenance(o){let machine=text(o.machine,80),task=text(o.task,160),done=o.done?date(o.done):'',due=date(o.due);if(done&&due<done)throw Error('La próxima revisión no puede ser anterior a la última.');return {machine,task,done,due}}
+function supplier(o){let name=text(o.name,80),material=text(o.material,80),when=date(o.when),p=purchase(o);return {name,material,when,...p}}
+function capacity(o){let hours=num(o.hours,.1,24),reserved=num(o.reserved,0,10000),need=num(o.need,.01,10000);return {available:Math.max(0,hours-reserved),remaining:hours-reserved-need,fits:reserved+need<=hours}}
+function goal(target,net){let t=num(target,1,1e12),n=num(net,-1e12,1e12);return {target:t,net:n,percent:n/t*100,remaining:Math.max(0,t-n)}}
+const api={num,date,text,laser,purchase,maintenance,supplier,capacity,goal};if(typeof module!=='undefined')module.exports=api;else g.MS1108=api})(typeof window!=='undefined'?window:globalThis);
