@@ -180,7 +180,18 @@ html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .
 html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .mast .ux-search{background:#fffdf7!important;border:1px solid #e5c99d!important;border-radius:28px!important}
 html body.commerce-premium.signature-premium.neo-premium.ed-premium .mast :is(.iconbtn,.ux-menu){border-radius:26px!important}
 
-/* Miel */
-html body #inicio #catalogo .product .photo,html body #inicio .product .photo:has(>img),html body #inicio #product-page .modal-photo,html body #inicio #inicio-premium-estatico :is(.mc-catpic,.hp-photo),html body :is(.product .photo,.modal-photo,.mc-catpic,.hp-photo,.ed-occasion):has(img[src*="imagenes/miel/"]){background:#ffc52e!important;padding:0!important;overflow:hidden}
-html body :is(#inicio,#inicio-premium-estatico,#catalogo,#product-page,body) :is(#inicio-premium-estatico,.product,#product-page,.modal-photo,.cartline,.ms3-related,.ed-occasion) img[src*="imagenes/miel/"],html body img[src*="imagenes/miel/"]{object-fit:contain!important;object-position:center!important;background:#ffc52e!important;mask:none!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important;padding:0!important;scale:1!important;transform:none!important}
+
+/* Original product photographs, without image masking or color effects. */
+html body #inicio #catalogo .product .photo,
+html body #inicio .product .photo:has(>img),
+html body #inicio #product-page .modal-photo,
+html body #inicio #inicio-premium-estatico :is(.mc-catpic,.hp-photo),
+html body :is(.product .photo,.modal-photo,.mc-catpic,.hp-photo,.ed-occasion):has(>img[src*="imagenes/"]){
+ background:#f4eee6!important;padding:0!important;overflow:hidden
+}
+html body #inicio-premium-estatico :is(.mc-catpic,.hp-photo,.ed-occasion) img,
+html body :is(.product .photo,.modal-photo,.mc-catpic,.hp-photo,.cartline,.ms3-related,.ed-occasion) img[src*="imagenes/"]{
+ object-fit:contain!important;object-position:center!important;
+ mask:none!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important;padding:0!important;scale:1!important
+}
 html body #product-page .modal-photo img{width:100%!important;height:auto!important;max-height:58vh!important;object-fit:contain!important}
