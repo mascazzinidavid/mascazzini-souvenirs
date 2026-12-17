@@ -1,0 +1,52 @@
+body main.route-main>nav.ms119-nav,.mc-store-nav,body .ms-catalog-tip,body #catalogo .filter-toggle-v10,body .ms125-pair .size,body .ms125-pair .price,body .ms125-pair .ms-card-actions,body .ms125-pair .quick,body .ms125-pair .ms-trade-prices,body .ms125-pair .product-meta{display:none!important}
+body:not(.dark) main.route-main{background:linear-gradient(150deg,#fff4d8 0,#fffaf0 450px,#fbf6ee 100%)!important}
+body .mast .brand #logo{width:clamp(115px,12vw,162px)!important;max-width:100%!important;height:66px!important;object-fit:contain!important}
+body .mast .ux-search{margin-bottom:10px!important}
+body main .route-head{padding-top:22px!important;padding-bottom:16px!important;margin-top:0!important;margin-bottom:0!important}
+body main .route-head h1{font-size:clamp(30px,3vw,44px)!important;line-height:1.12!important;margin:6px 0!important}
+body main .route-head .crumbs{margin-bottom:8px!important}
+body main .route-head p{margin:4px 0!important}
+body #inicio-premium-estatico .ms125-intro{display:grid;grid-template-columns:43% 57%;align-items:center;background:#291015;color:#fffcf5;border-radius:24px;overflow:hidden;width:min(1320px,calc(100% - 64px));margin:24px auto 0;box-shadow:0 15px 34px #451b140d}
+.ms125-intro>div{padding:clamp(24px,3.2vw,52px);z-index:1}
+body #inicio-premium-estatico .ms125-intro h1{color:#fffaf1!important;font:700 clamp(34px,3.8vw,60px)/1.02 'DM Sans',sans-serif!important;letter-spacing:-.05em!important;margin:0!important}
+.ms125-intro h1 em{display:block;font:italic 400 1.05em/1.15 Fraunces,Georgia,serif;color:#ffd354;letter-spacing:-.035em}
+body .ms125-intro p{font-size:16px!important;line-height:1.5;color:#f9e9df!important;max-width:410px;margin:16px 0 22px}
+.ms125-intro a{display:inline-flex;align-items:center;gap:20px;min-height:48px;padding:0 22px;background:#ffcc18;color:#24140d!important;text-decoration:none;border-radius:28px;font-weight:700;font-size:15px}
+.ms125-intro a:hover{background:#ffdd6a}.ms125-intro a span{font-size:21px}
+body .ms125-intro img{display:block;width:100%;height:auto;object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 13%)}
+body #inicio-premium-estatico .mc-category-section{padding-top:32px!important;margin-top:0!important}
+body #inicio-premium-estatico .ed-heading p,body #inicio-premium-estatico .sig-section-label{display:none!important}
+body #inicio-premium-estatico .ed-wrap .sig-carousel{width:100%!important;margin:22px auto!important}
+body #inicio-premium-estatico .ed-wrap .sig-title{font-size:clamp(32px,4.2vw,60px)!important;color:white!important}
+body .ms125-filters{border:1px solid #d8c8ab;border-radius:14px;margin:8px 0 16px;background:#fffcf6;color:#29221c;scroll-margin-top:180px}
+.ms125-filters summary,.ms125-note summary,#bagbody summary{font-weight:700;padding:14px 16px;cursor:pointer;font-size:15px}
+body .ms125-filters .filterbox{margin:0!important;box-shadow:none!important}
+body main #catalogo{padding-top:10px!important}
+body #products .ms125-variants{display:grid;gap:7px;margin-top:10px;width:100%}
+body #products .ms125-variants a{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 6px;padding:10px;border-radius:10px;border:1px solid #ebd9ad;background:#fff9e8;font-size:14px;line-height:1.3;color:#382518;text-decoration:none;min-height:44px}
+body #products .ms125-variants a:hover{border-color:#bf8a00;background:#ffefba}
+body #products .ms125-variants b{font-size:14px;white-space:nowrap}
+body .ms125-note{margin:6px 0}body .ms125-note summary{padding-left:0}
+body #bag-page{display:block!important;max-width:920px;margin:0 auto}
+body #bagbody .buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body #bagbody .buttons .ms-next,body #ms55-checkout form button[type=submit]{font-weight:700;min-height:50px;background:#ffcb16!important;color:#2c1d0f!important}
+#bagbody details summary{padding-left:0}body #bagbody .cart-summary>b{font-size:21px}
+body #ms55-checkout .ms55-fields [hidden]{display:none!important}
+body .ms55-card,.ms125-filters,.ms125-intro,.ms125-variants{min-width:0}
+@media(max-width:760px){
+body .mast .brand #logo{height:48px!important;width:106px!important}body #bagopen{font-size:12px!important;padding:8px!important}
+body #inicio-premium-estatico .ms125-intro{grid-template-columns:1fr;width:calc(100% - 28px);margin:14px auto 0;border-radius:18px}
+.ms125-intro>div{padding:24px 22px 8px}
+body .ms125-intro img{mask-image:linear-gradient(to bottom,transparent,#000 16%);margin:4px 0 0}
+body .ms125-intro p{font-size:14px!important;margin:10px 0 16px}
+body #inicio-premium-estatico .ed-wrap{width:calc(100% - 28px)!important}
+body #products .ms125-variants a,body #products .ms125-variants b{font-size:13px}
+body #products .ms125-variants a{padding:7px 8px}
+body #bagbody .buttons>*{width:100%;justify-content:center}
+body #bagbody .cartline{display:grid!important;grid-template-columns:60px minmax(0,1fr) 40px!important;gap:10px!important;align-items:start}
+body #bagbody .cartline>div{grid-column:2;min-width:0}body #bagbody .cartline>input{grid-column:2;grid-row:2;width:100px!important}body #bagbody .cartline>button{grid-column:3;grid-row:1}
+body #bagbody .cartline img{max-width:60px}body #bagbody .cartline input{max-width:100%;font-size:16px}
+body #ms55-checkout .ms55-layout,body #ms55-checkout .ms55-fields{grid-template-columns:minmax(0,1fr)!important}
+body #ms55-checkout .ms55-summary{grid-row:1;position:static}
+body #ms55-checkout .ms55-card{padding:18px!important}
+}
