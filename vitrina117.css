@@ -195,3 +195,21 @@ html body :is(.product .photo,.modal-photo,.mc-catpic,.hp-photo,.cartline,.ms3-r
  mask:none!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important;padding:0!important;scale:1!important
 }
 html body #product-page .modal-photo img{width:100%!important;height:auto!important;max-height:58vh!important;object-fit:contain!important}
+
+/* Compra móvil: controles accesibles y resumen legible. */
+@media(max-width:540px){
+ html body #ms55-checkout .ms55-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ html body #ms55-checkout .ms55-card{min-width:0;box-sizing:border-box;padding:16px}
+ html body #ms55-checkout .ms55-fields{grid-template-columns:minmax(0,1fr)}
+ html body #ms55-checkout .ms55-fields :is(input,select,textarea){max-width:100%;box-sizing:border-box;min-height:48px}
+ html body #ms55-checkout .ms55-result>.btn,html body #ms55-checkout form>.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;margin:6px 0;white-space:normal}
+ html body #ms55-checkout .ms55-lines{max-height:min(44vh,360px);overflow:auto;overscroll-behavior-y:contain}
+ html body #ms55-checkout .ms55-lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+ html body #ms55-checkout .ms55-lines li b{max-width:none}
+ html body #ms55-checkout .ms55-check{min-height:44px;align-items:center;cursor:pointer}
+ html body #ms55-checkout .ms55-result pre{word-break:break-word;max-width:100%;box-sizing:border-box}
+ html body #bagbody .cartline{grid-template-columns:56px minmax(0,1fr) 44px!important}
+ html body #bagbody .cartline [data-qty]{max-width:100%;box-sizing:border-box;min-height:44px}
+ html body #bagbody .cartline [data-remove]{width:44px;height:44px}
+ html body #bagbody .ms-line-label input{max-width:100%;box-sizing:border-box;font-size:16px!important}
+}
