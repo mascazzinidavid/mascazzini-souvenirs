@@ -1,1 +1,17 @@
-{"version": "11.4.0", "estado": "candidata-interna-no-publicada", "productos": 294, "variantes_comunion": 16, "paginas": 55}
+{
+  "version": "11.6.3",
+  "estado": "actualizacion-sobre-configuracion-existente",
+  "base_gestion": "11.4.0",
+  "inicio_atelier": "11.5.3",
+  "productos": 294,
+  "variantes_comunion": 16,
+  "paginas": 56,
+  "base": "11.6.2",
+  "medidas": {
+    "modelos": 89,
+    "variantes": 178,
+    "souvenirs_max_cm": 9,
+    "centros_max_cm": 18,
+    "incluye_base": true
+  }
+}

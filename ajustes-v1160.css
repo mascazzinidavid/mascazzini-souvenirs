@@ -1,0 +1,41 @@
+#bagbody .ms-next{background:#ffce17;color:#211d17;min-height:48px;white-space:normal;text-align:center}
+#bagbody .cartline>div,#ms55-checkout .ms55-lines li>div{min-width:0;overflow-wrap:anywhere}
+#bagbody .cartline button{min-width:40px;min-height:44px}
+#ms55-checkout .ms55-lines li b{max-width:48%;overflow-wrap:anywhere}
+#ms55-checkout .ms55-total{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#ms55-checkout .ms55-result[hidden],#ms55-checkout [hidden],#ms113-guide[hidden],#asistente[hidden]{display:none!important}
+.ms55-card select,.ms55-card input,.ms55-card textarea,.ms55-tracking input,.ms55-advisor input,.ms55-advisor select{font-size:16px}
+#ms55-checkout .ms55-result details{margin:16px 0}
+#ms55-checkout .ms55-result summary{cursor:pointer;font-weight:700}
+#ms55-checkout .ms55-result button:disabled{opacity:.55;cursor:not-allowed}
+.ms55-card :focus-visible,#bagbody :focus-visible,.ms55-tracking :focus-visible,.ms55-advisor :focus-visible{outline:3px solid #985013;outline-offset:3px}
+body.dark :is(.ms55-card,.ms55-advisor,.ms55-tracking){background:#fff;color:#211d17}
+body.dark :is(.ms55-card,.ms55-advisor,.ms55-tracking) :is(h2,h3,label,small,summary,strong,p,a){color:#211d17}
+body .neo-version,body:not(.v11-private) .v11-build{display:none!important}
+@media(max-width:540px){
+body[data-route] #bagbody .cartline{grid-template-columns:48px minmax(0,1fr) 44px;gap:6px 10px;align-items:center}
+#bagbody .cartline img{grid-column:1;grid-row:1}
+#bagbody .cartline>div{grid-column:2;grid-row:1}
+#bagbody .cartline input{grid-row:2;grid-column:2;min-height:44px;min-width:94px;font-size:16px}
+#bagbody .cartline button{grid-row:1;grid-column:3}
+#bagbody .buttons,.ms55-result .buttons{display:grid;grid-template-columns:minmax(0,1fr)}
+#bagbody .buttons .btn,#ms55-checkout .ms55-card .btn,.ms55-tracking .btn{width:100%;margin:4px 0;white-space:normal}
+#ms55-checkout .ms55-lines{max-height:26vh}
+#ms55-checkout .ms55-fields,.ms55-inline{gap:12px}
+#ms55-checkout,.ms55-tracking{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.ms55-history-row strong,.ms55-status,.ms55-inline{overflow-wrap:anywhere}
+}
+@media(max-width:375px){.ms55-advisor .ms55-advisor-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.ed-home *{transition:none!important;animation:none!important}}
+
+@media(max-width:600px){
+#catalogo .filters,#catalogo .filters label,#catalogo .product-body,#catalogo .ms-card-actions,#work .fields>*{min-width:0}
+#catalogo .filters :is(input,select),#work :is(input,select,textarea),#bagbody [data-qty]{font-size:16px;max-width:100%;box-sizing:border-box}
+#catalogo .filters :is(input,select),#catalogo .btn,#catalogo .ms-add,#catalogo .heart,#work button,#ms55-checkout button{min-height:44px}
+#catalogo .ms-add,#catalogo .heart{min-width:44px}
+#catalogo .product-meta,#catalogo .ms-card-actions,#work .toolbar,#work .row{flex-wrap:wrap}
+#catalogo .product-body :is(h3,small,.size,.price),#filterstatus,#work .product,#work .ms55-intake-output,#ms55-checkout .ms55-code{overflow-wrap:anywhere}
+#work .fields,#work .toolbar{grid-template-columns:minmax(0,1fr)}
+#work .toolbar label,#work .toolbar select{width:100%;min-width:0}
+#bagbody [data-qty]{min-height:44px}
+}

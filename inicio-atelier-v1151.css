@@ -1,0 +1,45 @@
+/* Mascazzini Atelier / Home only. Layered over the working V11.4.7 carousel. */
+body.commerce-premium{--at-paper:#fcfaf6;--at-ink:#24211f;--at-line:#e5ddd0;--at-gold:#f4c419;--at-red:#a62027;background:var(--at-paper)!important}
+body.commerce-premium main.ms-home,body.commerce-premium .neo-home{background:var(--at-paper)!important}
+body.commerce-premium .neo-home .ed-wrap{width:min(1320px,calc(100% - 64px))!important;max-width:1320px!important;margin:auto!important}
+body.commerce-premium .neo-home .mc-store-nav{background:#fff!important;border-bottom:1px solid var(--at-line);gap:clamp(14px,2vw,32px);min-height:48px}
+body.commerce-premium .neo-home .mc-store-nav a{font-size:12px!important;letter-spacing:.01em;font-weight:650!important}
+body.commerce-premium .neo-home .sig-carousel{max-width:1440px!important;width:calc(100% - 48px)!important;margin:24px auto 0!important;border-radius:3px!important;box-shadow:none!important;overflow:hidden}
+body.commerce-premium .neo-home .sig-carousel .sig-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)!important;min-height:0!important;align-items:stretch!important}
+body.commerce-premium .neo-home .sig-carousel .sig-copy{padding:clamp(24px,4vw,58px)!important;min-height:clamp(300px,28vw,400px)!important;justify-content:center!important}
+body.commerce-premium .neo-home .sig-carousel .sig-title{font-size:clamp(39px,5vw,76px)!important;letter-spacing:-.055em!important;font-weight:600!important;line-height:.98!important}
+body.commerce-premium .neo-home .sig-carousel .sig-title em{font-weight:500!important;color:#f1d39a!important}
+body.commerce-premium .neo-home .sig-carousel .sig-visual{align-self:center!important;width:100%!important;min-height:0!important}
+body.commerce-premium .neo-home .sig-carousel .sig-visual img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;position:static!important}
+body.commerce-premium .neo-home .sig-primary{border-radius:2px!important;min-height:48px!important;box-shadow:none!important}
+body.commerce-premium .neo-home .sig-carousel-controls{background:#24211f!important;border-top:1px solid #ffffff1f!important}
+body.commerce-premium .neo-home .ed-benefits{width:min(1320px,calc(100% - 64px))!important;margin:18px auto 0!important;border-bottom:1px solid var(--at-line)!important;padding:14px 0 22px!important}
+body.commerce-premium .neo-home .ed-section{margin:0!important;padding:48px 0!important;border-bottom:1px solid var(--at-line)!important}
+body.commerce-premium .neo-home .ed-heading{margin-bottom:24px!important;align-items:flex-end!important}
+body.commerce-premium .neo-home .ed-heading h2{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(29px,3.3vw,46px)!important;letter-spacing:-.045em!important;font-weight:650!important;line-height:1.08!important}
+body.commerce-premium .neo-home .sig-section-label{letter-spacing:.19em!important;font-size:10px!important;color:var(--at-red)!important}
+body.commerce-premium .neo-home .ed-textlink{font-size:12px!important;color:var(--at-ink)!important;border-bottom:1px solid var(--at-ink)!important;padding-bottom:6px!important}
+body.commerce-premium .neo-home .mc-category-section .ed-categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}
+body.commerce-premium .neo-home .mc-category{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;gap:0!important;background:#fff!important;border:1px solid var(--at-line)!important;border-radius:3px!important;overflow:hidden!important;min-width:0!important;transition:border-color .2s ease!important}
+body.commerce-premium .neo-home .mc-category:hover{border-color:#a62027!important}
+body.commerce-premium .neo-home .mc-catpic{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:1.5!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#eee0c8!important}
+body.commerce-premium .neo-home .mc-catpic img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;transform:none!important}
+body.commerce-premium .neo-home .mc-category strong{display:flex!important;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(12px,1.15vw,15px)!important;padding:13px 12px!important;font-weight:650!important;line-height:1.2!important}
+body.commerce-premium .neo-home .mc-category strong::after{content:'↗';color:var(--at-red);font-size:15px}
+body.commerce-premium .neo-home .mc-products{gap:18px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.commerce-premium .neo-home .mc-card{border-radius:3px!important;border:1px solid var(--at-line)!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important}
+body.commerce-premium .neo-home .mc-card .hp-photo{aspect-ratio:1.12!important;background:#f0e1c9!important;overflow:hidden!important}
+body.commerce-premium .neo-home .mc-card .hp-photo img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;transition:transform .24s ease!important}
+body.commerce-premium .neo-home .mc-card:hover .hp-photo img{transform:scale(1.025)}
+body.commerce-premium .neo-home .mc-card .hp-prodinfo{padding:14px 14px 10px!important;min-height:100px!important}
+body.commerce-premium .neo-home .mc-card .hp-prodinfo small{font-size:10px!important;text-transform:uppercase;letter-spacing:.1em;color:#796b59!important}
+body.commerce-premium .neo-home .mc-card .hp-prodinfo strong{font-size:15px!important;font-weight:650!important;line-height:1.3!important}
+body.commerce-premium .neo-home .mc-card .hp-prodinfo span{font-weight:750!important;color:var(--at-ink)!important;font-size:17px!important}
+body.commerce-premium .neo-home .mc-product-cta{border-radius:2px!important;margin:0 14px 14px!important;min-height:43px!important;border:1px solid var(--at-line)!important;background:#fff!important;color:var(--at-ink)!important;box-shadow:none!important}
+body.commerce-premium .neo-home .mc-product-cta:hover{background:var(--at-ink)!important;color:#fff!important}
+body.commerce-premium .neo-home .ed-trade{margin:44px 0!important;border-radius:3px!important;background:#24211f!important;padding:clamp(24px,4vw,56px)!important}
+body.commerce-premium .neo-home .ed-personal{margin:36px 0 0!important;border-radius:3px!important}
+body.commerce-premium .neo-home a:focus-visible,body.commerce-premium .neo-home button:focus-visible{outline:2px solid #a62027!important;outline-offset:3px!important}
+@media(max-width:1000px){body.commerce-premium .neo-home .mc-category-section .ed-categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:650px){body.commerce-premium .neo-home .ed-wrap,body.commerce-premium .neo-home .ed-benefits{width:calc(100% - 28px)!important}body.commerce-premium .neo-home .sig-carousel{width:calc(100% - 20px)!important;margin-top:12px!important}body.commerce-premium .neo-home .sig-carousel .sig-hero{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}body.commerce-premium .neo-home .sig-carousel .sig-copy{grid-row:2;min-height:0!important;padding:22px 20px 26px!important}body.commerce-premium .neo-home .sig-carousel .sig-visual{grid-row:1;aspect-ratio:2.55!important;display:flex!important;align-items:center!important}body.commerce-premium .neo-home .sig-carousel .sig-title{font-size:clamp(38px,12vw,58px)!important}body.commerce-premium .neo-home .ed-section{padding:30px 0!important}body.commerce-premium .neo-home .ed-heading{margin-bottom:16px!important;gap:8px!important}body.commerce-premium .neo-home .ed-heading h2{font-size:27px!important}body.commerce-premium .neo-home .ed-textlink{font-size:10px!important}body.commerce-premium .neo-home .mc-category-section .ed-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}body.commerce-premium .neo-home .mc-category strong{padding:11px 9px!important;font-size:12px!important}body.commerce-premium .neo-home .mc-products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}body.commerce-premium .neo-home .mc-card .hp-prodinfo{padding:10px 9px!important;min-height:92px!important}body.commerce-premium .neo-home .mc-card .hp-prodinfo strong{font-size:12px!important}body.commerce-premium .neo-home .mc-card .hp-prodinfo span{font-size:14px!important}body.commerce-premium .neo-home .mc-product-cta{margin:0 9px 10px!important;font-size:11px!important}body.commerce-premium .neo-home .ed-trade{margin:24px 0!important}}
+@media(prefers-reduced-motion:reduce){body.commerce-premium .neo-home *{scroll-behavior:auto!important}body.commerce-premium .neo-home .mc-card .hp-photo img,body.commerce-premium .neo-home .mc-category{transition:none!important}}
