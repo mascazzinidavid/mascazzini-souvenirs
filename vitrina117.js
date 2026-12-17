@@ -51,7 +51,13 @@ function mask(c,w,h,i){
  const k=(y*w+x)*4,r=a[k],g=a[k+1],b=a[k+2],u=r-g,v=g-b,X=x/w,Y=y/h;
  let bg=neutral?(g>180&&u<Math.max(25,v*.74)&&v<46||g>218&&u<24):
  (r>166&&g>143&&u<Math.max(15,v*.48)&&v>0||g>224&&u<17);
- if(lines.has(y)&&r>168&&u>50&&b<91)bg=true;
+ if(lines.has(y)&&r>168&&u>50&&b<91&&i!==0)bg=true;
+ if(i===0&&Y<.097){
+ const tip=[[109,34,9],[135,23,8],[164,12,8.6],[193,23,8],[217,34,9]].some(([cx,cy,rad])=>(309*X-cx)**2+(299*Y-cy)**2<=rad*rad);
+ bg=!(tip||Math.abs(X*309-164)<5&&Y>.045)
+ }
+ if(i===0&&Y>.993)bg=true;
+ if(i===0&&Y>.89&&Y<.99&&X>.18&&X<.74)bg=false;
  if((X<.055||X>.945)&&Y<.065&&u>56&&r>155)bg=true; if(i>=42&&i<=79&&(X<.012||X>.988))bg=true;
  if(i>=60&&i<=67)bg=g>202&&u<Math.max(10,v*.27);
  if(i>=68&&i<=79){
@@ -69,6 +75,18 @@ function mask(c,w,h,i){
  if((i===40||i===41)&& (X<.025||X>.975))bg=true;
  if(i>=191&&i<=196&&X<.14&&Y<.105)bg=true;
  if(bg)a[k+3]=0;
+ }
+ // Keep tiny enclosed highlights on the wood, especially near bright cut edges.
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+ for(let j=0;j<w*h;j++){
+ if(seen[j]||a[j*4+3])continue;
+ queue[0]=j;seen[j]=1;let size=1,border=false;
+ for(let n=0;n<size;n++){
+ const t=queue[n];
+ if(t<w||t>=w*h-w||t%w===0||t%w===w-1){border=true;continue}
+ for(const q of [t-1,t+1,t-w,t+w])if(!seen[q]&&!a[4*q+3]){seen[q]=1;queue[size++]=q}
+ }
+ if(!border&&size<=Math.max(8,w*h*.00011))for(let t=0;t<size;t++)a[queue[t]*4+3]=255
  }
  c.putImageData(d,0,0)
 }
