@@ -7,3 +7,12 @@ for(const item of DATA.products){
  item.retail=180000;
  item.description=item.description.replace('Precio y disponibilidad sujetos a consulta.','Disponibilidad a confirmar.');
 }
+
+// Borradores internos para el taller. Nunca se publican como medidas verificadas.
+for(const p of DATA.products){
+ if(p.size&&!/a confirmar/i.test(p.size))continue;
+ if(p.category==='Llaveros')p.sizeDraft=/Inicial/.test(p.name)?'7 cm de alto sin argolla':'7 cm de ancho sin argolla';
+ if(p.category==='Porta celulares')p.sizeDraft='16 × 8,5 cm (alto × ancho del respaldo)';
+ if(p.category==='Cajas de té')p.sizeDraft=({'MS-CTE-09':'24 × 24 × 9 cm','MS-CTE-06':'24 × 16 × 9 cm','MS-CTE-04':'16 × 16 × 9 cm'})[p.sku];
+}
+IMAGES['modelo-ser-09']='ficha-servilletero119.svg';
