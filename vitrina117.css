@@ -213,3 +213,6 @@ html body #product-page .modal-photo img{width:100%!important;height:auto!import
  html body #bagbody .cartline [data-remove]{width:44px;height:44px}
  html body #bagbody .ms-line-label input{max-width:100%;box-sizing:border-box;font-size:16px!important}
 }
+
+.ms-custom-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.ms-custom-prices article{padding:clamp(18px,4vw,36px);border:1px solid #e5d5bb;border-radius:18px;background:#fffaf0}.ms-custom-prices article strong{display:block;font-size:clamp(30px,5vw,46px);color:#b5081a}.ms-custom-prices article small{font-size:14px;color:#584638}.ms-custom-note{margin:20px 0;color:#5d4d40}.ms-custom-wa{white-space:normal!important;line-height:1.35!important;text-align:center}
+@media(max-width:600px){.ms-custom-prices{grid-template-columns:minmax(0,1fr)}.ms-custom-prices .btn,.ms-custom-wa{width:100%;min-height:48px;white-space:normal}}

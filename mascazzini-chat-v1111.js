@@ -40,7 +40,7 @@ function baseAnswer(q,context=empty()){
  if(wantsPay)lines.push('Los medios y condiciones de pago se acuerdan con el comercio. No se realizan cobros desde esta web.');
  if(wantsOrder){lines.push('Si tenés cuenta comercial, podés ver el estado de tus solicitudes en el portal. Si compraste por WhatsApp, consultá directamente con el taller.');links.push(['Mis solicitudes comerciales','portal-mayorista.html']);links.push(['Consultar mi pedido',wa('¡Hola! Quisiera consultar el estado de mi pedido.')]);}
  if(wantsStatus)lines.push('El stock y los tiempos de fabricación se confirman con el taller antes de encargar.');
- if(wantsCustom){lines.push('Podés consultar por un diseño personalizado, nombre, frase o temática. El taller confirma si es viable y te pasa el presupuesto.');links.push(['Personalizar producto','personalizar.html']);}
+ if(wantsCustom){lines.push('Souvenirs personalizados: $600 c/u. Centros de mesa personalizados: $2.200 c/u. Se solicitan directamente por WhatsApp y el taller confirma el diseño.');links.push(['Consultar personalizado por WhatsApp',wa('Hola Mascazzini, quiero consultar un souvenir o centro de mesa personalizado.')]);}
  if(guests||tables){let l=[];if(c.guests)l.push(c.guests+' souvenirs (uno por invitado)');if(c.tables)l.push(c.tables+' centros de mesa (uno por mesa)');if(c.tables&&c.cats.includes('Servilleteros'))l.push(c.tables+' servilleteros (uno por mesa)');lines.push('Para tu evento, te sugiero '+l.join(' y ')+'. Podés ajustar las cantidades según lo que quieras regalar.');links.push(['Planificador de eventos','eventos.html']);}
  const showResults=hasFilter&&(productIntent||follow)&&!(wantsContact&&!productIntent&&!wantsPrice&&!wantsSize)&&!(wantsShipping&&!productIntent&&!wantsPrice&&!wantsSize);
  if(showResults&&pool.length){if(more)c.page+=1;else c.page=0;let start=c.page*8;if(start>=pool.length&&more){c.page=Math.max(0,Math.ceil(pool.length/8)-1);return {text:'Ya te mostré todas las opciones que coinciden. ¿Querés cambiar el tamaño, la temática o ver otra categoría?',matches:[],candidates:pool,links:[['Ver catálogo completo','catalogo.html']],context:c};}if(start>=pool.length){c.page=0;start=0;}let result=pool.slice(start,start+8);
@@ -111,7 +111,7 @@ function answerBase(q,context=empty()){
  if(idea&&r.matches.length){const cats=new Set(r.matches.map(p=>p.category));if(cats.has('Souvenirs')||cats.has('Centros de mesa')){r.text+='\n\nTip de Mascazzinito: combiná souvenirs con centros de mesa del mismo diseño cuando estén disponibles en ambas presentaciones.';r.links.push(['Ver centros de mesa','centros-de-mesa.html'],['Ver souvenirs','souvenirs.html']);}else if(cats.has('Portavelas')){r.text+='\n\nUna idea para la fiesta: acompañá el portavelas con souvenirs y centros de mesa de quince años.';r.links.push(['Ver colección de 15 años','quince-anos.html']);}else if(cats.has('Bomboneras')){r.text+='\n\nPara un regalo especial, podés combinar una bombonera con una bandeja.';r.links.push(['Ver bandejas','bandejas.html']);}}
  if(r.matches.length&&!/precio|cuanto|medida|stock|plazo|mas opciones|cantidad|unidades/.test(n)&&!c.qty&&!r.context.qty&&!r.context.guests&&!r.context.tables&&!r.context.selected){r.text+='\n\n¿Tenés una cantidad o temática en mente? Te ayudo a elegir.';}
  if(r.context.guests||r.context.tables||/\b(?:planificar|armar (?:un|mi|el) evento|armame un evento)\b/.test(n)){let u=new URLSearchParams();if(r.context.cols.length===1)u.set('ocasion',r.context.cols[0]);if(r.context.guests)u.set('invitados',r.context.guests);if(r.context.tables)u.set('mesas',r.context.tables);r.links.push(['Armar mi evento con estas cantidades','eventos.html?'+u.toString()]);}
- if(/personaliz|nombre|frase/.test(n)&&r.matches.length===1)r.links.push(['Probar una vista previa','personalizar.html?sku='+encodeURIComponent(r.matches[0].sku)]);
+ if(/personaliz|nombre|frase/.test(n)&&r.matches.length===1)r.links.push(['Consultar este modelo personalizado por WhatsApp',wa('Hola Mascazzini, quiero solicitar el modelo '+r.matches[0].name+' ('+r.matches[0].sku+') personalizado.')]);
  r.links=[...new Map(r.links.map(x=>[x[1],x])).values()];return r;
 }
 
@@ -156,7 +156,7 @@ function pairedPlan(n,prior){
 function answer(q,context=empty()){
  const n=normalizeQuery(q), prior=cleanContext(context), reset=/\b(otra consulta|empezar de nuevo|nueva consulta|olvida lo anterior|cambiar de tema)\b/.test(n);
  if(reset) return answerBase(q,empty());
- const plan=pairedPlan(n,prior);if(plan)return plan;
+ if(/\bpersonaliz\w*\b|poner(?:le)? (?:un |el |mi )?nombre|con mi nombre|cambiar el texto/.test(n)&&!/sin personalizar|no personaliz/.test(n)){const p=P.find(x=>n.includes(norm(x.sku)))||by.get(prior.selected);const msg='Souvenirs personalizados: $600 por unidad. Centros de mesa personalizados: $2.200 por unidad. El pedido personalizado se acuerda directamente por WhatsApp. Mandanos el modelo, nombre o frase, cantidad y fecha. Para otras categorías consultá el precio.';return special(msg,prior,[['Consultar personalizado por WhatsApp',window.MS_CUSTOM?window.MS_CUSTOM.href(p):wa(msg)]],[]);}const plan=pairedPlan(n,prior);if(plan)return plan;
  const clear=/\b(sin presupuesto|sin limite|cualquier precio|olvida el presupuesto)\b/.test(n);
  const parsed=parseBudgetContext(n);
  const r=answerBase(q,prior);
