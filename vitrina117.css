@@ -179,3 +179,12 @@ html body #work .product small.muted{display:block;line-height:1.5;padding-block
 .ms-pair button{border:0;border-radius:22px;background:#ffcc18;color:#281d1a;padding:9px 14px;font-size:13px;cursor:pointer;font-weight:700}
 .ms-pair button:disabled{background:#f8eede}
 html body img[src$="ficha-servilletero119.svg"]{object-fit:contain!important;background:white!important}
+
+/* La portada heredada incluye reglas específicas de campaign y signature. */
+html:has(#inicio) body[data-route]:not(.dark),html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark){
+ background:var(--taller)!important;--sig-paper:transparent;--at-paper:transparent;
+}
+html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .mast{background:#fff6e5f7!important;border-color:#dfbb83!important}
+html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .mast .ux-search{background:#fffdf7!important;border:1px solid #e5c99d!important;border-radius:28px!important}
+html body.commerce-premium.signature-premium.neo-premium.ed-premium .mast :is(.iconbtn,.ux-menu){border-radius:26px!important}
+html body #inicio #catalogo .product .photo,html body #inicio .product .photo:has(>img),html body #inicio #product-page .modal-photo,html body #inicio #inicio-premium-estatico :is(.mc-catpic,.hp-photo),html body #inicio #bagbody .cartline,html body #inicio .product .photo img.ms-paper,html body #inicio #inicio-premium-estatico .mc-card .hp-photo img.ms-paper{background:#fff!important}
