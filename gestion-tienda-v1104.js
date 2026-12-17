@@ -1,4 +1,7 @@
 (async()=>{
+ const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
+ for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=src+(src.includes('?')?'&':'?')+'build=1180';document.head.append(l)}
+
  const cfg=window.MS_CLOUD||{};
  if(cfg.projectId&&cfg.apiKey){try{
  const res=await fetch('https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/publico/catalogo?key='+encodeURIComponent(cfg.apiKey),{cache:'no-store',signal:AbortSignal.timeout(4500)});
@@ -11,9 +14,7 @@
  for(const p of DATA.products){p.wholesale=null;p.reseller=null;}
  if(window.MS_TRADE_APPROVED){for(const p of DATA.products)Object.assign(p,window.MS_DISCOUNTS.prices(p.retail));}
 
- const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
- for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=src+(src.includes('?')?'&':'?')+'build=1163';document.head.append(l)}
- for(const src of scripts){await new Promise(resolve=>{const s=document.createElement('script');s.src=src+(src.includes("?")?"&":"?")+"build=1163";s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)});}
+ for(const src of scripts){await new Promise(resolve=>{const s=document.createElement('script');s.src=src+(src.includes("?")?"&":"?")+"build=1180";s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)});}
  document.dispatchEvent(new Event('ms-store-ready'));if(window.MS_TRADE_APPROVED){const n=document.createElement('div');n.style.cssText='padding:10px 16px;text-align:center;background:#fff3ce;color:#532a10';n.textContent='Cuenta comercial aprobada · Mayorista 10% menos desde $100.000 · Comunidad Mascazzini 25% menos desde $250.000 · ';const a=document.createElement('a');a.href='portal-mayorista.html';a.textContent='Mi cuenta';n.append(a);const b=document.createElement('button');b.type='button';b.textContent='Cerrar sesión';b.style.marginLeft='12px';b.onclick=()=>{sessionStorage.removeItem('ms-commercial-v1024');location.reload()};n.append(b);document.querySelector('main')?.prepend(n);}
 
 })();

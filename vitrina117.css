@@ -75,3 +75,34 @@ html body #product-page .modal-info .ms-original{width:fit-content!important;ali
 html body .mast #bagopen{background:var(--ms-gold)!important;color:#231f1c!important;border-color:var(--ms-gold)!important}
 html body #inicio-premium-estatico .mc-catpic img.ms-smallcut,html body .product .photo img.ms-smallcut,html body #inicio-premium-estatico .hp-photo img.ms-smallcut{scale:1.34}
 @media(min-width:901px){html body #product-page .modal .modal-photo{position:sticky!important;top:160px!important}html body #product-page .modal{overflow:visible!important}}
+
+.ms-quick{display:flex;flex-wrap:wrap;gap:6px;padding-block:12px 4px}
+.ms-quick button{font:700 13px DM,sans-serif;color:#312b22;border:1px solid #dcd7cf;border-radius:25px;background:#fff;min-height:40px;padding:7px 14px;cursor:pointer}
+.ms-quick button[aria-pressed=true]{background:#241f1b;border-color:#241f1b;color:#fff}
+html body #bagbody .cartline{padding:16px;margin:10px 0;gap:12px;overflow-wrap:anywhere}
+html body #bagbody .cartline>div{min-width:0}
+html body #bagbody .ms-line-label{display:block;font-size:12px;margin-top:8px;color:#4f4943}
+html body #bagbody .ms-line-label input{display:block;margin-top:4px;max-width:420px;width:100%;padding:10px;font-size:15px;min-width:0;color:#211f1d;background:#fcfbf8;border:1px solid #dad5cc}
+html body .cartline button[data-remove]{border-radius:50%;width:40px;height:40px;color:#b10a1b;background:#f8f6f2}
+html body #bagbody .buttons .ms-next{min-height:48px}
+html body #ms55-checkout .ms55-card{border-radius:18px;border:1px solid #e6e3db;background:white;box-shadow:none}
+html body #ms55-checkout .ms55-card h2{font:italic 400 clamp(26px,2.5vw,36px)/1.15 Fraunces,serif!important;letter-spacing:-.035em}
+html body #ms55-checkout .ms55-lines small{display:block;overflow-wrap:anywhere}
+html body .ms55-summary{max-height:75vh;overflow:auto}
+html body .ms55-lines li{gap:10px}
+@media(max-width:680px){
+ html body #bagbody .cartline{display:grid!important;grid-template-columns:58px minmax(0,1fr) 40px!important;padding:12px;gap:8px}
+ html body #bagbody .cartline>div{grid-column:2/4;grid-row:1}
+ html body #bagbody .cartline img{width:56px;height:68px;align-self:start}
+ html body #bagbody .cartline [data-qty]{grid-column:2;grid-row:2;width:92px;min-height:44px}
+ html body #bagbody .cartline [data-remove]{grid-column:3;grid-row:2}
+ html body #bagbody .buttons .ms-next{width:100%;text-align:center}
+ html body #bagbody .cartline input,html body .ms55-fields :is(input,select,textarea),html body .filters :is(input,select){font-size:16px!important}
+ html body .ms55-summary{max-height:none;overflow:visible}
+ html body .ms55-lines li{flex-wrap:wrap}
+ html body .ms55-result .buttons>*{width:100%}
+ html body #catalogo .filters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html body #catalogo .filters label:first-child,html body #catalogo .filters label:last-child{grid-column:1/-1}
+ html body #catalogo .filters label,html body #catalogo .filters select{min-width:0;width:100%}
+ .ms-quick button{padding-inline:9px;font-size:12px;flex-grow:1;min-height:44px}
+}
