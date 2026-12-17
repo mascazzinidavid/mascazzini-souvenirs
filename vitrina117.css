@@ -68,3 +68,10 @@ html body #inicio-premium-estatico .ed-benefits svg{color:var(--ms-red)!importan
  html body .mast .nav a{font-size:12px!important}
 }
 @media(prefers-reduced-motion:reduce){html body *{transition:none!important;animation:none!important}}
+html body #v9galleryimg.ms-paper{background:white!important}html body :has(>#v9galleryimg.ms-paper){background:#fff!important;color:#221f1c!important}
+html body #product-page .modal .modal-photo{align-self:start!important;align-items:flex-start!important;height:auto!important;min-height:0!important;max-height:none!important}
+html body #product-page .modal-photo img.ms-paper{width:100%!important;height:auto!important;max-height:58vh!important}
+html body #product-page .modal-info .ms-original{width:fit-content!important;align-self:start!important;padding:8px 14px!important}
+html body .mast #bagopen{background:var(--ms-gold)!important;color:#231f1c!important;border-color:var(--ms-gold)!important}
+html body #inicio-premium-estatico .mc-catpic img.ms-smallcut,html body .product .photo img.ms-smallcut,html body #inicio-premium-estatico .hp-photo img.ms-smallcut{scale:1.34}
+@media(min-width:901px){html body #product-page .modal .modal-photo{position:sticky!important;top:160px!important}html body #product-page .modal{overflow:visible!important}}
