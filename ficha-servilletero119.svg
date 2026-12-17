@@ -1,8 +1,8 @@
 <svg width="600" height="480" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de dimensiones del servilletero, 12 por 6 centímetros. Foto pendiente">
-<rect width="600" height="480" fill="white"/>
+<rect width="600" height="480" fill="#ffc52e"/>
 <g font-family="Arial,sans-serif" text-anchor="middle" fill="#432715">
 <text x="300" y="57" font-size="26" font-weight="bold">Servilletero liso</text>
-<rect x="82" y="104" width="384" height="192" fill="#fff1d5" stroke="#895124" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="82" y="104" width="384" height="192" fill="#ffdb76" stroke="#895124" stroke-width="2" stroke-dasharray="7 6"/>
 <g stroke="#714624" stroke-width="2" fill="none"><path d="M82 316v24m384-24v24M82 328h140m104 0h140M484 104h24m-24 192h24M496 104v72m0 48v72"/></g>
 <g font-size="24"><text x="274" y="336">12 cm</text><text x="513" y="209">6 cm</text></g>
 <text x="274" y="210" font-size="22">Sin frase</text>

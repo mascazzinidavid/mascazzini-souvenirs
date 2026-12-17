@@ -20,11 +20,7 @@ html body :is(.btn,.ms-add,.ms-original,.ed-btn){border-radius:30px!important;bo
 html body :is(.btn.primary,.ms-add,.ed-gold),html body #inicio-premium-estatico .sig-primary{background:var(--ms-gold)!important;color:#211b0c!important;border:1px solid var(--ms-gold)!important;box-shadow:none!important;border-radius:30px!important}
 html body .ms-original{font-size:13px;color:#423b32;background:white;border:1px solid #d7d1c8;padding:9px 16px;margin:0 0 14px;cursor:pointer}
 html body:not(.dark) :is(.product,.mc-card,.mc-category),html body #inicio-premium-estatico :is(.mc-card,.mc-category){border-radius:16px!important;overflow:hidden;border:1px solid var(--ms-line)!important;background:white!important;box-shadow:0 4px 16px #22190003!important;transition:box-shadow .22s,transform .22s}
-html body #inicio-premium-estatico :is(.mc-catpic,.hp-photo),html body :is(.product .photo,.modal-photo,.cartline,.ms3-related a,.mc-catpic,.hp-photo),html body :is(div,button,figure,a,span):has(>img.ms-paper:only-child){background:#fff!important}
-html body #inicio-premium-estatico img.ms-paper,html body img.ms-paper{background:#fff!important;object-fit:contain!important;object-position:center!important;mask:var(--paper-cut) center/contain no-repeat content-box!important;filter:none!important;mix-blend-mode:normal!important;border-radius:0!important}
-html body img.ms-paper.ms-raw{mask:none!important}
 html body :is(.product .photo,.hp-photo,.mc-catpic,.modal-photo)::after{display:none!important}
-html body #inicio-premium-estatico :is(.hp-photo,.mc-catpic) img.ms-paper,html body .product .photo img.ms-paper{box-sizing:border-box!important;padding:7%!important}
 html body #inicio-premium-estatico :is(.hp-prodinfo,.mc-category strong),html body:not(.dark) .product .product-body{background:white!important;border-top:1px solid #f3f1ed!important}
 html body #inicio-premium-estatico .hp-prodinfo strong,html body .product-body h3{font-size:clamp(14px,1.2vw,18px)!important;line-height:1.3!important;letter-spacing:-.025em!important}
 html body #inicio-premium-estatico .mc-product-cta{border:1px solid #ddd9d0!important;color:#241f19!important;border-radius:25px!important;background:white!important;min-height:40px}
@@ -68,12 +64,9 @@ html body #inicio-premium-estatico .ed-benefits svg{color:var(--ms-red)!importan
  html body .mast .nav a{font-size:12px!important}
 }
 @media(prefers-reduced-motion:reduce){html body *{transition:none!important;animation:none!important}}
-html body #v9galleryimg.ms-paper{background:white!important}html body :has(>#v9galleryimg.ms-paper){background:#fff!important;color:#221f1c!important}
 html body #product-page .modal .modal-photo{align-self:start!important;align-items:flex-start!important;height:auto!important;min-height:0!important;max-height:none!important}
-html body #product-page .modal-photo img.ms-paper{width:100%!important;height:auto!important;max-height:58vh!important}
 html body #product-page .modal-info .ms-original{width:fit-content!important;align-self:start!important;padding:8px 14px!important}
 html body .mast #bagopen{background:var(--ms-gold)!important;color:#231f1c!important;border-color:var(--ms-gold)!important}
-html body #inicio-premium-estatico .mc-catpic img.ms-smallcut,html body .product .photo img.ms-smallcut,html body #inicio-premium-estatico .hp-photo img.ms-smallcut{scale:1.34}
 @media(min-width:901px){html body #product-page .modal .modal-photo{position:sticky!important;top:160px!important}html body #product-page .modal{overflow:visible!important}}
 
 #catalogo .ms-quick{display:flex;flex-wrap:wrap;gap:6px;padding-block:12px 4px}
@@ -139,7 +132,6 @@ html body #inicio-premium-estatico .mc-shelf:nth-of-type(even),html body #inicio
 html body #inicio-premium-estatico .mc-shelf:nth-of-type(odd){padding-block:24px!important}
 html body #inicio-premium-estatico .ed-trade{background:radial-gradient(ellipse at 92% 0,#80311b,transparent 62%),#281c19!important;border-radius:28px!important}
 html body #inicio-premium-estatico .ed-occasion{background:white!important}
-html body #inicio-premium-estatico .ed-occasion img.ms-paper{background:white!important;padding:10px}
 html body #inicio-premium-estatico :is(.mc-category,.mc-card),html body:not(.dark) .product{border-color:#fffaf2!important;box-shadow:0 8px 22px -15px #5420005e!important}
 html body:not(.dark) .route-main .route-head{background:transparent!important;padding-block:clamp(24px,3vw,44px)!important;border-bottom:1px solid #6737002b!important}
 html body:not(.dark) .route-main .route-head .eyebrow{color:#a40010!important}
@@ -187,4 +179,8 @@ html:has(#inicio) body[data-route]:not(.dark),html body.commerce-premium.signatu
 html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .mast{background:#fff6e5f7!important;border-color:#dfbb83!important}
 html body.commerce-premium.signature-premium.neo-premium.ed-premium:not(.dark) .mast .ux-search{background:#fffdf7!important;border:1px solid #e5c99d!important;border-radius:28px!important}
 html body.commerce-premium.signature-premium.neo-premium.ed-premium .mast :is(.iconbtn,.ux-menu){border-radius:26px!important}
-html body #inicio #catalogo .product .photo,html body #inicio .product .photo:has(>img),html body #inicio #product-page .modal-photo,html body #inicio #inicio-premium-estatico :is(.mc-catpic,.hp-photo),html body #inicio #bagbody .cartline,html body #inicio .product .photo img.ms-paper,html body #inicio #inicio-premium-estatico .mc-card .hp-photo img.ms-paper{background:#fff!important}
+
+/* Miel */
+html body #inicio #catalogo .product .photo,html body #inicio .product .photo:has(>img),html body #inicio #product-page .modal-photo,html body #inicio #inicio-premium-estatico :is(.mc-catpic,.hp-photo),html body :is(.product .photo,.modal-photo,.mc-catpic,.hp-photo,.ed-occasion):has(img[src*="imagenes/miel/"]){background:#ffc52e!important;padding:0!important;overflow:hidden}
+html body :is(#inicio,#inicio-premium-estatico,#catalogo,#product-page,body) :is(#inicio-premium-estatico,.product,#product-page,.modal-photo,.cartline,.ms3-related,.ed-occasion) img[src*="imagenes/miel/"],html body img[src*="imagenes/miel/"]{object-fit:contain!important;object-position:center!important;background:#ffc52e!important;mask:none!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important;padding:0!important;scale:1!important;transform:none!important}
+html body #product-page .modal-photo img{width:100%!important;height:auto!important;max-height:58vh!important;object-fit:contain!important}
