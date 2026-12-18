@@ -1,6 +1,20 @@
 (()=>{'use strict';
 function setup(){
 const one=s=>document.querySelector(s);
+if(one('#product-page .modal-info')&&typeof bySku!=='undefined'){
+ const item=bySku.get(new URLSearchParams(location.search).get('sku'));
+ if(item&&item.active!==false){
+ const url=one('link[rel="canonical"]')?.href||location.href;
+ const image=one('#product-page img')?.src;
+ const name=item.name+' · '+item.category;
+ document.title=name+' | Mascazzini Souvenirs';
+ const meta=one('meta[property="og:title"]');if(meta)meta.content=document.title;
+ const data={'@context':'https://schema.org','@type':'Product',name,sku:item.sku,url,category:item.category,brand:{'@type':'Brand',name:'Mascazzini Souvenirs'},description:one('meta[name="description"]')?.content};
+ if(image&&/^https?:/.test(image)){data.image=image;const m=one('meta[property="og:image"]');if(m)m.content=image}
+ if(item.retail>0)data.offers={'@type':'Offer',url,priceCurrency:'ARS',price:(item.retail/100).toFixed(2)};
+ const tag=document.createElement('script');tag.type='application/ld+json';tag.textContent=JSON.stringify(data);document.head.append(tag);
+ }
+}
 for(const id of ['bagopen','mobilebag']){let b=document.getElementById(id);if(b){b.setAttribute('aria-label','Abrir mi carrito');for(const t of b.childNodes)if(t.nodeType===3&&t.textContent.trim())t.textContent=id==='bagopen'?'Mi carrito ':'Carrito '}}
 const menu=one('.ux-menu-links');if(menu){for(const [name,url] of [['Todos los productos','catalogo.html'],['Colecciones','colecciones.html'],['Mayoristas','mayoristas.html'],['Contacto','contacto.html'],['Consultar mi pedido','seguimiento.html']])if(!menu.querySelector('a[href="'+url+'"]')){let a=document.createElement('a');a.href=url;a.textContent=name;menu.append(a)}}
 let filters=one('main #catalogo .filterbox');
