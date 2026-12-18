@@ -1,9 +1,9 @@
 {
-  "version": "12.9.1",
+  "version": "12.9.2",
   "estado": "operacion-comercial-y-fabricacion",
   "base_gestion": "11.4.0",
   "inicio_atelier": "11.5.3",
-  "productos": 595,
+  "productos": 617,
   "variantes_comunion": 16,
   "paginas": 64,
   "base": "12.4.0",
