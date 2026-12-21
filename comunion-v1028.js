@@ -189,3 +189,24 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
  }
  for (const c of Object.keys(CATEGORY_COVERS)) if(covers[CATEGORY_COVERS[c]])CATEGORY_COVERS[c]=covers[CATEGORY_COVERS[c]];
 })();
+
+/* Exhibidores encastrables de mostrador */
+(()=>{
+ const category="Exhibidores y comercios";
+ const diseños=[
+ ["Exhibidor escalonado para 15 anillos","24,3 × 18 × 19,7","Tres niveles con cinco soportes por fila."],
+ ["Exhibidor de llaveros · 8 ganchos","25 × 12,6 × 30","Dos filas de cuatro ganchos con panel calado y base reforzada."],
+ ["Torre giratoria para aros · 4 caras","18 × 18 × 35","Paneles perforados con ventanas y tapa desmontable. El giro requiere eje M5 y herrajes. Consultá su inclusión."],
+ ["Exhibidor combinado con bandeja","35 × 12 × 30","Bandeja con soporte para aros, busto para collares y barra plana para pulseras."],
+ ["Exhibidor de aros · Arco floral","20 × 9,1 × 28","Tres filas para doce pares de aros y una flor calada en el arco superior."],
+ ["Exhibidor de collares · Silueta","20 × 10,8 × 32","Busto con dos muescas para apoyar la cadena y base ovalada."],
+ ["Exhibidor de pulseras en T","25 × 9,4 × 20","Barra horizontal con dos alas para deslizar pulseras por los extremos."],
+ ["Exhibidor de vinchas · Arco","30 × 17 × 18","Siete listones encastrados entre dos laterales con detalles botánicos."]
+ ];
+ diseños.forEach(([name,medidas,detalle],i)=>{
+  const id=String(i+1).padStart(2,'0'),sku='MS-EXH-MDF-'+id,imageKey=sku.toLowerCase(),size=medidas+' cm';
+  if(DATA.products.some(p=>p.sku===sku))return;
+  IMAGES[imageKey]='imagenes/exhibidores/mdf-'+id+'.webp';
+  DATA.products.push({sku,name,category,collection:category,material:'MDF (fibrofácil)',thickness:'3 mm',size,model:'Mostrador '+id,description:detalle+' MDF crudo de 3 mm. Medidas aproximadas (ancho × profundidad × alto). Vista 3D ilustrativa. Consultá precio, armado y plazo de fabricación por WhatsApp.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,sizeApproximate:true,generatedReference:true});
+ });
+})();
