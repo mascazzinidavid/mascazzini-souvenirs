@@ -11,8 +11,8 @@ assert.equal(new Set(d.map(p=>p.sku)).size,d.length);
 let count=0;
 for(const p of d){
  const path=images[p.imageKey];assert(path,p.sku);
- const common=/^MS-C50-(?:[238]-1-(?:[A-Z]|ENYE)|4-1-[0-9])$/.test(p.sku);
- if(common)assert.equal(path,'imagenes/mesa-1300/'+p.sku+'.svg');
+ const common=/^MS-C50-(?:[238]-1-(?:[A-Z]|ENYE)|[2348]-1-[0-9])$/.test(p.sku);
+ if(common)assert.equal(path,(p.previousIllustration?'imagenes/mesa-1302/':'imagenes/mesa-1300/')+p.sku+'.svg');
  const label=context.referenciaCaracter(p);
  assert.equal(Boolean(label),common,p.sku);
  const html=context.card(p);
@@ -25,7 +25,7 @@ for(const p of d){
  }
  if(process.argv.includes('--archivos'))assert(fs.statSync(path).size>0,path);
 }
-assert.equal(count,91);
+assert.equal(count,121);
 console.log({activos:d.length,rutas:new Set(d.map(p=>images[p.imageKey])).size,referencias:count,sinPrecio:d.filter(p=>!p.retail).length});
 const {quote}=require(process.cwd()+'/lanzamiento-v1155-core.js');
 vm.runInContext(fs.readFileSync('descuentos-v1027.js','utf8'),context);
@@ -66,3 +66,16 @@ for(const p of alternatives){
 }
 assert.equal(fronts.size,25);
 console.log('35 fichas con 25 ilustraciones y fotos de muestra');
+const nums=d.filter(p=>p.previousIllustration);
+assert.equal(nums.length,30);
+for(const model of [2,3,8])for(let value=0;value<10;value++){
+ const sku='MS-C50-'+model+'-1-'+value;
+ const p=nums.find(x=>x.sku===sku);
+ assert(p&&p.vectorPreview&&!p.generatedReference,sku);
+ assert.equal(p.previousIllustration,'imagenes/taller/num'+model+'-'+value+'.webp');
+ if(process.argv.includes('--archivos')){
+  assert(fs.statSync(p.previousIllustration).size>0);
+  assert(fs.readFileSync(images[p.imageKey],'utf8').includes('<title>'+value+' · Modelo '+model+' · 12 cm</title>'));
+ }
+}
+console.log('Tres series completas de números, con referencias anteriores');

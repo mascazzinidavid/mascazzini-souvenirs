@@ -19,7 +19,7 @@ function favUI(){$('favcount').textContent=favs.size;$('favs').setAttribute('ari
 function toggle(sku){if(favs.has(sku))favs.delete(sku);else favs.add(sku);try{localStorage.setItem('ms-favs',JSON.stringify([...favs]))}catch{toast('No pudimos guardar tus favoritos en este dispositivo.')}favUI();if(onlyFav)render();else document.querySelectorAll('[data-fav]').forEach(b=>{if(b.dataset.fav===sku){b.setAttribute('aria-pressed',String(favs.has(sku)));b.textContent=favs.has(sku)?'♥':'♡'}})}
 // Cada variante tiene su propia vista vectorial y su identificador.
 function referenciaCaracter(p){
- const match=/^MS-C50-(?:[238]-1-([A-Z]|ENYE)|4-1-([0-9]))$/.exec(p.sku);
+ const match=/^MS-C50-(?:[238]-1-([A-Z]|ENYE)|[2348]-1-([0-9]))$/.exec(p.sku);
  if(!match)return '';
  const valor=match[1]==='ENYE'?'Ñ':match[1]||match[2];
  return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong><small>Vista del diseño</small>';
@@ -77,14 +77,14 @@ function activarVista(photo,p){
  photo.setAttribute('aria-label','Ver imagen completa de '+p.name);
  photo.onclick=()=>vistaGrande(img.src,img.alt);
  photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}};
- const alt=p.samplePhoto||p.frontPreview;
+ const alt=p.previousIllustration||p.samplePhoto||p.frontPreview;
  if(!alt)return;
  const first=img.getAttribute('src');
  const views=document.createElement('div');
  views.className='ms1301-switch';
  const note=document.createElement('small');
  note.setAttribute('aria-live','polite');
- const labels=p.samplePhoto?['Diseño','Foto de muestra']:['Foto','Vista del frente'];
+ const labels=p.previousIllustration?['Diseño','Referencia anterior']:p.samplePhoto?['Diseño','Foto de muestra']:['Foto','Vista del frente'];
  const buttons=labels.map((text,i)=>{
   const btn=document.createElement('button');
   btn.type='button';btn.textContent=text;
@@ -92,7 +92,7 @@ function activarVista(photo,p){
    img.src=i?alt:first;
    img.alt=p.name+' · '+text;
    buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
-   note.textContent=p.samplePhoto?(i?'Foto de referencia. El diseño de corte puede variar.':'Vista del corte y marcado, sin argolla.'):(i?'Frente ilustrativo del taller. Las proporciones pueden variar según la medida.':'Tocá la imagen para verla completa.');
+   note.textContent=p.previousIllustration?(i?'Ilustración anterior generada con IA. La tipografía puede variar.':'Vista del número y su base individual.'):p.samplePhoto?(i?'Foto de referencia. El diseño de corte puede variar.':'Vista del corte y marcado, sin argolla.'):(i?'Frente ilustrativo del taller. Las proporciones pueden variar según la medida.':'Tocá la imagen para verla completa.');
   };
   views.append(btn);
   return btn;

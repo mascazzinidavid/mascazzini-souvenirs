@@ -26,3 +26,11 @@ Se agregaron 25 SVG para 35 fichas. Los 14 llaveros MS-EGR-LLA-01 a 09 y 11 a 15
 Mis 15 (01 a 09 y 13, en tamaños S y C) y el colgante 16 conservan su foto principal. El frente opcional ilustra el motivo. Sus proporciones pueden diferir de la foto. Se utilizó Mis15_11Modelos_Vectorizados_ConBases.zip y REY16 de Navidad_Cortes_MDF3mm_Parte1.zip. El aro tiene diámetro de 90 mm, altura con ojal de 96,5 mm. Revisar escala, bases y calados antes de fabricar. No cortar desde los SVG de la web.
 
 Se probó el visor de pantalla completa con ampliación, cierre y cambio de vista en Chromium local a 390 y 1280 px. Se revisaron 6 fichas por tamaño, incluida una caja de té con vistas propias. Pruebas de carrito y solicitud anteriores repetidas. Producción sin cambios. Próxima prioridad, originales de los otros colgantes y souvenirs, validación de medidas pendientes y precios del bloque 02.
+
+## Bloque 04 · Números de mesa
+
+Los dígitos 0 a 9 de los modelos 2, 3 y 8 usan 30 vistas SVG de los contornos de taller. La referencia anterior se conserva en el selector, identificada como ilustración. Las tipografías adaptadas son Lora, Nunito y Liberation Serif. No se cambiaron precios ni códigos. Quedan 123 imágenes principales de menos de 400 píxeles en el lado mayor, 24 medidas por confirmar y 62 productos a consultar.
+
+Se revisaron las 30 rutas, la carga de las referencias anteriores y la integridad del catálogo con node pruebas/catalogo.cjs --archivos. Prueba local del selector y el visor en 12 productos a 390 y 1280 px. El paquete Mascazzini-Numeros-30.zip incluye una plancha 550 × 850 mm con 30 frentes y 30 bases, mapa, individuales y prueba de ranuras. Separación mínima geométrica de 2 mm. Prototipos sin validar físicamente. Verificar escala, prueba de encastre y tipografías antes de producir. No modificar precios de la web con estimaciones.
+
+Siguiente bloque sugerido: localizar imágenes fieles para los souvenirs todavía pendientes y contrastar las medidas de los 18 porta celulares con los archivos originales. Mantener la revisión separada de main hasta la publicación acordada.

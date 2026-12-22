@@ -309,3 +309,13 @@ for (const item of DATA.products) {
   item.description='Llavero de MDF crudo de 3 mm. La ilustración muestra el diseño de corte y marcado. La foto es una muestra anterior y puede variar en detalles. Consultá la inclusión de la argolla y el plazo de entrega.';
  } else item.frontPreview=vector;
 }
+
+// Bloque 04 · Números con base. La imagen anterior es ilustrativa.
+for (const item of DATA.products) {
+ if (!/^MS-C50-[238]-1-[0-9]$/.test(item.sku)) continue;
+ item.previousIllustration = IMAGES[item.imageKey];
+ IMAGES[item.imageKey] = 'imagenes/mesa-1302/' + item.sku + '.svg';
+ item.vectorPreview = true;
+ item.generatedReference = false;
+ item.description = 'Número de mesa en MDF crudo de 3 mm. Incluye un dígito y una base individual. Altura armada de 12 cm. Para formar un número de dos cifras, agregá ambos dígitos al carrito. Confirmamos el plazo antes de fabricar.';
+}
