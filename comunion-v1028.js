@@ -264,3 +264,11 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
 })();
 
 (()=>{const lista={"MS-EXH-MDF-01":5200,"MS-EXH-MDF-02":3500,"MS-EXH-MDF-03":10400,"MS-EXH-MDF-04":3500,"MS-EXH-MDF-05":2100,"MS-EXH-MDF-06":2600,"MS-EXH-MDF-07":2100,"MS-EXH-MDF-08":3500,"MS-TOP-L01":700,"MS-TOP-L02":700,"MS-TOP-L03":900,"MS-TOP-L04":700,"MS-TOP-L05":700,"MS-TOP-L06":900,"MS-TOP-L07":900,"MS-TOP-L08":700,"MS-ART-L25":750,"MS-ART-L01":300,"MS-ART-L02":250,"MS-ART-L03":300,"MS-ART-L26":700,"MS-ART-L04":300,"MS-ART-L05":300,"MS-ART-L06":250,"MS-ART-L27":650,"MS-ART-L07":250,"MS-ART-L08":250,"MS-ART-L09":250,"MS-ART-L28":700,"MS-ART-L10":200,"MS-ART-L11":300,"MS-ART-L12":250,"MS-ART-L29":650,"MS-ART-L13":200,"MS-ART-L14":300,"MS-ART-L15":200,"MS-ART-L30":500,"MS-ART-L16":150,"MS-ART-L17":150,"MS-ART-L18":150,"MS-ART-L31":650,"MS-ART-L19":200,"MS-ART-L20":200,"MS-ART-L21":300,"MS-ART-L39":2600,"MS-ART-L22":200,"MS-ART-L23":200,"MS-ART-L24":200,"MS-KIDS-01":10400,"MS-KIDS-02":2600,"MS-KIDS-03":2600,"MS-KIDS-04":10400,"MS-KIDS-05":3500,"MS-KIDS-06":5200,"MS-KIDS-07":10400,"MS-KIDS-08":10400};for(const p of DATA.products){const v=lista[p.sku];if(!v)continue;Object.assign(p,{retail:v*100,wholesale:v*90,reseller:v*75});p.description=p.description.replace("Consultá precio, armado y plazo","Consultá armado y plazo").replace("Confirmá precio y plazo","Confirmá el plazo").replace("Consultá su inclusión.","El precio cubre solo las piezas de MDF. Eje y herrajes no incluidos.");}})();
+// V13.0.0 · Vistas a escala del frente y la base, vinculadas por código.
+for (const item of DATA.products) {
+  if (!/^MS-C50-(?:[238]-1-(?:[A-Z]|ENYE)|4-1-[0-9])$/.test(item.sku)) continue;
+  IMAGES[item.imageKey] = 'imagenes/mesa-1300/' + item.sku + '.svg';
+  item.generatedReference = false;
+  item.vectorPreview = true;
+  item.description = 'MDF crudo de 3 mm. Incluye un carácter y su base individual. Altura total armada de 12 cm. Vista vectorial del diseño. Para pedir una palabra completa, consultá por WhatsApp. Confirmamos el precio y el plazo antes de fabricar.';
+}

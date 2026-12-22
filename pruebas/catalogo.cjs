@@ -11,7 +11,8 @@ assert.equal(new Set(d.map(p=>p.sku)).size,d.length);
 let count=0;
 for(const p of d){
  const path=images[p.imageKey];assert(path,p.sku);
- const common=['letras-pie.webp','candy-letras.webp','nombre.webp','cinco.webp'].includes(path.split('/').pop());
+ const common=/^MS-C50-(?:[238]-1-(?:[A-Z]|ENYE)|4-1-[0-9])$/.test(p.sku);
+ if(common)assert.equal(path,'imagenes/mesa-1300/'+p.sku+'.svg');
  const label=context.referenciaCaracter(p);
  assert.equal(Boolean(label),common,p.sku);
  const html=context.card(p);
@@ -26,3 +27,14 @@ for(const p of d){
 }
 assert.equal(count,91);
 console.log({activos:d.length,rutas:new Set(d.map(p=>images[p.imageKey])).size,referencias:count,sinPrecio:d.filter(p=>!p.retail).length});
+const {quote}=require(process.cwd()+'/lanzamiento-v1155-core.js');
+vm.runInContext(fs.readFileSync('descuentos-v1027.js','utf8'),context);
+for(const n of [9999999,10000000,24999999,25000000]){
+ const sku='TEST',p={sku,name:'Prueba',retail:n,...context.window.MS_DISCOUNTS.prices(n)};
+ const calc=approved=>quote([{sku,qty:1}],[p],approved);
+ assert.equal(calc(false).total,n);
+ assert.equal(calc(true).total,Math.round(n*(n>=25000000?.75:n>=10000000?.9:1)));
+}
+const pending=d.filter(p=>p.retail==null);
+for(const p of pending)assert.equal(quote([{sku:p.sku,qty:1}],d,true).missing,1);
+console.log('Descuentos y consultas correctos');

@@ -17,12 +17,12 @@ function favUI(){$('favcount').textContent=favs.size;$('favs').setAttribute('ari
  }catch{}
 });
 function toggle(sku){if(favs.has(sku))favs.delete(sku);else favs.add(sku);try{localStorage.setItem('ms-favs',JSON.stringify([...favs]))}catch{toast('No pudimos guardar tus favoritos en este dispositivo.')}favUI();if(onlyFav)render();else document.querySelectorAll('[data-fav]').forEach(b=>{if(b.dataset.fav===sku){b.setAttribute('aria-pressed',String(favs.has(sku)));b.textContent=favs.has(sku)?'♥':'♡'}})}
-// Las fotos de estas series muestran el modelo compartido por varios caracteres.
+// Cada variante tiene su propia vista vectorial y su identificador.
 function referenciaCaracter(p){
  const match=/^MS-C50-(?:[238]-1-([A-Z]|ENYE)|4-1-([0-9]))$/.exec(p.sku);
  if(!match)return '';
  const valor=match[1]==='ENYE'?'Ñ':match[1]||match[2];
- return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong><small>Imagen de referencia del modelo'+(p.generatedReference?' · IA':'')+'</small>';
+ return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong><small>Vista del diseño</small>';
 }
 function card(p){const short=(p.size||'Medida a confirmar').replace(/\s*\(alto × ancho; confirmar por modelo\)/,'');return `<article class="product"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver ${esc(p.name)}">${img(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(p.name)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>${esc(p.model||p.category)}</span><span>${esc(p.sku)}</span></div><h3>${esc(p.name)}</h3><span class="size">${esc(short)}</span>${referenciaCaracter(p)||(p.generatedReference?'<small>Imagen ilustrativa · IA</small>':'')}<span class="price">${p.retail==null?'Precio a consultar':new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(p.retail/100)}</span>${window.MS_TRADE_APPROVED?`<div class="ms-trade-prices" style="font-size:13px;line-height:1.5"><span>Mayorista: ${money(p.wholesale)}</span><br><span>Comunidad Mascazzini: ${money(p.reseller)}</span></div>`:''}<div class="ms-card-actions"><button class="btn outline" data-view="${esc(p.sku)}">Ver modelo</button><button class="ms-add" data-add="${esc(p.sku)}" aria-label="Agregar ${esc(p.name)} al carrito" title="Agregar al carrito">+</button></div></div></article>`}
 function hollowLetter(p){return p.category==='Letras huecas'&&/^MS-C39-1-[12]-(?:[A-Z]|ENYE)$/.test(p.sku)?(p.sku.endsWith('-ENYE')?'Ñ':p.sku.split('-').pop()):''}
