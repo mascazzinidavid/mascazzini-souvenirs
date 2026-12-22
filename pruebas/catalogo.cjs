@@ -49,3 +49,20 @@ for(const file of ['tienda-v1027.js','premium-v900.js']){
  assert(!s.includes("'compartir/'"));assert(s.includes('producto.html?sku='));
 }
 console.log('Solicitud mixta y rutas de producto correctas');
+const alternatives=d.filter(p=>p.samplePhoto||p.frontPreview);
+assert.equal(alternatives.length,35);
+assert.equal(alternatives.filter(p=>p.samplePhoto).length,14);
+const fronts=new Set();
+for(const p of alternatives){
+ const vector=p.frontPreview||images[p.imageKey],photo=p.samplePhoto||images[p.imageKey];
+ assert(vector.startsWith('imagenes/lineas-1301/'));
+ assert(!photo.endsWith('.svg'));
+ assert.notEqual(p.sku,'MS-EGR-LLA-10');
+ fronts.add(vector);
+ if(process.argv.includes('--archivos')){
+  assert(fs.statSync(photo).size>0);
+  assert(fs.readFileSync(vector,'utf8').includes('<svg'));
+ }
+}
+assert.equal(fronts.size,25);
+console.log('35 fichas con 25 ilustraciones y fotos de muestra');

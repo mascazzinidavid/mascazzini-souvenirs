@@ -16,5 +16,13 @@ En esta rama se reemplazaron 4 referencias por 91 vistas SVG individuales vincul
 ## Próximos pasos
 
 - Ejecutar desde la raíz node pruebas/catalogo.cjs --archivos. Validar fotos de baja resolución contra originales. Prioridad a souvenirs, números, colgantes y llaveros.
-- Validar físicamente encastres 2,95 mm, tipografías, estabilidad y rendimientos. Revisar también los despieces Kids. Confirmar 38 medidas pendientes y 62 precios del catálogo. No cargar estimaciones como precios finales.
+- Validar físicamente encastres 2,95 mm, tipografías, estabilidad y rendimientos. Revisar también los despieces Kids. Consultar el recuento actualizado de medidas del bloque 03 y confirmar 62 precios del catálogo. No cargar estimaciones como precios finales.
 - Revisar documento público de Firestore desde Gestión antes de sincronizar, sin sobrescribir datos. Comprobar caché y despliegue en Render tras autorizar la publicación. La referencia de producción sigue en main.
+
+## Bloque 03 · Galería de taller
+
+Se agregaron 25 SVG para 35 fichas. Los 14 llaveros MS-EGR-LLA-01 a 09 y 11 a 15 usan el diseño como imagen principal y mantienen la foto anterior opcional. El 10 conserva el año 2025. Las medidas de los 14 surgen de los DXF de Llaveros_2026_36_modelos_DXF_SVG.zip. Quedan 24 fichas con medidas a confirmar y 153 imágenes principales por debajo de 400 px en su lado mayor. Las fotos originales siguen disponibles.
+
+Mis 15 (01 a 09 y 13, en tamaños S y C) y el colgante 16 conservan su foto principal. El frente opcional ilustra el motivo. Sus proporciones pueden diferir de la foto. Se utilizó Mis15_11Modelos_Vectorizados_ConBases.zip y REY16 de Navidad_Cortes_MDF3mm_Parte1.zip. El aro tiene diámetro de 90 mm, altura con ojal de 96,5 mm. Revisar escala, bases y calados antes de fabricar. No cortar desde los SVG de la web.
+
+Se probó el visor de pantalla completa con ampliación, cierre y cambio de vista en Chromium local a 390 y 1280 px. Se revisaron 6 fichas por tamaño, incluida una caja de té con vistas propias. Pruebas de carrito y solicitud anteriores repetidas. Producción sin cambios. Próxima prioridad, originales de los otros colgantes y souvenirs, validación de medidas pendientes y precios del bloque 02.

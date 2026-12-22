@@ -291,3 +291,21 @@ for (const item of DATA.products) {
   if(name)p.name=name;
  }
 })();
+
+// Bloque 03 · El frente de taller puede diferir de la foto de muestra.
+for (const item of DATA.products) {
+ const sku=item.sku;
+ const llavero=/^MS-EGR-LLA-(?:0[1-9]|1[1-5])$/.test(sku);
+ const quince=/^MS-15-(?:0[1-9]|13)-[SC]$/.test(sku);
+ if(!llavero && !quince && sku!=='MS-NAV-COL-16') continue;
+ const key=quince ? sku.slice(0,-2) : sku;
+ const vector='imagenes/lineas-1301/'+key+'.svg';
+ if(llavero){
+  item.samplePhoto=IMAGES[item.imageKey];
+  IMAGES[item.imageKey]=vector;
+  item.thickness='3 mm';
+  item.size=Number(sku.slice(-2))>=11 ? '6,9 cm de alto aprox. sin argolla' : 'Ø 7 cm · 7,6 cm de alto con ojal';
+  delete item.sizeDraft;
+  item.description='Llavero de MDF crudo de 3 mm. La ilustración muestra el diseño de corte y marcado. La foto es una muestra anterior y puede variar en detalles. Consultá la inclusión de la argolla y el plazo de entrega.';
+ } else item.frontPreview=vector;
+}
