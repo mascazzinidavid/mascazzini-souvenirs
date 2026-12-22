@@ -272,3 +272,22 @@ for (const item of DATA.products) {
   item.vectorPreview = true;
   item.description = 'MDF crudo de 3 mm. Incluye un carácter y su base individual. Altura total armada de 12 cm. Vista vectorial del diseño. Para pedir una palabra completa, consultá por WhatsApp. Confirmamos el precio y el plazo antes de fabricar.';
 }
+// Nombres de colgantes identificados por sus imágenes de catálogo.
+(() => {
+ const nombres = {
+  '17':'Esfera calada con vela',
+  '19':'Sagrada Familia con estrella en campana',
+  '20':'Nacimiento con alas',
+  '21':'Sagrada Familia con estrella',
+  '22':'Nacimiento bajo el ángel',
+  '23':'Sagrada Familia con cayado',
+  '24':'Adoración de los Reyes Magos en arco',
+  '25':'Pesebre con estrella y pastor a la derecha',
+  '26':'Pesebre con estrella y pastor a la izquierda'
+ };
+ for(const p of DATA.products){
+  if(!/^MS-NAV-COL-\d{2}$/.test(p.sku))continue;
+  const name=nombres[p.sku.slice(-2)];
+  if(name)p.name=name;
+ }
+})();

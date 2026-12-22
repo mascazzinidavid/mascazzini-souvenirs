@@ -7,8 +7,14 @@ Se aclaró qué carácter se pide en tarjetas y detalle de 81 letras (modelos 2,
 
 Desde la raíz ejecutar `node pruebas/catalogo.cjs` y, en una copia completa, `node pruebas/catalogo.cjs --archivos`. La primera prueba pasó para 681 códigos activos locales, 430 rutas de imagen y 62 precios a consultar. No comprueba las descargas, el diseño móvil ni las modificaciones de Firestore. En Mascazzini-Figuras-v2.zip se verificaron los 24 DXF individuales MS-ART-L01 a L24, un contorno exterior cerrado y dimensiones compatibles con las fichas (redondeo a 1 mm). Falta prueba física.
 
-## Siguiente bloque
-1. Comprobar que las 430 rutas respondan y se decodifiquen. Comparar catálogo y Firestore. Revisar fotos contra diseños en MDF crudo, empezando por MS-ART-L01 a L24 y los 91 caracteres. Usar referencias individuales cuando existan.
-2. Probar tarjetas y fichas en celular, incluyendo Ñ y 0. Antes de integrar, revisar caché de tienda-v1027.js y comparar con main actualizado.
-3. Validar despieces Kids, medidas y precios. Mantener los siete kits sin precio hasta verificar pinturas y pincel. Revisar categorías, carrito, WhatsApp y descuentos.
-4. Guardar cada bloque con cambios, pruebas, pendientes y estado de publicación. No publicar datos internos de costos en la raíz pública.
+## Bloque 02 · 22 de diciembre de 2026
+
+En la tienda pública se descargaron y decodificaron las 430 imágenes principales. Todas eran distintas por contenido. 167 tenían menos de 400 px en su lado mayor. Se revisaron miniaturas de las 430 y se contrastaron 24 figuras con sus DXF. No se probaron físicamente. El documento público de Firestore devolvió NOT_FOUND. La tienda usa su base local.
+
+En esta rama se reemplazaron 4 referencias por 91 vistas SVG individuales vinculadas a los DXF de Mascazzini-Mesa-91.zip, con 517 rutas para 681 SKU. Los SVG son vistas de prototipos y no fotografías. Se precisaron 9 nombres navideños. Se corrigieron las rutas de compartir, copiar y WhatsApp con producto.html?sku= tras comprobar dos 404 en compartir/. En Chromium local a 390 px se probaron Ñ y 0, descarga de póster, compartir simulado, copia y carrito. Subtotal $750. Sin enviar pedidos. Las pruebas de descuentos contemplan usuario común y aprobado.
+
+## Próximos pasos
+
+- Ejecutar desde la raíz node pruebas/catalogo.cjs --archivos. Validar fotos de baja resolución contra originales. Prioridad a souvenirs, números, colgantes y llaveros.
+- Validar físicamente encastres 2,95 mm, tipografías, estabilidad y rendimientos. Revisar también los despieces Kids. Confirmar 38 medidas pendientes y 62 precios del catálogo. No cargar estimaciones como precios finales.
+- Revisar documento público de Firestore desde Gestión antes de sincronizar, sin sobrescribir datos. Comprobar caché y despliegue en Render tras autorizar la publicación. La referencia de producción sigue en main.

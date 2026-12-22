@@ -38,3 +38,14 @@ for(const n of [9999999,10000000,24999999,25000000]){
 const pending=d.filter(p=>p.retail==null);
 for(const p of pending)assert.equal(quote([{sku:p.sku,qty:1}],d,true).missing,1);
 console.log('Descuentos y consultas correctos');
+const core=require(process.cwd()+'/lanzamiento-v1155-core.js');
+const order=core.make({id:'MS-'+'0'.repeat(24),created:'2026-12-22T13:00:00Z',today:'2026-12-22',customer:{name:'Prueba',delivery:core.DELIVERY[0],payment:core.PAYMENT[0]},rows:['MS-C50-2-1-ENYE','MS-C50-4-1-0','MS-ART-L32'].map(sku=>({sku,qty:1})),products:d,approved:false});
+const msg=core.message(order);
+for(const token of ['MS-C50-2-1-ENYE','MS-C50-4-1-0','MS-ART-L32','A consultar','Subtotal conocido'])assert(msg.includes(token),token);
+assert.equal(order.estimate.missing,1);
+assert.equal(order.estimate.knownCents,order.lines[0].unit+order.lines[1].unit);
+for(const file of ['tienda-v1027.js','premium-v900.js']){
+ const s=fs.readFileSync(file,'utf8');
+ assert(!s.includes("'compartir/'"));assert(s.includes('producto.html?sku='));
+}
+console.log('Solicitud mixta y rutas de producto correctas');
