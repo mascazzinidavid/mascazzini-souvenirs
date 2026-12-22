@@ -206,7 +206,7 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
  diseños.forEach(([name,medidas,detalle],i)=>{
   const id=String(i+1).padStart(2,'0'),sku='MS-EXH-MDF-'+id,imageKey=sku.toLowerCase(),size=medidas+' cm';
   if(DATA.products.some(p=>p.sku===sku))return;
-  IMAGES[imageKey]='imagenes/exhibidores/mdf-'+id+'.webp';
+  IMAGES[imageKey]='imagenes/mdf-v2/mdf-'+id+'.webp';
   DATA.products.push({sku,name,category,collection:category,material:'MDF (fibrofácil)',thickness:'3 mm',size,model:'Mostrador '+id,description:detalle+' MDF crudo de 3 mm. Medidas aproximadas (ancho × profundidad × alto). Vista 3D ilustrativa. Consultá precio, armado y plazo de fabricación por WhatsApp.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,sizeApproximate:true,generatedReference:true});
  });
 })();
@@ -220,7 +220,7 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
   const id=String(n).padStart(2,'0'),sku='MS-'+(topper?'TOP-L':'ART-L')+id;
   if(existentes.has(sku))return;
   const imageKey=sku.toLowerCase();
-  IMAGES[imageKey]='imagenes/coleccion-mdf/'+tipo+id+'.webp';
+  IMAGES[imageKey]=(tipo==='fig'||n>=7?'imagenes/mdf-v2/':'imagenes/coleccion-mdf/')+tipo+id+'.webp';
   DATA.products.push({sku,name:nombre,category,collection:category,model:modelo,size,material:'MDF (fibrofácil)',thickness:'3 mm',description:detalle+' MDF crudo de 3 mm con marcado de líneas. Imagen ilustrativa. Confirmá precio y plazo por WhatsApp antes de encargar.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,sizeApproximate:true,generatedReference:true});
   existentes.add(sku);
  }
@@ -241,3 +241,26 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
   for(let k=i*3;k<i*3+3;k++)alta('fig',k+1,figuras[k]+' para pintar',tema+' · Individual',medidas[k]+' cm','Una pieza para pintar. Medida aproximada de ancho por alto. Sin pincel ni pinturas.');
  });
 })();
+
+/* Mascazzini Kids · colección a pedido */
+(()=>{
+ const category="Decoración para eventos",collection="Mascazzini Kids";
+ const modelos=[
+ ["Organizador Safari","30 × 20 × 18 cm","Dos compartimentos, asas y figuras de león y elefante en relieve."],
+ ["Luna con conejito","25 × 30 cm","Adorno de mesa con base y estrellas caladas. Sin iluminación."],
+ ["Cartel de nacimiento · Osito","Ø 27 cm","Espacios para fecha, peso y medida. Nombre de ejemplo. No incluye cordón."],
+ ["Cartel con nombre · Avioncito","50 × 30 cm","Nombre en relieve sobre nubes. Nombre de ejemplo."],
+ ["Medidor infantil · Jirafa","20 × 80 cm","Panel de pared con escala de 90 a 150 cm. La marca de 90 debe quedar a 90 cm del piso."],
+ ["Perchero infantil · Bosque","45 × 25 cm","Cuatro ganchos decorativos para accesorios livianos."],
+ ["Osito en globo aerostático","40 × 55 cm","Adorno de pared en capas con canasta, nubes y estrellas."],
+ ["Ballena con olas","45 × 40 cm","Adorno de pared con olas y aleta en relieve."]
+ ];
+ modelos.forEach(([name,size,details],i)=>{
+  const id=String(i+1).padStart(2,'0'),sku='MS-KIDS-'+id,imageKey=sku.toLowerCase();
+  if(DATA.products.some(p=>p.sku===sku))return;
+  IMAGES[imageKey]='imagenes/kids/'+id+'.webp';
+  DATA.products.push({sku,name,category,collection,model:collection,material:'MDF (fibrofácil)',thickness:'3 mm',size,sizeApproximate:true,description:details+' Fibrofácil crudo de 3 mm. Imagen ilustrativa y medidas aproximadas. Sin fijaciones de pared. Confirmamos diseño y plazo por WhatsApp.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,generatedReference:true});
+ });
+})();
+
+(()=>{const lista={"MS-EXH-MDF-01":5200,"MS-EXH-MDF-02":3500,"MS-EXH-MDF-03":10400,"MS-EXH-MDF-04":3500,"MS-EXH-MDF-05":2100,"MS-EXH-MDF-06":2600,"MS-EXH-MDF-07":2100,"MS-EXH-MDF-08":3500,"MS-TOP-L01":700,"MS-TOP-L02":700,"MS-TOP-L03":900,"MS-TOP-L04":700,"MS-TOP-L05":700,"MS-TOP-L06":900,"MS-TOP-L07":900,"MS-TOP-L08":700,"MS-ART-L25":750,"MS-ART-L01":300,"MS-ART-L02":250,"MS-ART-L03":300,"MS-ART-L26":700,"MS-ART-L04":300,"MS-ART-L05":300,"MS-ART-L06":250,"MS-ART-L27":650,"MS-ART-L07":250,"MS-ART-L08":250,"MS-ART-L09":250,"MS-ART-L28":700,"MS-ART-L10":200,"MS-ART-L11":300,"MS-ART-L12":250,"MS-ART-L29":650,"MS-ART-L13":200,"MS-ART-L14":300,"MS-ART-L15":200,"MS-ART-L30":500,"MS-ART-L16":150,"MS-ART-L17":150,"MS-ART-L18":150,"MS-ART-L31":650,"MS-ART-L19":200,"MS-ART-L20":200,"MS-ART-L21":300,"MS-ART-L39":2600,"MS-ART-L22":200,"MS-ART-L23":200,"MS-ART-L24":200,"MS-KIDS-01":10400,"MS-KIDS-02":2600,"MS-KIDS-03":2600,"MS-KIDS-04":10400,"MS-KIDS-05":3500,"MS-KIDS-06":5200,"MS-KIDS-07":10400,"MS-KIDS-08":10400};for(const p of DATA.products){const v=lista[p.sku];if(!v)continue;Object.assign(p,{retail:v*100,wholesale:v*90,reseller:v*75});p.description=p.description.replace("Consultá precio, armado y plazo","Consultá armado y plazo").replace("Confirmá precio y plazo","Confirmá el plazo").replace("Consultá su inclusión.","El precio cubre solo las piezas de MDF. Eje y herrajes no incluidos.");}})();
