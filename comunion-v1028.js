@@ -210,3 +210,34 @@ DATA.products.push({sku,name:displayName+(c?' '+c:'')+(m?' · Mod. '+m:'')+' · 
   DATA.products.push({sku,name,category,collection:category,material:'MDF (fibrofácil)',thickness:'3 mm',size,model:'Mostrador '+id,description:detalle+' MDF crudo de 3 mm. Medidas aproximadas (ancho × profundidad × alto). Vista 3D ilustrativa. Consultá precio, armado y plazo de fabricación por WhatsApp.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,sizeApproximate:true,generatedReference:true});
  });
 })();
+
+/* Mascazzini · Arte para pintar y toppers */
+(()=>{
+ const arte='Arte y juegos',eventos='Decoración para eventos';
+ const existentes=new Set(DATA.products.map(p=>p.sku));
+ function alta(tipo,n,nombre,modelo,size,detalle){
+  const topper=tipo==='top', category=topper?eventos:arte;
+  const id=String(n).padStart(2,'0'),sku='MS-'+(topper?'TOP-L':'ART-L')+id;
+  if(existentes.has(sku))return;
+  const imageKey=sku.toLowerCase();
+  IMAGES[imageKey]='imagenes/coleccion-mdf/'+tipo+id+'.webp';
+  DATA.products.push({sku,name:nombre,category,collection:category,model:modelo,size,material:'MDF (fibrofácil)',thickness:'3 mm',description:detalle+' MDF crudo de 3 mm con marcado de líneas. Imagen ilustrativa. Confirmá precio y plazo por WhatsApp antes de encargar.',lead:'',availability:'A pedido',stock:null,retail:null,wholesale:null,reseller:null,active:true,custom:false,imageKey,sizeApproximate:true,generatedReference:true});
+  existentes.add(sku);
+ }
+ const tops=['Feliz cumple','Mis 15','Mi bautismo','Mi comunión','Nuestra boda','Mi primer año','Baby shower','Felicidades'];
+ const motivos=['Globos, banderines y estrellas','Tiara, rosas y mariposas','Ángel sobre una nube','Cáliz, espigas y uvas','Alianzas y flores','Osito con globo','Cochecito con moño','Girasoles y cinta'];
+ tops.forEach((t,i)=>alta('top',i+1,'Topper · '+t,'Topper para torta','15 × '+['16,8','17,2','18,1','17,3','17,3','18,1','20,8','15,8'][i]+' cm',motivos[i]+'. Una pieza. La altura incluye el palito. Usá una funda apta para contacto alimentario en la parte que se inserta.'));
+ const temas=['Animales','Dinosaurios','Fantasía','Vehículos','Jardín','Números','Espacio','Mar'];
+ const figuras=['León','Vaquita','Elefante','Tiranosaurio rex','Triceratops','Dinosaurio de cuello largo','Princesa','Unicornio','Castillo','Camión de bomberos','Tractor','Avión','Mariposa','Girasol','Tulipán','Uno · Manzana','Dos · Peras','Tres · Estrellas','Cohete','Saturno','Luna','Ballena','Pez','Tortuga'];
+ const medidas=['10 × 10','8,5 × 10','10 × 9,5','10 × 9,6','10 × 9,3','7,6 × 10','8,6 × 10','8,8 × 10','8,9 × 10','10 × 7,3','10 × 9,5','10 × 8,4','10 × 7,3','9,2 × 10','7,5 × 10','5,5 × 10,5','5,5 × 10,5','5,5 × 10,5','7 × 10','10 × 7,1','10 × 10','10 × 6,4','10 × 6,2','10 × 6,7'];
+ temas.forEach((tema,i)=>{
+  const grupo=figuras.slice(3*i,3*i+3).join(', ').toLowerCase();
+  if(i===7)alta('fig',39,'Rompecabezas para pintar · Mar','Tablero con encastres','24 × 17 cm','Tablero de dos capas con tres figuras extraíbles: ballena, pez y tortuga. Orificios en el dorso para retirar las piezas. Sin pinturas.');
+  else {
+   const medida=i===5?'5,5 × 10,5 cm por tarjeta':'10 cm en el lado mayor de cada figura';
+   alta('fig',25+i,'Trío para pintar · '+tema,'Solo MDF',medida,'Tres piezas: '+grupo+'. Sin pincel ni pinturas.');
+   alta('fig',32+i,'Kit para pintar · '+tema,'Con pinturas y pincel',medida,'Tres piezas: '+grupo+'. Opción con pincel y pinturas. Colores, cantidad y disponibilidad de insumos a confirmar por WhatsApp.');
+  }
+  for(let k=i*3;k<i*3+3;k++)alta('fig',k+1,figuras[k]+' para pintar',tema+' · Individual',medidas[k]+' cm','Una pieza para pintar. Medida aproximada de ancho por alto. Sin pincel ni pinturas.');
+ });
+})();
