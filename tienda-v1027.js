@@ -24,7 +24,7 @@ function referenciaCaracter(p){
  const valor=match[1]==='ENYE'?'Ñ':match[1]||match[2];
  return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong><small>Vista del diseño</small>';
 }
-function card(p){const short=(p.size||'Medida a confirmar').replace(/\s*\(alto × ancho; confirmar por modelo\)/,'');return `<article class="product"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver ${esc(p.name)}">${img(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(p.name)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>${esc(p.model||p.category)}</span><span>${esc(p.sku)}</span></div><h3>${esc(p.name)}</h3><span class="size">${esc(short)}</span>${p.samplePhoto?'<small>Vista del diseño</small>':referenciaCaracter(p)||(p.generatedReference?'<small>Imagen ilustrativa · IA</small>':'')}<span class="price">${p.retail==null?'Precio a consultar':new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(p.retail/100)}</span>${window.MS_TRADE_APPROVED?`<div class="ms-trade-prices" style="font-size:13px;line-height:1.5"><span>Mayorista: ${money(p.wholesale)}</span><br><span>Comunidad Mascazzini: ${money(p.reseller)}</span></div>`:''}<div class="ms-card-actions"><button class="btn outline" data-view="${esc(p.sku)}">Ver modelo</button><button class="ms-add" data-add="${esc(p.sku)}" aria-label="Agregar ${esc(p.name)} al carrito" title="Agregar al carrito">+</button></div></div></article>`}
+function card(p){const short=(p.size||'Medida a confirmar').replace(/\s*\(alto × ancho; confirmar por modelo\)/,'');return `<article class="product"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver ${esc(p.name)}">${img(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(p.name)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>${esc(p.model||p.category)}</span><span>${esc(p.sku)}</span></div><h3>${esc(p.name)}</h3><span class="size">${esc(short)}</span>${(p.birthdayReference||p.samplePhoto)?'<small>Vista del diseño</small>':referenciaCaracter(p)||(p.generatedReference?'<small>Imagen ilustrativa · IA</small>':'')}<span class="price">${p.retail==null?'Precio a consultar':new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(p.retail/100)}</span>${window.MS_TRADE_APPROVED?`<div class="ms-trade-prices" style="font-size:13px;line-height:1.5"><span>Mayorista: ${money(p.wholesale)}</span><br><span>Comunidad Mascazzini: ${money(p.reseller)}</span></div>`:''}<div class="ms-card-actions"><button class="btn outline" data-view="${esc(p.sku)}">Ver modelo</button><button class="ms-add" data-add="${esc(p.sku)}" aria-label="Agregar ${esc(p.name)} al carrito" title="Agregar al carrito">+</button></div></div></article>`}
 function hollowLetter(p){return p.category==='Letras huecas'&&/^MS-C39-1-[12]-(?:[A-Z]|ENYE)$/.test(p.sku)?(p.sku.endsWith('-ENYE')?'Ñ':p.sku.split('-').pop()):''}
 function hollowCard(p,variants){const letter=hollowLetter(p);return `<article class="product ms125-pair"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver letra hueca ${esc(letter)}">${img(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: letra hueca ${esc(letter)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>MDF crudo · 3 mm</span></div><h3>Letra hueca ${esc(letter)}</h3><div class="ms125-variants" aria-label="Medidas disponibles">${variants.map(v=>`<a href="${esc(productPath(v.sku))}"><span>${esc(v.size.replace(' cm de alto ×',' cm ×').replace(' cm de fondo',' cm'))}</span><b>${v.retail?money(v.retail):'Consultar'}</b></a>`).join('')}</div></div></article>`}
 function matchNatural(p,q){if(!q)return true;let id=norm(q).replace(/[^a-z0-9]/g,'');if(id&&id===norm(p.sku).replace(/[^a-z0-9]/g,''))return true;if(typeof DATA!=='undefined'&&id&&/^[a-z]+[0-9a-z]*[0-9]/.test(id)){
@@ -77,14 +77,14 @@ function activarVista(photo,p){
  photo.setAttribute('aria-label','Ver imagen completa de '+p.name);
  photo.onclick=()=>vistaGrande(img.src,img.alt);
  photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}};
- const alt=p.previousIllustration||p.samplePhoto||p.frontPreview;
+ const alt=p.birthdayReference||p.previousIllustration||p.samplePhoto||p.frontPreview;
  if(!alt)return;
  const first=img.getAttribute('src');
  const views=document.createElement('div');
  views.className='ms1301-switch';
  const note=document.createElement('small');
  note.setAttribute('aria-live','polite');
- const labels=p.previousIllustration?['Diseño','Referencia anterior']:p.samplePhoto?['Diseño','Foto de muestra']:['Foto','Vista del frente'];
+ const labels=(p.birthdayReference||p.previousIllustration)?['Diseño','Referencia anterior']:p.samplePhoto?['Diseño','Foto de muestra']:['Foto','Vista del frente'];
  const buttons=labels.map((text,i)=>{
   const btn=document.createElement('button');
   btn.type='button';btn.textContent=text;
@@ -92,7 +92,7 @@ function activarVista(photo,p){
    img.src=i?alt:first;
    img.alt=p.name+' · '+text;
    buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
-   note.textContent=p.previousIllustration?(i?'Ilustración anterior generada con IA. La tipografía puede variar.':'Vista del número y su base individual.'):p.samplePhoto?(i?'Foto de referencia. El diseño de corte puede variar.':'Vista del corte y marcado, sin argolla.'):(i?'Frente ilustrativo del taller. Las proporciones pueden variar según la medida.':'Tocá la imagen para verla completa.');
+   note.textContent=p.birthdayReference?(i?'Referencia anterior. El diseño de taller puede variar.':'Diseño de taller con base. Tocá para ampliar.'):p.previousIllustration?(i?'Ilustración anterior generada con IA. La tipografía puede variar.':'Vista del número y su base individual.'):p.samplePhoto?(i?'Foto de referencia. El diseño de corte puede variar.':'Vista del corte y marcado, sin argolla.'):(i?'Frente ilustrativo del taller. Las proporciones pueden variar según la medida.':'Tocá la imagen para verla completa.');
   };
   views.append(btn);
   return btn;

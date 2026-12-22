@@ -99,3 +99,17 @@ for(const p of paired){
 }
 assert.equal(d.filter(p=>p.category==='Porta celulares').length,18);
 console.log('89 pares de presentaciones y 18 portacelulares');
+const bdays=d.filter(p=>p.birthdayReference);
+assert.equal(bdays.length,82);
+assert.equal(new Set(bdays.map(p=>images[p.imageKey])).size,41);
+for(const p of bdays){
+ const path=images[p.imageKey];
+ assert.equal(path,'imagenes/cumple-1304/'+p.sku.slice(0,-2)+'.svg');
+ assert(p.birthdayReference.endsWith('.webp')&&p.birthdayReference!==path);
+ assert(context.presentacion05(p).every(v=>v.birthdayReference===p.birthdayReference));
+ if(process.argv.includes('--archivos')){
+  assert(fs.statSync(p.birthdayReference).size>0);
+  assert(fs.readFileSync(path,'utf8').includes('<title>'+p.name+'</title>'),p.sku);
+ }
+}
+console.log('41 diseños de cumpleaños, 82 fichas y sus referencias');

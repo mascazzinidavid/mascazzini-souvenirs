@@ -319,3 +319,21 @@ for (const item of DATA.products) {
  item.generatedReference = false;
  item.description = 'Número de mesa en MDF crudo de 3 mm. Incluye un dígito y una base individual. Altura armada de 12 cm. Para formar un número de dos cifras, agregá ambos dígitos al carrito. Confirmamos el plazo antes de fabricar.';
 }
+
+// Bloque 06 · Cada pareja comparte una vista. Conservar la referencia una sola vez.
+(() => {
+ const originals = new Map();
+ for (const item of DATA.products) {
+  if (!/^MS-(?:18-0[1-5]|[234578]0-0[1-6])-[SC]$/.test(item.sku)) continue;
+  const key=item.imageKey;
+  if(!originals.has(key)) originals.set(key,IMAGES[key]);
+  item.birthdayReference=originals.get(key);
+  IMAGES[key]='imagenes/cumple-1304/'+item.sku.slice(0,-2)+'.svg';
+  item.vectorPreview=true;
+  item.generatedReference=false;
+  item.thickness='3 mm';
+  const type=item.category==='Souvenirs'?'Souvenir':'Centro de mesa';
+  const custom=item.sku.slice(-4,-2)==='05' && !item.sku.startsWith('MS-18-');
+  item.description=type+' de MDF crudo de 3 mm con base. '+item.size+'. Vista ilustrativa del diseño de taller. '+(custom?'Consultá el agregado de nombre por WhatsApp. ':'')+'Confirmamos las medidas finales, el precio y el plazo antes de fabricar.';
+ }
+})();
