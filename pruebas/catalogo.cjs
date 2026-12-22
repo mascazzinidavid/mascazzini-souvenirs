@@ -79,3 +79,23 @@ for(const model of [2,3,8])for(let value=0;value<10;value++){
  }
 }
 console.log('Tres series completas de números, con referencias anteriores');
+Object.assign(context,{products:d,productPath:k=>'producto.html?sku='+k,pic:p=>images[p.imageKey],money:String});
+vm.runInContext(src.slice(src.indexOf('function presentacion05('),src.indexOf('function datosTelefono05(')),context);
+const paired=d.filter(p=>['Souvenirs','Centros de mesa'].includes(p.category));
+assert.equal(paired.length,178);
+assert.equal(new Set(paired.map(p=>p.imageKey)).size,89);
+for(const p of paired){
+ const pair=context.presentacion05(p);
+ assert.equal(pair.length,2);
+ assert.equal(pair[0].category,'Souvenirs');
+ assert.equal(pair[1].category,'Centros de mesa');
+ assert(pair[0].heightCm<pair[1].heightCm);
+ const html=context.selector05(p,pair);
+ for(const v of pair){
+  assert(v.widthCm>0&&v.heightCm>0&&v.retail>0,v.sku);
+  assert(html.includes('producto.html?sku='+v.sku+'"'+(p===v?' aria-current="page"':'')),v.sku);
+  assert(html.includes(context.medida05(v))&&html.includes('<b>'+v.retail+'</b>'),v.sku);
+ }
+}
+assert.equal(d.filter(p=>p.category==='Porta celulares').length,18);
+console.log('89 pares de presentaciones y 18 portacelulares');

@@ -231,3 +231,25 @@ body:has(.ms1301-view[open]){overflow:hidden}
 .ms1301-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
 html body .ms1301-scroll img{display:block;margin:auto;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;cursor:zoom-in}
 html body .ms1301-scroll.large img{width:200%!important;height:200%!important;cursor:zoom-out}
+
+/* Presentaciones y portacelulares */
+.ms05-card-size{display:block;font-size:12px;line-height:1.4}
+.ms05-pair,.ms05-phone,.ms05-phones{margin:16px 0;font-size:15px;line-height:1.4;text-align:left}
+.ms05-pair>div,.ms05-phones>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.ms05-pair a,.ms05-phones a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border:1px solid #d6c9b6;border-radius:14px;background:#fff;color:#35261a;font-size:14px;text-align:center;text-decoration:none}
+.ms05-pair a[aria-current],.ms05-phones a[aria-current]{border-color:#ad0c1d;box-shadow:inset 0 0 0 1px #ad0c1d;background:#fff9ed}
+.ms05-pair a b{font-size:16px}
+.ms05-pair a small{margin-top:auto;border-radius:20px;padding:5px 9px;background:#f2eee7;color:#35261a;font-weight:600}
+.ms05-pair a[aria-current] small{background:#ffcf32}
+.ms05-pair>small{display:block}
+.ms05-scale{height:90px;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ms05-scale img{width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+.ms05-phone{padding:14px;background:#fff7e4;color:#38251c;border-radius:14px}
+.ms05-phone p{margin:4px 0 10px}
+.ms05-phone label{display:block;font-weight:600;margin-top:8px}
+.ms05-phone :is(input,select){display:block;width:100%;padding:9px;margin-top:3px;box-sizing:border-box;min-height:44px;background:white;color:#30221a;border:1px solid #b3a384;border-radius:8px;font:16px system-ui}
+.ms05-phones summary{cursor:pointer;font-weight:bold;padding:10px 0}
+.ms05-phones>div{grid-template-columns:repeat(3,minmax(0,1fr));max-height:45vh;overflow:auto}
+.ms05-phones a{font-size:12px;overflow-wrap:anywhere}
+.ms05-phones img{width:100%;height:94px;object-fit:contain}
+@media(max-width:365px){.ms05-pair a{font-size:12px}.ms05-pair a small{padding:5px}}
