@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),cfg=window.MS_CLOUD,admin=document.body.dataset.admin==='true';
 if(!cfg?.apiKey||!cfg?.projectId){const panel=document.getElementById('login');panel.replaceChildren();let t=document.createElement('h1'),a=document.createElement('a'),info=document.createElement('p');t.textContent='Acceso temporalmente inactivo';info.textContent='Esta copia de prueba funciona sin conexión a cuentas. Podés armar una solicitud y consultar las condiciones por WhatsApp.';a.href='catalogo.html';a.textContent='Ir al catálogo';panel.append(t,info,a);return;}const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}, button=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=()=>run(fn);return b};
-const status=s=>{$('status').textContent=s}, money=c=>Number.isSafeInteger(c)&&c>=0?new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(c/100):'A consultar';
+const status=s=>{const f=$('registration-status');if(f)f.textContent=s;$('status').textContent=f?'':s}, money=c=>Number.isSafeInteger(c)&&c>=0?new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(c/100):'A consultar';
 const MIN_W=10000000,MIN_C=25000000,SESSION='ms-commercial-v1024';let session=null,profile=null,products=[],cart=new Map(),busy=false;const authURL='https://identitytoolkit.googleapis.com/v1/accounts:',root='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/';
 const key='key='+encodeURIComponent(cfg.apiKey),path=uid=>'comercios/'+encodeURIComponent(uid),orders=uid=>path(uid)+'/solicitudes';
 async function request(url,options={}){const r=await fetch(url,{...options,cache:'no-store'});if(r.status===404)return null;let j=await r.json();if(!r.ok)throw Error(r.status===403?'Acceso denegado. Verificá la aprobación o las reglas de Firebase.':r.status===401?'Sesión vencida. Volvé a ingresar.':j.error?.message==='EMAIL_EXISTS'?'La cuenta ya existe. Ingresá con tu contraseña.':'No se pudo completar la operación. Revisá los datos o la conexión.');return j}
@@ -12,15 +12,80 @@ async function get(p){const j=await request(root+p+'?'+key,{headers:hdr()});retu
 async function list(p){let out=[],next='';do{let j=await request(root+p+'?'+key+'&pageSize=100'+(next?'&pageToken='+encodeURIComponent(next):''),{headers:hdr()});out.push(...(j?.documents||[]).map(d=>({...decode(d),id:d.name.split('/').pop(),time:d.updateTime})));next=j?.nextPageToken||''}while(next);return out}
 async function write(p,data,time=null){let url=root+p+'?'+key+'&'+(time?'currentDocument.updateTime='+encodeURIComponent(time):'currentDocument.exists=false');if(time)for(const k of Object.keys(data))url+='&updateMask.fieldPaths='+encodeURIComponent(k);const j=await request(url,{method:'PATCH',headers:hdr(),body:JSON.stringify({fields:fields(data)})});if(!j)throw Error('No se guardó el registro.');return j}
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn()}catch(e){status(e.message)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
-function clear(){if(!admin)sessionStorage.removeItem(SESSION);session=null;profile=null;cart.clear();products=[];$('login').hidden=false;$('logout').hidden=true;$('app').hidden=true;$('work').replaceChildren();$('pass').value='';status('Sesión cerrada.')}
-function ready(){ $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;$('identity').textContent=session.email; }
+function clear(){if(!admin)sessionStorage.removeItem(SESSION);session=null;profile=null;cart.clear();products=[];$('login').hidden=false;$('logout').hidden=true;$('app').hidden=true;$('work').replaceChildren();$('work').classList.remove('ms-company-registration');$('pass').value='';status('Sesión cerrada.')}
+function ready(){ $('work').classList.remove('ms-company-registration'); $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;$('identity').textContent=session.email; }
 function saveSession(){if(!admin)sessionStorage.setItem(SESSION,JSON.stringify({localId:session.localId,email:session.email,idToken:session.idToken,expires:Date.now()+Number(session.expiresIn||3600)*1000-30000}));}
 async function loadProfile(){profile=await get(path(session.localId));ready();if(!profile){showRegistration(false);return}renderCustomer()}
-function showRegistration(createAccount=true){const root=$('work');$('login').hidden=true;$('app').hidden=false;$('logout').hidden=true;root.replaceChildren(el('h2','Solicitud de cuenta comercial'),el('p','Completá los datos de tu comercio antes de crear tu cuenta. Una vez aprobada podrás ver ambos precios especiales.'));let form=el('form'),inputs={};for(const [k,label,max,required,type] of [['comercio','Nombre del comercio',120,true,'text'],['localidad','Localidad',100,true,'text'],['provincia','Provincia',100,true,'text'],['contacto','Nombre y apellido del responsable',100,true,'text'],['telefono','WhatsApp de contacto',40,true,'tel'],['rubro','Rubro / actividad comercial',100,true,'text'],['red','Instagram o sitio web (opcional)',180,false,'text']]){let l=el('label',label),x=el('input');x.type=type;x.required=required;x.maxLength=max;l.append(x);form.append(l);inputs[k]=x}let email,pass;if(createAccount){email=el('input');email.type='email';email.required=true;email.maxLength=254;email.autocomplete='email';pass=el('input');pass.type='password';pass.minLength=8;pass.required=true;pass.autocomplete='new-password';for(const [label,x] of [['Correo electrónico',email],['Contraseña (mínimo 8 caracteres)',pass]]){let l=el('label',label);l.append(x);form.append(l)}}let consent=el('label',null,'check'),check=el('input');check.type='checkbox';check.required=true;consent.append(check,el('span','Autorizo el uso de estos datos para evaluar mi solicitud y gestionar pedidos comerciales.'));form.append(consent);let b=el('button','Enviar solicitud','primary');form.append(b);form.onsubmit=e=>{e.preventDefault();run(async()=>{let data={tipo:'Comercial',estado:'Pendiente',nivel:'Sin aprobar'};for(const k in inputs){data[k]=inputs[k].value.trim();if(inputs[k].required&&!data[k])throw Error('Completá todos los datos obligatorios.')}if(createAccount&&!session){session=await auth('signUp',email.value.trim(),pass.value);pass.value='';saveSession()}if(!session)throw Error('Ingresá a tu cuenta.');data.email=session.email;await write(path(session.localId),data);await loadProfile();status('Solicitud enviada. Te habilitaremos los precios después de revisar los datos.')})};root.append(form,button('Volver al acceso',clear))}
+function showRegistration(createAccount=true){
+ const root=$('work');$('login').hidden=true;$('app').hidden=false;$('logout').hidden=true;
+ root.classList.add('ms-company-registration');
+ root.replaceChildren(el('h2',createAccount?'Registrá tu empresa':'Completá el registro de tu empresa'),
+ el('p','Solicitá acceso a precios mayoristas y de Comunidad Mascazzini. Revisamos tu solicitud antes de habilitar los beneficios. No tiene costo.'));
+ if(!createAccount&&session?.email)root.append(el('p','Cuenta: '+session.email,'muted'));
+ const form=el('form'),inputs={};form.className='ms-reg-form';
+ const section=title=>{const f=el('fieldset',null,'ms-reg-section'),g=el('div',null,'ms-reg-fields');f.append(el('legend',title),g);form.append(f);return g};
+ const company=section('Tu comercio');
+ function add(container,k,title,max,required,type='text',auto='',wide=false){
+  const l=el('label',title),x=el('input');x.type=type;x.required=required;x.maxLength=max;if(auto)x.autocomplete=auto;
+  if(wide)l.className='ms-reg-wide';l.append(x);container.append(l);inputs[k]=x;return x;
+ }
+ add(company,'comercio','Nombre de la empresa o comercio',120,true,'text','organization',true);
+ const rubro=el('select'),rl=el('label','Rubro');rubro.required=true;rubro.setAttribute('aria-label','Rubro');
+ rubro.append(new Option('Elegí tu actividad',''),...['Cotillón y fiestas','Organización de eventos','Repostería y candy bar','Regalería y decoración','Revendedor/a','Emprendimiento','Otro comercio'].map(v=>new Option(v,v)));
+ rl.className='ms-reg-wide';rl.append(rubro);company.append(rl);inputs.rubro=rubro;
+ add(company,'localidad','Localidad',100,true,'text','address-level2');
+ add(company,'provincia','Provincia',100,true,'text','address-level1');
+ const contact=section('Datos de contacto');
+ add(contact,'contacto','Nombre y apellido',100,true,'text','name',true);
+ add(contact,'telefono','WhatsApp',40,true,'tel','tel',true);
+ const optional=el('details',null,'ms-reg-wide');optional.append(el('summary','Agregar Instagram o sitio web (opcional)'));contact.append(optional);add(optional,'red','Instagram o sitio web',180,false,'text','url',true);
+ let email,pass;
+ if(createAccount){
+  const access=section('Creá tu acceso');
+  email=el('input');email.type='email';email.required=true;email.maxLength=254;email.autocomplete='email';
+  pass=el('input');pass.type='password';pass.minLength=8;pass.required=true;pass.autocomplete='new-password';
+  for(const [title,x] of [['Correo electrónico',email],['Contraseña (mín. 8 caracteres)',pass]]){const l=el('label',title);l.className='ms-reg-wide';l.append(x);access.append(l)}
+ }
+ const consent=el('label',null,'check ms-reg-agree'),check=el('input');check.type='checkbox';check.required=true;
+ const consentText=el('span','Autorizo el uso de mis datos para evaluar la solicitud y gestionar pedidos. ');
+ const privacy=el('a','Política de privacidad');privacy.href='privacidad.html';privacy.target='_blank';privacy.rel='noopener noreferrer';consentText.append(privacy);consent.append(check,consentText);form.append(consent);
+ const b=el('button','Enviar solicitud','primary ms-company-register-button');b.type='submit';const feedback=el('p');feedback.id='registration-status';feedback.setAttribute('role','status');form.append(b,feedback);
+ form.onsubmit=event=>{event.preventDefault();if(!form.reportValidity())return;run(async()=>{
+  let data={tipo:'Comercial',estado:'Pendiente',nivel:'Sin aprobar'};
+  for(const k in inputs){data[k]=inputs[k].value.trim();if(inputs[k].required&&!data[k])throw Error('Completá todos los datos obligatorios.')}
+  if(createAccount&&!session){
+   try{session=await auth('signUp',email.value.trim(),pass.value)}
+   catch(err){if(/cuenta ya existe/i.test(err.message))throw Error('Ese correo ya tiene una cuenta. Volvé al acceso e ingresá con tu contraseña para continuar.');throw err;}
+   pass.value='';pass.required=false;pass.disabled=true;email.disabled=true;saveSession();
+  }
+  if(!session)throw Error('Ingresá a tu cuenta.');
+  data.email=session.email;
+  try{
+   const existing=await get(path(session.localId));
+   if(existing){await loadProfile();status('Tu cuenta comercial ya está registrada.');return}
+   await write(path(session.localId),data);
+  }catch(err){
+   b.textContent='Reintentar solicitud';
+   try{if(await get(path(session.localId))){await loadProfile();status('Tu solicitud ya está registrada.');return}}catch{}
+   throw Error('Tu acceso fue creado, pero no pudimos registrar la empresa. No crees otra cuenta: reintentá o ingresá con el mismo correo. '+err.message);
+  }
+  await loadProfile();if(location.search)history.replaceState(null,'',location.pathname);status('¡Solicitud enviada! Podés ingresar con tu correo para consultar la aprobación.');
+ })};
+ const footer=el('div',null,'ms-reg-foot');footer.append(button('Ya tengo una cuenta · Volver al acceso',()=>{clear();if(location.search)history.replaceState(null,'',location.pathname)}));
+ root.append(form,footer);status('');
+}
 async function loadProducts(){if(!admin){profile=await get(path(session.localId));if(profile?.estado!=='Aprobado'||!['Comercial','Mayorista','Revendedor'].includes(profile.nivel))throw Error('Tu cuenta no está habilitada.');}const cloud=await get('publico/catalogo');let changes=cloud?JSON.parse(cloud.contenido):{};products=DATA.products.map(p=>{let v=changes[p.sku]||{},out={...p,...v};return {...out,...window.MS_DISCOUNTS.prices(out.retail)}}).filter(p=>p.active!==false);}
 
-function renderCustomer(){const root=$('work');root.replaceChildren(el('h2',profile.comercio),el('p','Estado: '+profile.estado+(profile.estado==='Aprobado'?' · Cuenta comercial':''),'muted'),button('Actualizar estado',loadProfile));if(profile.estado!=='Aprobado') {root.append(el('p',profile.estado==='Pendiente'?'Tu solicitud está pendiente de revisión.':'Tu cuenta no está habilitada. Consultanos por WhatsApp.'));return}root.append(el('p','Mayorista desde '+money(MIN_W)+' · Comunidad Mascazzini desde '+money(MIN_C)+'. Mínimos sobre el valor minorista de referencia.'),el('p','Tu cuenta está habilitada para ambos precios: mayorista 10% menos y Comunidad Mascazzini 25% menos sobre el minorista. Los precios sin definir se cotizan por separado.'),button('Ver catálogo',()=>{location.href='catalogo.html'}),button('Armar pedido',async()=>{await loadProducts();renderOrder()} ,'primary'),button('Mis solicitudes',showHistory),button('Recursos comerciales',renderResources));}
-
+function renderCustomer(){
+ const root=$('work');root.classList.remove('ms-company-registration');root.replaceChildren(el('h2',profile.comercio),el('p','Estado: '+profile.estado+(profile.estado==='Aprobado'?' · Cuenta comercial':''),'muted'));
+ if(profile.estado!=='Aprobado'){
+  const pending=el('div',null,'ms-company-pending');
+  pending.append(el('strong',profile.estado==='Pendiente'?'¡Tu solicitud está registrada!':'Tu cuenta no está habilitada'),el('p',profile.estado==='Pendiente'?'El equipo revisará tu solicitud. Mientras tanto podés consultar el catálogo y comprar como cliente minorista.':'Consultanos por WhatsApp si necesitás ayuda.'));
+  const catalog=el('a','Ver catálogo','ms-company-shop');catalog.href='catalogo.html';root.append(pending,button('Actualizar estado',loadProfile),catalog);return;
+ }
+ const catalog=el('a','Comprar en el catálogo','ms-company-shop');catalog.href='catalogo.html';
+ root.append(el('p','Mayorista: 10% desde $100.000 · Comunidad Mascazzini: 25% desde $250.000. Los mínimos se calculan sobre el precio minorista de referencia.'),catalog,button('Armar pedido comercial',async()=>{await loadProducts();renderOrder()}),button('Mis solicitudes',showHistory),button('Recursos comerciales',renderResources),button('Actualizar estado',loadProfile));
+}
 async function renderResources(){await loadProducts();const root=$('work');root.replaceChildren(el('h2','Comunidad Mascazzini · Recursos'),el('p','Cuenta comercial aprobada. El descuento efectivo depende del mínimo de cada pedido.'),button('Volver a mi cuenta',loadProfile));const card=el('section',null,'mspro-credential');card.append(el('strong','MASCAZZINI SOUVENIRS'),el('h3',profile.comercio),el('p','Cuenta comercial aprobada'),el('p','Mayorista: 10% desde $100.000 · Comunidad Mascazzini: 25% desde $250.000'),el('small','Credencial informativa, no sustituye la verificación de cuenta.'));root.append(card);const csvCell=v=>'"'+String(v??'').replace(/^(?:[\s\uFEFF]*[=+@-]|[\t\r\n])/,"'$&").replace(/"/g,'""')+'"';function saveCsv(priced){const rows=[priced?['SKU','Modelo','Categoría','Medida','Minorista ARS','Mayorista ARS','Comunidad ARS']:['SKU','Modelo','Categoría','Medida']];for(const p of products){const row=[p.sku,p.name,p.category,p.size];if(priced)row.push(...[p.retail,p.wholesale,p.reseller].map(v=>v==null?'A consultar':(v/100).toFixed(2).replace('.',',')));rows.push(row)}const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=priced?'mascazzini-lista-comercial.csv':'mascazzini-catalogo-sin-precios.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}root.append(button('Catálogo sin precios (CSV)',()=>saveCsv(false)),button('Lista comercial (CSV)',()=>saveCsv(true)),el('p','Archivos con los modelos activos y los precios actuales al momento de descargar. Los valores sin definir quedan a consultar.','muted'));}
 
 function renderOrder(){let root=$('work');root.replaceChildren(el('h2','Armar pedido comercial'),button('Volver a mi cuenta',loadProfile));const q=el('input');q.type='search';q.placeholder='Buscar producto, código o categoría';q.setAttribute('aria-label','Buscar productos');let results=el('div'),summary=el('section',null,'product');root.append(q,summary,results);let min=MIN_W;
@@ -33,5 +98,10 @@ async function showHistory(){await loadProducts();const history=await list(order
 async function showAdmin(){let accounts=await list('comercios');ready();const root=$('work');root.replaceChildren(el('h2','Cuentas comerciales'),el('p',accounts.length+' solicitudes registradas'),button('Actualizar',showAdmin));for(const a of accounts){let c=el('div',null,'product');c.append(el('h3',a.comercio),el('p',`${a.contacto} · ${a.localidad}${a.provincia?", "+a.provincia:""} · ${a.telefono} · ${a.email} · ${a.rubro||"Rubro no informado"}${a.red?" · "+a.red:""}`),el('p',`Solicita: ${a.tipo} · Estado: ${a.estado} · Nivel: ${a.nivel}`,'muted'));for(const [text,estado,nivel] of [['Aprobar cuenta comercial','Aprobado','Comercial'],['Bloquear / rechazar','Rechazado','Sin aprobar']])c.append(button(text,async()=>{if(!confirm(text+' a '+a.comercio+'?'))return;await write(path(a.id),{estado,nivel},a.time);await showAdmin();status('Cuenta actualizada.')}));c.append(button('Ver solicitudes',async()=>{let reqs=await list(orders(a.id));await loadProducts();root.replaceChildren(el('h2','Solicitudes de '+a.comercio),button('Volver a cuentas',showAdmin));for(const x of reqs){let card=el('div',null,'product');card.append(el('strong',x.estado+' · '+x.fecha.slice(0,10)),el('p','Referencia: '+x.id,'muted'));renderItems(card,x);for(let estado of ['En revisión','Confirmada','Rechazada','Entregada'])card.append(button(estado,async()=>{await write(orders(a.id)+'/'+x.id,{estado},x.time);await showAdmin();status('Estado actualizado.')}));root.append(card)}if(!reqs.length)root.append(el('p','Sin solicitudes.'))}));root.append(c)}}
 $('loginform').onsubmit=e=>{e.preventDefault();run(async()=>{let email=$('email').value.trim(),pass=$('pass').value;try{session=await auth('signInWithPassword',email,pass);if(admin){if(session.localId!==cfg.adminUid){clear();throw Error('Cuenta no autorizada.')}await showAdmin()}else{if(session.localId===cfg.adminUid){clear();throw Error('Usá el acceso de administración.')}saveSession();await loadProfile()}status('')}finally{$('pass').value=''}})};
 if(!admin){$('signup').onclick=()=>{session=null;sessionStorage.removeItem(SESSION);showRegistration(true)};$('reset').onclick=()=>run(async()=>{let email=$('email').value.trim();if(!email||!$('email').checkValidity())throw Error('Ingresá tu correo electrónico.');await request(authURL+'sendOobCode?'+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email})});status('Si la cuenta existe, revisá tu correo para recuperar la contraseña.')})}
-$('logout').onclick=clear;if(!admin){try{let old=JSON.parse(sessionStorage.getItem(SESSION)||'null');if(old&&old.expires>Date.now()){session=old;run(loadProfile)}else sessionStorage.removeItem(SESSION)}catch{sessionStorage.removeItem(SESSION)}}
+$('logout').onclick=clear;
+if(!admin){
+ let resumed=false;
+ try{let old=JSON.parse(sessionStorage.getItem(SESSION)||'null');if(old&&old.expires>Date.now()){session=old;resumed=true;run(loadProfile)}else sessionStorage.removeItem(SESSION)}catch{sessionStorage.removeItem(SESSION)}
+ if(!resumed&&new URLSearchParams(location.search).get('registro')==='1')showRegistration(true);
+}
 })();
