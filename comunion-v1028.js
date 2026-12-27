@@ -356,3 +356,31 @@ for (const item of DATA.products) {
   const p=bySku.get(sku);if(p)p.enhancedPhoto='imagenes/fotos-1314/'+sku+'.webp';
  }
 })();
+
+// 13.1.6 · Imagen comercial primero, geometría técnica como vista secundaria.
+(() => {
+ const previous=new Map(Object.entries(IMAGES));
+ const families={'2':'imagenes/crudo/letras-pie.webp','3':'imagenes/crudo/candy-letras.webp','4':'imagenes/referencias/cinco.webp','8':'imagenes/crudo/nombre.webp'};
+ for(const p of DATA.products){
+  if(p.active===false)continue;
+  const technical=previous.get(p.imageKey);
+  if(!technical?.endsWith('.svg'))continue;
+  let primary=null;
+  if(p.birthdayReference||p.samplePhoto){
+   primary=p.birthdayReference||p.samplePhoto;
+   p.catalogVisualKind='catalogo';
+   p.description=p.description.replace('Vista ilustrativa del diseño de taller.','Imagen original del catálogo. Consultá también la vista de fabricación.')
+    .replace('La ilustración muestra el diseño de corte y marcado. La foto es una muestra anterior y puede variar en detalles.','La imagen principal es la referencia original del catálogo. La vista de fabricación muestra el corte y marcado actual; algunos detalles pueden variar.');
+  }else if(p.previousIllustration){
+   primary=p.previousIllustration;p.catalogVisualKind='ilustracion';p.generatedReference=true;
+   p.description=p.description.replace('Vista ilustrativa del diseño.','Imagen ilustrativa del carácter; la segunda vista muestra el diseño de corte.');
+  }else if(/^MS-C50-(?:[238]-1-(?:[A-Z]|ENYE)|4-1-[0-9])$/.test(p.sku)){
+   const model=p.sku.split('-')[2];
+   if(p.sku==='MS-C50-4-1-5'){primary=families[model];p.catalogVisualKind='catalogo'}
+   else{primary='imagenes/mdf-1316/'+p.sku+'.webp';p.catalogVisualKind='simulacion';p.familyReference=families[model];p.generatedReference=false}
+   p.description=p.description.replace('Vista vectorial del diseño.',p.catalogVisualKind==='simulacion'?'Simulación del carácter armado en MDF; la segunda vista muestra el diseño de corte.':'Imagen original del catálogo; la segunda vista muestra el diseño de corte.');
+  }
+  if(!primary)continue;
+  p.technicalView=technical;p.vectorPreview=false;IMAGES[p.imageKey]=primary;
+ }
+})();

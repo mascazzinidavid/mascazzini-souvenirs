@@ -22,16 +22,19 @@ function referenciaCaracter(p){
  const match=/^MS-C50-(?:[238]-1-([A-Z]|ENYE)|[2348]-1-([0-9]))$/.exec(p.sku);
  if(!match)return '';
  const valor=match[1]==='ENYE'?'Ñ':match[1]||match[2];
- return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong><small>Vista del diseño</small>';
+ return '<strong style="display:block;font-size:1rem;line-height:1.4">'+(match[1]?'Letra ':'Número ')+valor+'</strong>';
 }
 // Prices are unit references, not a promise that a discount is active.
 function prices1308(p){const types=window.MS_TRADE_VISIBLE?[['retail','Minorista'],['wholesale','Mayorista'],['reseller','Revendedor']]:[['retail','Minorista']];return '<div class="ms1308-prices" aria-label="Precios por unidad">'+types.map(([k,label])=>'<div><span>'+label+'</span><b>'+money(p[k])+'</b></div>').join('')+'</div>'}
 function quick1308(p){return '<form class="ms1308-quick" data-quick1308="'+esc(p.sku)+'"><label><span class="sr-only">Cantidad de '+esc(p.name)+' ('+esc(p.sku)+')</span><input type="number" inputmode="numeric" name="qty" min="1" max="10000" step="1" value="1" required></label><button type="submit" class="btn primary" aria-label="Agregar '+esc(p.name)+' al carrito">Agregar</button><small class="ms1308-added" role="status"></small></form>'}
-function cardPhoto1314(p){
- if(!p.enhancedPhoto)return img(p);
- return `<img src="${esc(p.enhancedPhoto)}" alt="${esc(p.name)} · vista ilustrativa" loading="lazy" decoding="async"><span class="ms1314-image-label">Vista con IA</span>`;
+function cardPhoto1314(p){return img(p)}
+function catalogImageLabel1316(p){
+ if(p.catalogVisualKind==='simulacion')return '<small class="ms1316-photo-type">Simulación en MDF</small>';
+ if(p.catalogVisualKind==='ilustracion')return '<small class="ms1316-photo-type">Imagen ilustrativa</small>';
+ if(p.catalogVisualKind==='catalogo')return '';
+ return p.generatedReference?'<small>Imagen ilustrativa · IA</small>':'';
 }
-function card(p){const short=(p.size||'Medida a confirmar').replace(/\s*\(alto × ancho; confirmar por modelo\)/,'');return `<article class="product"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver ${esc(p.name)}">${cardPhoto1314(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(p.name)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>${esc(p.model||p.category)}</span><span>${esc(p.sku)}</span></div><h3>${esc(p.name)}</h3><span class="size">${esc(short)}</span>${(p.birthdayReference||p.samplePhoto)?'<small>Vista del diseño</small>':referenciaCaracter(p)||(p.generatedReference?'<small>Imagen ilustrativa · IA</small>':'')}${prices1308(p)}${quick1308(p)}<div class="ms1308-card-links"><a class="btn outline" href="${esc(productPath(p.sku))}">Ver modelo</a><button type="button" data-compare="${esc(p.sku)}" aria-pressed="${compared.has(p.sku)}" aria-label="Comparar ${esc(p.name)}" title="Comparar">⇄</button></div></div></article>`}
+function card(p){const short=(p.size||'Medida a confirmar').replace(/\s*\(alto × ancho; confirmar por modelo\)/,'');return `<article class="product"><button class="photo" data-view="${esc(p.sku)}" aria-label="Ver ${esc(p.name)}">${cardPhoto1314(p)}</button><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(p.name)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><div class="product-meta"><span>${esc(p.model||p.category)}</span><span>${esc(p.sku)}</span></div><h3>${esc(p.name)}</h3><span class="size">${esc(short)}</span>${referenciaCaracter(p)}${catalogImageLabel1316(p)}${prices1308(p)}${quick1308(p)}<div class="ms1308-card-links"><a class="btn outline" href="${esc(productPath(p.sku))}">Ver modelo</a><button type="button" data-compare="${esc(p.sku)}" aria-pressed="${compared.has(p.sku)}" aria-label="Comparar ${esc(p.name)}" title="Comparar">⇄</button></div></div></article>`}
 function hollowLetter(p){return p.category==='Letras huecas'&&/^MS-C39-1-[12]-(?:[A-Z]|ENYE)$/.test(p.sku)?(p.sku.endsWith('-ENYE')?'Ñ':p.sku.split('-').pop()):''}
 function variantCard1308(p,variants,letter=''){const title=letter?'Letra hueca '+letter:p.name;return `<article class="product ms125-pair ms1308-variant-card"><a class="photo" href="${esc(productPath(p.sku))}" aria-label="Ver ${esc(title)}">${cardPhoto1314(p)}</a><button class="heart" data-fav="${esc(p.sku)}" aria-label="Favorito: ${esc(title)}" aria-pressed="${favs.has(p.sku)}">${favs.has(p.sku)?'♥':'♡'}</button><div class="product-body"><h3>${esc(title)}</h3><div class="ms1308-variants" aria-label="Presentaciones disponibles">${variants.map(v=>`<section class="ms1308-variant"><a href="${esc(productPath(v.sku))}"><strong>${esc(letter?v.size:(v.category==='Souvenirs'?'Souvenir':'Centro de mesa'))}</strong>${letter?'':'<small>'+esc(medida05(v))+'</small>'}<span aria-hidden="true">↗</span></a>${prices1308(v)}${quick1308(v)}</section>`).join('')}</div></div></article>`}
 function hollowCard(p,variants){return variantCard1308(p,variants,hollowLetter(p))}
@@ -106,6 +109,12 @@ function reset(){for(const id of ['category','collection','search','sort','mater
  document.body.append(dialog);
  dialog.showModal();
 }
+function technicalViews1316(p){
+ const out=[],technical=p.technicalView||p.frontPreview;
+ if(technical&&technical!==pic(p))out.push({label:'Diseño de corte',url:technical,note:'Vista técnica complementaria del diseño actual. Confirmá detalles, medidas y acabado con el taller.'});
+ if(p.familyReference&&p.familyReference!==pic(p))out.push({label:'Ejemplo del modelo',url:p.familyReference,note:'Ejemplo de la familia de productos, no del carácter seleccionado.'});
+ return out
+}
 function activarVista(photo,p){
  const img=photo.querySelector('img');
  if(!img)return;
@@ -114,29 +123,20 @@ function activarVista(photo,p){
  photo.setAttribute('aria-label','Ver imagen completa de '+p.name);
  photo.onclick=()=>vistaGrande(img.src,img.alt);
  photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}};
- const alt=p.birthdayReference||p.previousIllustration||p.samplePhoto||p.frontPreview;
- if(!alt)return;
  const first=img.getAttribute('src');
- const views=document.createElement('div');
- views.className='ms1301-switch';
- const note=document.createElement('small');
- note.setAttribute('aria-live','polite');
- const labels=(p.birthdayReference||p.previousIllustration)?['Diseño','Referencia anterior']:p.samplePhoto?['Diseño','Foto de muestra']:['Foto','Vista del frente'];
- const buttons=labels.map((text,i)=>{
-  const btn=document.createElement('button');
-  btn.type='button';btn.textContent=text;
-  btn.onclick=()=>{
-   img.src=i?alt:first;
-   img.alt=p.name+' · '+text;
-   buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
-   note.textContent=p.birthdayReference?(i?'Referencia anterior. El diseño de taller puede variar.':'Diseño de taller con base. Tocá para ampliar.'):p.previousIllustration?(i?'Ilustración anterior generada con IA. La tipografía puede variar.':'Vista del número y su base individual.'):p.samplePhoto?(i?'Foto de referencia. El diseño de corte puede variar.':'Vista del corte y marcado, sin argolla.'):(i?'Frente ilustrativo del taller. Las proporciones pueden variar según la medida.':'Tocá la imagen para verla completa.');
-  };
-  views.append(btn);
-  return btn;
+ const refs=technicalViews1316(p);
+ if(!refs.length)return;
+ const primary=p.catalogVisualKind==='simulacion'?'Simulación en MDF':p.catalogVisualKind==='ilustracion'?'Imagen ilustrativa':'Imagen del catálogo';
+ const primaryNote=p.catalogVisualKind==='simulacion'?'Simulación desde el contorno del carácter seleccionado. No es una fotografía.':p.catalogVisualKind==='ilustracion'?'Referencia ilustrativa del carácter seleccionado. La vista de fabricación permite verificar su contorno.':'Referencia original del catálogo. La vista de fabricación permite verificar el diseño actual.';
+ const options=[{label:primary,url:first,note:primaryNote},...refs];
+ const views=document.createElement('div');views.className='ms1301-switch';
+ const note=document.createElement('small');note.setAttribute('aria-live','polite');
+ const buttons=options.map((view,i)=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent=view.label;
+  btn.onclick=()=>{img.src=view.url;img.alt=p.name+' · '+view.label;buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));note.textContent=view.note;};
+  views.append(btn);return btn
  });
- views.append(note);
- photo.closest('.modal').querySelector('.modal-info').prepend(views);
- buttons[0].click();
+ views.append(note);photo.closest('.modal').querySelector('.modal-info').prepend(views);buttons[0].click();
 }
 
 function openDetail(sku){const p=bySku.get(sku);if(!p)return;const fields=[['Código',p.sku],['Modelo',p.model],['Categoría',p.category],['Colección',p.collection],['Material',p.material],['Espesor',p.thickness],['Medidas',p.size],['Disponibilidad',p.availability]].filter(x=>x[1]);$('detailbody').innerHTML=`<div class="modal"><div class="modal-photo">${img(p,'eager')}</div><div class="modal-info"><div class="eyebrow">${esc(p.collection)}</div><h2 id="detailtitle">${esc(p.name)}</h2>${referenciaCaracter(p)}<p>${esc(p.description)}</p><dl>${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="notice">Consultá precio, disponibilidad y entrega por WhatsApp.</div><div class="buttons"><button class="btn primary" data-save="${esc(sku)}">${favs.has(sku)?'Quitar de favoritos':'Guardar en favoritos'}</button><button class="btn outline" data-share="${esc(sku)}">Compartir</button></div></div></div>`;if(!isProduct&&!$('detail').open)$('detail').showModal();}let timer;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2500)}async function share(sku){let u=new URL('producto.html?sku='+encodeURIComponent(sku),"https://mascazzinisouvenirs.onrender.com/");if(navigator.share){try{await navigator.share({title:bySku.get(sku).name,url:u.href});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u.href);toast('Enlace copiado')}catch{toast('Copiá la dirección de la ficha desde el navegador.');location.href=u.href}}document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-fav],[data-cat],[data-season],[data-reset],[data-save],[data-share]');if(!b)return;if('view'in b.dataset)openDetail(b.dataset.view);else if('fav'in b.dataset)toggle(b.dataset.fav);else if('save'in b.dataset){toggle(b.dataset.save);b.textContent=favs.has(b.dataset.save)?'Quitar de favoritos':'Guardar en favoritos'}else if('share'in b.dataset)share(b.dataset.share);else if('reset'in b.dataset){reset();jump()}else if('season'in b.dataset){e.preventDefault();reset();$('collection').value=b.dataset.season;render();jump()}else if('cat'in b.dataset){reset();$('category').value=b.dataset.cat;render();jump()}});$('clear').onclick=reset;$('find').onclick=()=>{jump();$('search').focus({preventScroll:true})};$('favs').onclick=()=>{onlyFav=!onlyFav;for(const id of ['category','collection','search','material'])$(id).value='';render();jump()};for(let id of ['category','collection','sort','material'])$(id).onchange=render;let delay;$('search').oninput=()=>{clearTimeout(delay);delay=setTimeout(render,130)};$('close').onclick=()=>$('detail').close();$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});function handleHash(){if(!isProduct&&location.hash.startsWith('#producto=')){try{openDetail(decodeURIComponent(location.hash.slice(10)))}catch{}}}window.addEventListener('hashchange',handleHash);render();
@@ -209,11 +209,12 @@ let history=storage('ms-recent-v09',[]);if(!Array.isArray(history))history=[];hi
 function recent(){persist('ms-recent-v09',history);$('v9recent').hidden=!history.length;let renderMini=ps=>ps.map(p=>`<button data-view="${esc(p.sku)}">${img(p)}<span>${esc(p.name)}</span></button>`).join('');$('v9recentlist').innerHTML=renderMini(history.map(k=>bySku.get(k)));let cols=new Set(history.map(k=>bySku.get(k).collection));$('v9rec').innerHTML=renderMini(products.filter(p=>cols.has(p.collection)&&!history.includes(p.sku)).slice(0,8))||'<p>Explorá más colecciones.</p>'}
 $('v9clearhistory').onclick=()=>{history=[];recent()};recent();let lastOpen=openDetail;openDetail=function(sku){lastOpen(sku);let p=bySku.get(sku);if(!p)return;history=[sku,...history.filter(k=>k!==sku)].slice(0,12);recent();let mi=$('detailbody').querySelector('.modal-info');mi.insertAdjacentHTML('beforeend',`<div class="v9-tools"><button class="btn outline" id="v9photo">Galería a pantalla completa</button></div>${V9QR[sku]?`<details><summary>Código QR para compartir esta ficha</summary><img class="v9-qr" alt="QR de ${esc(p.name)}" src="${V9QR[sku]}"><a class="btn outline" download="${esc(sku)}.png" href="${V9QR[sku]}">Descargar QR</a></details>`:''}`);$('v9photo').hidden=!pic(bySku.get(sku));$('v9photo').onclick=()=>gallery(sku)};
 let gal=[],gi=0;function gallery(sku){let p=bySku.get(sku);if(!p||!pic(p))return;
- gal=[{name:p.name+(p.openImageKey?' · Cerrada':' · Imagen original'),url:pic(p)}];
+ gal=[{name:p.name+(p.openImageKey?' · Cerrada':p.catalogVisualKind==='simulacion'?' · Simulación en MDF':p.catalogVisualKind==='ilustracion'?' · Imagen ilustrativa':' · Imagen del catálogo'),url:pic(p)}];
+ for(const v of technicalViews1316(p))gal.push({name:p.name+' · '+v.label,url:v.url});
  if(p.openImageKey&&IMAGES[p.openImageKey])gal.push({name:p.name+(p.divisions===9?' · Interior de referencia':' · Abierta'),url:IMAGES[p.openImageKey]});
  if(p.enhancedPhoto)gal.push({name:p.name+' · Vista ilustrativa con IA',url:p.enhancedPhoto});
  gi=0;showGallery();$('v9gallery').showModal()};
-function showGallery(){let p=gal[gi];$('v9gallerytitle').textContent=p.name;$('v9galleryimg').src=p.url;$('v9galleryimg').alt=p.name;$('v9gallerycount').textContent=`${gi+1} de ${gal.length} · Vistas del mismo producto`;$('v9prev').disabled=gi===0;$('v9next').disabled=gi===gal.length-1};$('v9prev').onclick=()=>{if(gi>0){gi--;showGallery()}};$('v9next').onclick=()=>{if(gi<gal.length-1){gi++;showGallery()}};$('v9galleryclose').onclick=()=>$('v9gallery').close();$('v9gallery').onkeydown=e=>{if(e.key==='ArrowLeft')$('v9prev').click();if(e.key==='ArrowRight')$('v9next').click()};
+function showGallery(){let p=gal[gi];$('v9gallerytitle').textContent=p.name;$('v9galleryimg').src=p.url;$('v9galleryimg').alt=p.name;$('v9gallerycount').textContent=`${gi+1} de ${gal.length} · Imágenes y referencias`;$('v9prev').disabled=gi===0;$('v9next').disabled=gi===gal.length-1};$('v9prev').onclick=()=>{if(gi>0){gi--;showGallery()}};$('v9next').onclick=()=>{if(gi<gal.length-1){gi++;showGallery()}};$('v9galleryclose').onclick=()=>$('v9gallery').close();$('v9gallery').onkeydown=e=>{if(e.key==='ArrowLeft')$('v9prev').click();if(e.key==='ArrowRight')$('v9next').click()};
 $('v9megacards').innerHTML=seasons.map(c=>`<button data-season="${esc(c)}">${img(rep(c))}${esc(c)}</button>`).join('');$('v9megacats').innerHTML=cats.map(c=>`<button class="btn outline" data-cat="${esc(c)}">${esc(c)}</button>`).join('');function menu(on){$('v9mega').hidden=!on;$('v9menu').setAttribute('aria-expanded',String(on))};$('v9menu').onclick=()=>menu($('v9mega').hidden);$('v9menuclose').onclick=()=>menu(false);$('v9mega').addEventListener('click',e=>{if(e.target.closest('[data-cat],[data-season]'))menu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});let nav=document.querySelector('.nav');if(nav){let b=document.createElement('button');b.className='iconbtn';b.textContent='Colecciones ▾';b.onclick=()=>menu($('v9mega').hidden);nav.firstElementChild.replaceWith(b)}
 let selected=new Map();function bulkCount(){let a=[...selected.values()];$('v9bulksummary').textContent=`${a.length} referencias · ${a.reduce((s,x)=>s+x,0)} unidades seleccionadas`};function bulkList(){let q=norm($('v9bulksearch').value);let ps=products.filter(p=>matchNatural(p,q));$('v9bulklist').innerHTML=ps.map(p=>`<label class="v9-row"><span><b>${esc(p.name)}</b><br><small>${esc(p.sku)} · ${esc(p.category)} · ${money(p.retail)}</small></span><input type="number" min="0" max="10000" step="1" data-bulk="${esc(p.sku)}" aria-label="Cantidad ${esc(p.sku)}" value="${selected.get(p.sku)||0}"></label>`).join('')||'<p>Sin coincidencias</p>';bulkCount()};$('v9bulk').onclick=()=>{bulkList();$('v9bulkd').showModal()};$('v9bulksearch').oninput=bulkList;$('v9bulklist').oninput=e=>{let k=e.target.dataset.bulk;if(!k)return;let n=Number(e.target.value);if(!Number.isInteger(n)||n<0||n>10000){e.target.value=selected.get(k)||0;toast('Cantidad inválida');return}if(n)selected.set(k,n);else selected.delete(k);bulkCount()};$('v9bulkadd').onclick=()=>{if(!selected.size){toast('Seleccioná al menos un modelo');return}for(let [sku,qty] of selected)addBag(sku,qty);selected.clear();$('v9bulkd').close();openBag()};
 // Configured commercial campaigns only; one best applicable discount, on a priced draft.

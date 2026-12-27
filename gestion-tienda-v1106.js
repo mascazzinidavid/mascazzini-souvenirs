@@ -5,10 +5,10 @@
  const guided=/\/(eventos|compra-pro)\.html$/.test(location.pathname);
  if(guided){scripts.push('motor-comercial-v1315.js','planificador-v1315.js');revised.add('motor-comercial-v1315.js');revised.add('planificador-v1315.js');const css=document.createElement('link');css.rel='stylesheet';css.href='comercial-v1315.css?v=1315';document.head.append(css)}
  
- const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1315':'1190');
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1316':'1190');
  if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
 
- const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1314';document.head.append(extraCSS);
+ const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1316';document.head.append(extraCSS);
  for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=scriptURL(src);document.head.append(l)}
 
  const cfg=window.MS_CLOUD||{};
