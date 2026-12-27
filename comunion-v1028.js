@@ -337,3 +337,22 @@ for (const item of DATA.products) {
   item.description=type+' de MDF crudo de 3 mm con base. '+item.size+'. Vista ilustrativa del diseño de taller. '+(custom?'Consultá el agregado de nombre por WhatsApp. ':'')+'Confirmamos las medidas finales, el precio y el plazo antes de fabricar.';
  }
 })();
+
+
+// 13.1.4 · Una única publicación por kit de tres piezas; precio minorista confirmado.
+(() => {
+ const bySku = new Map(DATA.products.map(p=>[p.sku,p]));
+ for(let i=25;i<=31;i++){
+  const p=bySku.get('MS-ART-L'+i),old=bySku.get('MS-ART-L'+(i+7));
+  if(!p||!old)continue;
+  p.name=p.name.replace('Trío para pintar','Kit de 3 piezas para pintar');
+  p.model='Solo MDF · 3 piezas';
+  p.description=p.description.replace('Sin pincel ni pinturas.','Incluye únicamente las tres piezas de MDF. No incluye pinturas ni pincel.');
+  Object.assign(p,{retail:75000,wholesale:67500,reseller:56250});
+  old.active=false;old.replacedBy=p.sku;
+ }
+ // Alternate studio references. The original image, SKU and specifications remain unchanged.
+ for(const sku of ['MS-BAN-01','MS-BAN-02','MS-BAN-03','MS-BAN-05','MS-NAV-COL-06','MS-NAV-COL-07','MS-NAV-COL-08','MS-NAV-COL-09']){
+  const p=bySku.get(sku);if(p)p.enhancedPhoto='imagenes/fotos-1314/'+sku+'.webp';
+ }
+})();

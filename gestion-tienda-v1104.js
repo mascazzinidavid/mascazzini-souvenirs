@@ -2,10 +2,10 @@
  const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
  const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js','tienda-experiencia-v1312.js','modern-v200.js','motor-v1101.js','mascazzinito-pro-v1029.js']);
  scripts.push('tienda-experiencia-v1312.js');
- const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1313':'1190');
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1314':'1190');
  if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
 
- const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1313';document.head.append(extraCSS);
+ const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1314';document.head.append(extraCSS);
  for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=scriptURL(src);document.head.append(l)}
 
  const cfg=window.MS_CLOUD||{};
@@ -36,6 +36,12 @@
  }catch(e){console.warn('No se pudo verificar la cuenta comercial.');}}
  // Load catalog and commercial account concurrently; never grant eligibility from local storage.
  await Promise.all([catalog(),account()]);
+ for(const p of DATA.products)if(p.replacedBy)p.active=false;
+ // Preserve legacy product links without adding the retired paint variants to new orders.
+ if(location.pathname.endsWith('/producto.html')){
+  const url=new URL(location.href),legacy=DATA.products.find(p=>p.sku===url.searchParams.get('sku')&&p.replacedBy);
+  if(legacy){url.searchParams.set('sku',legacy.replacedBy);url.searchParams.set('actualizado','kit');history.replaceState(history.state,'',url);}
+ }
  for(const p of DATA.products){p.wholesale=null;p.reseller=null;if(window.MS_TRADE_VISIBLE)Object.assign(p,window.MS_DISCOUNTS.prices(p.retail));}
 
  await Promise.all(scripts.map(src=>new Promise(resolve=>{const s=document.createElement('script');s.src=scriptURL(src);s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)})));

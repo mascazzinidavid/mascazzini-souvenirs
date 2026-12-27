@@ -37,6 +37,35 @@ function recommendations(){
  section.querySelector('.grid').innerHTML=chosen.map(card).join('');
  document.querySelector('#product-page .related')?.remove();
 }
+function productPhoto(){
+ const p=bySku.get(new URLSearchParams(location.search).get('sku')),photo=document.querySelector('#product-page .modal-photo'),info=document.querySelector('#product-page .modal-info');
+ if(!p||!photo||!info)return;
+ if(p.enhancedPhoto){
+  const image=photo.querySelector('img'),original=pic(p);if(!image||!original)return;
+  const group=document.createElement('div');group.className='ms1314-photo-controls';
+  const title=document.createElement('strong');title.textContent='Imágenes del modelo';
+  const buttons=document.createElement('div');buttons.className='ms1314-photo-buttons';
+  const note=document.createElement('small');note.textContent='Imagen original del catálogo. La vista con IA ayuda a apreciar el producto y es ilustrativa.';
+  const options=[['Original',original],['Vista con IA',p.enhancedPhoto]];
+  for(const [label,url] of options){
+   const b=document.createElement('button');b.type='button';b.className='btn outline';b.textContent=label;b.setAttribute('aria-pressed',String(url===original));
+   b.onclick=()=>{image.src=url;image.alt=p.name+(url===original?' · imagen original':' · vista ilustrativa con IA');photo.classList.remove('zoom');for(const x of buttons.children)x.setAttribute('aria-pressed',String(x===b));};
+   buttons.append(b);
+  }
+  group.append(title,buttons,note);info.querySelector('h2')?.after(group);
+  image.onerror=()=>{if(image.getAttribute('src')===p.enhancedPhoto)buttons.firstElementChild.click()};
+ }
+ if(new URLSearchParams(location.search).get('actualizado')==='kit'){
+  const n=document.createElement('p');n.className='ms1314-notice';n.textContent='Publicación actualizada: el kit contiene únicamente las tres piezas de MDF. No incluye pinturas ni pincel.';info.prepend(n);
+ }
+}
+function legacyCartNotice(){
+ try{if(localStorage.getItem('ms-kit1314-cart-notice')!=='1')return}catch{return}
+ const section=document.createElement('section');section.className='ms1314-notice';section.setAttribute('role','status');
+ const line=document.createElement('span');line.textContent='Actualizamos los kits de tu carrito: ahora incluyen solo MDF, sin pinturas ni pincel. Revisá tu selección antes de hacer el pedido.';
+ const button=document.createElement('button');button.type='button';button.className='btn outline';button.textContent='Entendido';button.onclick=()=>{try{localStorage.removeItem('ms-kit1314-cart-notice')}catch{}section.remove()};
+ section.append(line,button);document.querySelector('main')?.prepend(section);
+}
 function repeatShortcut(){
  const root=document.querySelector('#bag-page');if(!root)return;
  const row=document.createElement('div');row.className='ms1312-repeat';
@@ -45,7 +74,8 @@ function repeatShortcut(){
 document.addEventListener('ms-store-ready',()=>{
  if(typeof isCatalog==='undefined'||typeof products==='undefined')return;
  if(isCatalog)catalog();
- if(isProduct)recommendations();
+ if(isProduct){recommendations();productPhoto();}
+ legacyCartNotice();
  if(isBag)repeatShortcut();
 },{once:true});
 })();
