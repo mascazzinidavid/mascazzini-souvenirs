@@ -1,6 +1,6 @@
 {
-  "version": "13.1.0",
-  "estado": "gestion-comercial-agenda-y-pdf",
+  "version": "13.1.1",
+  "estado": "control-finanzas-costos-corte-fidelizacion",
   "base_gestion": "11.4.0",
   "inicio_atelier": "11.5.3",
   "productos": 681,
