@@ -35,6 +35,10 @@ function render(root,{docs,products,api,status,go,save,confirmIntake,refreshOrde
  function still(){return panel.isConnected&&active()}
  function run(fn){if(busy)return;busy=true;panel.setAttribute('aria-busy','true');Promise.resolve().then(fn).catch(err=>{if(still())status(err.message)}).finally(()=>{busy=false;if(still())panel.removeAttribute('aria-busy')})}
  const normKey=p=>norm([p.cliente,p.id,p.quoteId,p.detalle,p.estado].join(' '));
+ const day0=MS1106.today(),nextWeek=new Date(day0+'T12:00:00Z');nextWeek.setUTCDate(nextWeek.getUTCDate()+7);const day7=nextWeek.toISOString().slice(0,10);
+ const openOrder=p=>!['Entregado','Cancelado'].includes(p.estado),hasDate=p=>/^\d{4}-\d{2}-\d{2}$/.test(p.fecha||'');
+ const dueFilter=(p,scope)=>scope==='late'?openOrder(p)&&hasDate(p)&&p.fecha<day0:scope==='week'?openOrder(p)&&hasDate(p)&&p.fecha>=day0&&p.fecha<=day7:scope==='no-date'?openOrder(p)&&!hasDate(p):scope==='intake'?p.intake&&p.estado==='Recibido'&&!p.quoteItems?.length:scope==='all'||openOrder(p);
+
  function counts(){
   stats.replaceChildren();
   let open=docs.Pedidos.data.filter(p=>!['Entregado','Cancelado'].includes(p.estado)).length,pending=accounts.filter(a=>a.estado==='Pendiente').length,unlinked=requests.filter(({r,a})=>M.OPEN.includes(r.estado)&&!docs.Pedidos.data.some(p=>p.quoteId===refOf(a,r))).length;
@@ -49,7 +53,7 @@ function render(root,{docs,products,api,status,go,save,confirmIntake,refreshOrde
  function copyState(p){let ref=p.quoteId||p.id,text='Hola '+(p.cliente||'')+', tu pedido '+ref+' está '+String(p.estado||'en revisión').toLowerCase()+'.'+(p.fecha?' Fecha de entrega prevista: '+p.fecha+'.':'');navigator.clipboard.writeText(text).then(()=>status('Estado copiado; todavía no se envió ningún mensaje.')).catch(()=>status('No se pudo copiar el estado desde este navegador.'))}
  function orderCard(p){
   let c=card(p.cliente||'Sin nombre',p.estado||'Sin estado',p.trade?'Empresa · '+p.trade.requestId:p.intake?'WhatsApp · '+p.quoteId:'Pedido · '+(p.quoteId||p.id));
-  c.append(e('p',p.detalle||'Sin detalle'),e('p',(p.total==null?'A cotizar':money(p.total))+' · '+(p.fecha?'Entrega '+p.fecha:'Sin fecha confirmada')));
+  c.append(e('p',p.detalle||'Sin detalle'),e('p',(p.total==null?'A cotizar':money(p.total))+' · '+(openOrder(p)&&hasDate(p)&&p.fecha<day0?'VENCIDO · ':openOrder(p)&&p.fecha===day0?'HOY · ':'')+(p.fecha?'Entrega '+p.fecha:'Sin fecha confirmada')));
   let a=e('div',null,'ms-inbox-actions');
   if(p.intake&&p.estado==='Recibido'&&!p.quoteItems?.length){a.append(b('Revisar y confirmar',()=>review(p.intake,p)),b('Cancelar solicitud',()=>{if(!busy&&confirm('¿Cancelar esta solicitud sin convertirla en pedido?'))save('Pedidos',docs.Pedidos.data.map(x=>x.id===p.id?{...x,estado:'Cancelado'}:x))}));}
   else {a.append(b('Ver operación diaria',()=>go('Operación diaria')),b('Copiar estado',()=>copyState(p)))}
@@ -73,10 +77,10 @@ function render(root,{docs,products,api,status,go,save,confirmIntake,refreshOrde
   for(let [state,t] of [['Aprobado','Aprobar empresa'],['Rechazado','Rechazar / bloquear']])if(a.estado!==state)actions.append(b(t,()=>{if(busy||!confirm('¿'+t+' '+a.comercio+'?'))return;run(async()=>{await api.updateAccount(a,state);await load();status('Cuenta comercial actualizada.')})},state==='Aprobado'?'primary':''));
   actions.append(b('Ver solicitudes',()=>{switchMode('comercial');scope='all';query=a.comercio||a.id;draw()}));c.append(actions);return c}
  function drawList(){if(!list)return;const q=norm(query.trim());if(mode==='pedidos'){
-  let rows=docs.Pedidos.data.filter(p=>(scope==='all'||scope==='intake'?scope!=='intake'||p.intake&&p.estado==='Recibido'&&!p.quoteItems?.length:!['Entregado','Cancelado'].includes(p.estado))&&normKey(p).includes(q)).slice().reverse();paginate(rows,orderCard);
+  let rows=docs.Pedidos.data.filter(p=>dueFilter(p,scope)&&normKey(p).includes(q)).slice().sort((a,b)=>String(a.fecha||'9999').localeCompare(String(b.fecha||'9999')));paginate(rows,orderCard);
  }else if(mode==='comercial'){let rows=requests.filter(({a,r})=>norm([a.comercio,a.id,r.id,r.estado].join(' ')).includes(q)&&(scope==='all'||M.OPEN.includes(r.estado)&&!docs.Pedidos.data.some(p=>p.quoteId===refOf(a,r)))).sort((x,y)=>String(y.r.fecha).localeCompare(String(x.r.fecha)));paginate(rows,tradeCard)}
  else if(mode==='empresas')paginate(accounts.filter(a=>(scope==='all'||a.estado==='Pendiente')&&norm([a.comercio,a.email,a.contacto,a.id,a.estado].join(' ')).includes(q)),accountCard)}
- function draw(){counts();nav();if(selected)return;out.replaceChildren();if(mode==='importar'){importGuest();return}if(mode==='pedidos')filters([['open','Abiertos'],['intake','WhatsApp sin confirmar'],['all','Todos']]);else if(mode==='comercial')filters([['open','Pendientes de gestión'],['all','Todas']]);else filters([['open','Pendientes de aprobación'],['all','Todas']]);list=e('div',null,'ms-inbox-list');out.append(list);drawList()}
+ function draw(){counts();nav();if(selected)return;out.replaceChildren();if(mode==='importar'){importGuest();return}if(mode==='pedidos')filters([['open','Abiertos'],['late','Vencidos'],['week','Próximos 7 días'],['no-date','Sin fecha confirmada'],['intake','WhatsApp sin confirmar'],['all','Todos']]);else if(mode==='comercial')filters([['open','Pendientes de gestión'],['all','Todas']]);else filters([['open','Pendientes de aprobación'],['all','Todas']]);list=e('div',null,'ms-inbox-list');out.append(list);drawList()}
  function importGuest(){
   out.append(e('h3','Registrar consulta de WhatsApp'),e('p','Pegá el mensaje completo recibido con su código MS16 o cargá el JSON. No se confirma ningún pedido ni se registra un cobro.'));
   let file=e('input');file.type='file';file.accept='.json,application/json';let paste=e('textarea');paste.rows=4;paste.maxLength=500000;paste.placeholder='Mensaje o código MS16';let prev=e('div');let request=null;let n=e('input');n.maxLength=100;n.autocomplete='off';

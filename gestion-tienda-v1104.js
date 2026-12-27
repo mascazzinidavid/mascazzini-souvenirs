@@ -1,17 +1,16 @@
 (async()=>{
  const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
- for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=src+(src.includes('?')?'&':'?')+'build=1190';document.head.append(l)}
+ const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js']);
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1308':'1190');
+ if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
+
+ for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=scriptURL(src);document.head.append(l)}
 
  const cfg=window.MS_CLOUD||{};
- if(cfg.projectId&&cfg.apiKey){try{
+ async function catalog(){if(cfg.projectId&&cfg.apiKey){try{
  const url='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/publico/catalogo?key='+encodeURIComponent(cfg.apiKey);
  const fetchCatalog=()=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(4200)});
- let res;
- try{res=await fetchCatalog()}catch(err){
- if(typeof navigator==='undefined'||navigator.onLine===false||err.name==='TimeoutError')throw err;
- res=await fetchCatalog();
- }
- if(res.status===429||res.status>=500)res=await fetchCatalog();
+ const res=await fetchCatalog();
  if(res.ok){const doc=await res.json();const changes=JSON.parse(doc.fields?.contenido?.stringValue||'{}');
  if(!changes||typeof changes!=='object'||Array.isArray(changes))throw Error('Formato');
  window.MS_CATALOG_STATUS={source:'cloud',updated:doc.updateTime};
@@ -22,14 +21,27 @@
  }}
  else throw Object.assign(Error('Catálogo'),{status:res.status});
  }catch(e){window.MS_CATALOG_STATUS={source:'base',reason:e.status||e.name};console.warn('Catálogo local',e.status||e.name);
- const n=document.createElement('p');n.textContent='Precios de referencia del catálogo. Confirmá el importe y la disponibilidad por WhatsApp.';n.setAttribute('role','status');n.className='ms-price-note';n.textContent='Precios de referencia · Confirmamos disponibilidad y total por WhatsApp.';document.querySelector('main')?.prepend(n);}}
+ const n=document.createElement('p');n.textContent='Precios de referencia del catálogo. Confirmá el importe y la disponibilidad por WhatsApp.';n.setAttribute('role','status');n.className='ms-price-note';n.textContent='Precios de referencia · Confirmamos disponibilidad y total por WhatsApp.';document.querySelector('main')?.prepend(n);}}}
  DATA.settings.wholesale=10000000;DATA.settings.reseller=25000000;
- window.MS_TRADE_APPROVED=false;
- try{const saved=JSON.parse(sessionStorage.getItem('ms-commercial-v1024')||'null');if(cfg.projectId&&cfg.apiKey&&saved&&saved.expires>Date.now()&&saved.localId&&saved.idToken){const r=await fetch('https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/comercios/'+encodeURIComponent(saved.localId)+'?key='+encodeURIComponent(cfg.apiKey),{headers:{Authorization:'Bearer '+saved.idToken},cache:'no-store',signal:AbortSignal.timeout(4500)});if(r.ok){const f=(await r.json()).fields;window.MS_TRADE_APPROVED=f?.estado?.stringValue==='Aprobado'&&['Comercial','Mayorista','Revendedor'].includes(f?.nivel?.stringValue)}else if(r.status===401)sessionStorage.removeItem('ms-commercial-v1024');}}catch(e){console.warn('No se pudo verificar la cuenta comercial.');}
- for(const p of DATA.products){p.wholesale=null;p.reseller=null;}
- if(window.MS_TRADE_APPROVED){for(const p of DATA.products)Object.assign(p,window.MS_DISCOUNTS.prices(p.retail));}
+ window.MS_TRADE_APPROVED=false;window.MS_TRADE_VISIBLE=false;
+ async function account(){try{
+  const saved=JSON.parse(sessionStorage.getItem('ms-commercial-v1024')||'null');
+  if(!cfg.projectId||!cfg.apiKey||!saved||saved.expires<=Date.now()||!saved.localId||!saved.idToken)return;
+  const url='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/comercios/'+encodeURIComponent(saved.localId)+'?key='+encodeURIComponent(cfg.apiKey);
+  const r=await fetch(url,{headers:{Authorization:'Bearer '+saved.idToken},cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(r.ok){const f=(await r.json()).fields,state=f?.estado?.stringValue;window.MS_TRADE_APPROVED=state==='Aprobado'&&['Comercial','Mayorista','Revendedor'].includes(f?.nivel?.stringValue);window.MS_TRADE_VISIBLE=window.MS_TRADE_APPROVED||state==='Pendiente';}
+  else if(r.status===401)sessionStorage.removeItem('ms-commercial-v1024');
+ }catch(e){console.warn('No se pudo verificar la cuenta comercial.');}}
+ // Load catalog and commercial account concurrently; never grant eligibility from local storage.
+ await Promise.all([catalog(),account()]);
+ for(const p of DATA.products){p.wholesale=null;p.reseller=null;if(window.MS_TRADE_VISIBLE)Object.assign(p,window.MS_DISCOUNTS.prices(p.retail));}
 
- for(const src of scripts){await new Promise(resolve=>{const s=document.createElement('script');s.src=src+(src.includes("?")?"&":"?")+"build=1190";s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)});}
- document.dispatchEvent(new Event('ms-store-ready'));if(window.MS_TRADE_APPROVED){const n=document.createElement('div');n.style.cssText='padding:10px 16px;text-align:center;background:#fff3ce;color:#532a10';n.textContent='Cuenta comercial aprobada · Mayorista 10% menos desde $100.000 · Comunidad Mascazzini 25% menos desde $250.000 · ';const a=document.createElement('a');a.href='portal-mayorista.html';a.textContent='Mi cuenta';n.append(a);const b=document.createElement('button');b.type='button';b.textContent='Cerrar sesión';b.style.marginLeft='12px';b.onclick=()=>{sessionStorage.removeItem('ms-commercial-v1024');location.reload()};n.append(b);document.querySelector('main')?.prepend(n);}
-
+ for(const src of scripts){await new Promise(resolve=>{const s=document.createElement('script');s.src=scriptURL(src);s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)});}
+ document.dispatchEvent(new Event('ms-store-ready'));
+ if(window.MS_TRADE_VISIBLE){const n=document.createElement('aside');n.className='ms1308-account-note';n.setAttribute('role','status');
+ const text=document.createElement('span');text.textContent=window.MS_TRADE_APPROVED?'Precios por unidad · Mayorista −10% desde $100.000 · Revendedor −25% desde $250.000.':'Cuenta en revisión · Ya podés consultar los 3 precios. Los descuentos se habilitan al aprobar tu cuenta.';
+ const a=document.createElement('a');a.href='portal-mayorista.html';a.textContent='Mi cuenta';
+ const b=document.createElement('button');b.type='button';b.textContent='Cerrar sesión';b.onclick=()=>{sessionStorage.removeItem('ms-commercial-v1024');location.reload()};n.append(text,a,b);
+ document.querySelector('main')?.prepend(n);
+ }
 })();

@@ -11,13 +11,13 @@ function checkout(){
  const locality=add('locality','Localidad y provincia',input('text','Ej. La Banda, Santiago del Estero'));locality.maxLength=100;locality.autocomplete='address-level2';
  const postal=add('postal','Código postal',input('text','Ej. 4300'));postal.maxLength=12;postal.autocomplete='postal-code';
  const opt=e('details');opt.append(e('summary','Agregar fecha u observaciones (opcional)'));fields.append(opt);
- const date=add('eventDate','Fecha del evento',input('date'),opt);date.min=day();
+ const date=add('eventDate','Fecha del evento (para planificar fabricación)',input('date'),opt);date.min=day();
  const notes=e('textarea');notes.rows=3;notes.maxLength=500;notes.placeholder='Ej. Necesito retirar el viernes';add('notes','Observaciones',notes,opt);
  const [keep,keepLabel]=checkbox('Guardar la referencia en este dispositivo');opt.append(keepLabel);
  function syncDelivery(){const shipping=delivery.value===M.DELIVERY[1];for(const n of [locality,postal]){n.required=shipping;n.disabled=!shipping;n.parentElement.hidden=!shipping}}
  delivery.addEventListener('change',syncDelivery);syncDelivery();
  const submit=e('button','Continuar a WhatsApp','btn primary ms-simple-continue');submit.type='submit';
- const info=e('p','Sin cobro online. Al continuar, podrás revisar y enviar el mensaje en WhatsApp. Precio final, disponibilidad y entrega a confirmar.','ms55-muted');
+ const info=e('p','Sin cobro online. El taller confirma precio, disponibilidad y fecha de entrega según la carga de fabricación.','ms55-muted');
  const privacy=link('Privacidad de tus datos','privacidad.html','ms55-textlink');
  const direct=window.MS_TRADE_APPROVED&&window.MSCommercial1307?btn('Enviar solicitud comercial',sendDirect,'btn primary ms-simple-continue'):null;
  if(direct){submit.className='btn outline ms-simple-continue';form.append(direct);info.textContent='Enviá tu solicitud a la bandeja comercial o coordiná por WhatsApp. No se realiza ningún cobro. No envíes el mismo pedido por ambas vías.'}
@@ -42,7 +42,7 @@ function checkout(){
    const full=q.missing===q.lines.length;
    summary.append(e('div',full?'A cotizar':M.money(q.total),'ms55-total'),e('p',full?'Productos a confirmar':q.missing?q.missing+' modelos a cotizar · subtotal parcial': 'Total estimado · '+M.TIER[q.tier],'ms55-muted'));
    if(q.tier!=='retail')summary.append(e('p','Precio comercial calculado según el mínimo del pedido.','ms55-muted'));
-   const detail=e('details'),ul=e('ul',null,'ms55-lines');detail.append(e('summary','Ver productos y cantidades'));
+   const benefit=e('div');benefit.innerHTML=discounts1308(summarize(bag));if(benefit.childElementCount)summary.append(benefit);const detail=e('details'),ul=e('ul',null,'ms55-lines');detail.append(e('summary','Ver productos y cantidades'));
    for(const l of q.lines){const li=e('li'),left=e('div');left.append(e('strong',l.qty+' × '+l.name),e('small',l.sku+(l.unit===null?'':' · '+M.money(l.unit)+' c/u')),...(l.size?[e('small',l.size)]:[]),...(l.note?[e('small',l.note)]:[]));li.append(left,e('b',l.subtotal===null?'A consultar':M.money(l.subtotal)));ul.append(li)}
    detail.append(ul);summary.append(detail,link('Editar carrito','bolsa.html','ms55-edit'));submit.disabled=stale||tradeBusy||tradeSent;if(direct)direct.disabled=submit.disabled;
   }catch(err){summary.append(e('p',err.message),link('Revisar mi carrito','bolsa.html'));submit.disabled=true;if(direct)direct.disabled=true;}
