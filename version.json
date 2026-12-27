@@ -1,6 +1,6 @@
 {
-  "version": "13.0.9",
-  "estado": "operacion-comercial-y-fabricacion",
+  "version": "13.1.0",
+  "estado": "gestion-comercial-agenda-y-pdf",
   "base_gestion": "11.4.0",
   "inicio_atelier": "11.5.3",
   "productos": 681,

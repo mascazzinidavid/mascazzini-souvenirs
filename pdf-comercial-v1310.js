@@ -1,0 +1,25 @@
+(function(g){'use strict';
+// PDF 1.4 sin dependencias externas; únicamente datos del documento que el admin elige descargar.
+const money=n=>Number(n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const clean=s=>String(s??'').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().replace(/[^\x20-\x7E\xA0-\xFF]/g,'?');
+function lit(s){return '('+[...clean(s)].map(c=>{let n=c.charCodeAt(0);return n>126?'\\'+n.toString(8).padStart(3,'0'):c==='('||c===')'||c==='\\'?'\\'+c:c}).join('')+')'}
+// Ancho conservador en unidades de 0,6 em: cubre negritas y letras anchas.
+function wrap(s,max){const width=x=>[...x].reduce((sum,c)=>sum+(/[MWmw@%]/.test(c)?1.7:/[A-ZÁÉÍÓÚÑ]/.test(c)?1.35:/[ilI1.,:! ']/.test(c)?0.6:1.08),0);let output=[],line='';for(let word of clean(s).split(' ')){while(width(word)>max){if(line){output.push(line);line=''}let i=1;while(i<word.length&&width(word.slice(0,i+1))<=max)i++;output.push(word.slice(0,i));word=word.slice(i)}if(!word)continue;if(line&&width(line+' '+word)>max){output.push(line);line=word}else line+=(line?' ':'')+word}if(line)output.push(line);return output.length?output:['']}
+function pdf(doc){if(!doc?.items?.length||doc.items.length>100||!Number.isFinite(doc.total))throw Error('Documento sin productos válidos.');let pages=[],ops=[],y=0;
+ const dark='0.13 0.12 0.11',red='0.62 0.09 0.12',muted='0.34 0.30 0.25';
+ const tx=(x,y,s,size=10,font='F1',color=dark)=>ops.push(color+' rg BT /'+font+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm '+lit(s)+' Tj ET');
+ const rect=(x,y,w,h,color)=>ops.push(color+' rg '+x+' '+y+' '+w+' '+h+' re f');
+ const right=(x,y,s,size=9)=>tx(x-clean(s).length*size*.6,y,s,size,'F3');
+ const line=(y)=>rect(36,y,523,.6,'0.88 0.85 0.81');
+ function start(){ops=[];rect(36,801,523,6,'0.98 0.72 0.04');tx(36,775,'MASCAZZINI SOUVENIRS',19,'F2',red);tx(36,758,'Fabricación propia en MDF | Santiago del Estero',9,'F1',muted);tx(36,730,doc.title,18,'F2');tx(36,711,'Referencia: '+doc.reference+'  |  '+doc.tier,10);let h=694;if(doc.client){for(const s of wrap('Cliente: '+doc.client,85)){tx(36,h,s,10);h-=13}}for(const s of wrap(doc.dates,85)){tx(36,h,s,10,'F1',muted);h-=13}y=h-16;rect(36,y-8,523,25,'0.95 0.92 0.85');tx(44,y,'Cant.',10,'F2');tx(99,y,'Producto / referencia',10,'F2');tx(382,y,'Unitario $',9,'F2');tx(490,y,'Subtotal $',9,'F2');y-=26}
+ function finish(){line(44);tx(36,28,'Mascazzini Souvenirs | mascazzinisouvenirs.onrender.com',8,'F1',muted);pages.push(ops)}
+ start();for(const l of doc.items){let description=[...wrap(l.name,42),...wrap(l.sku+(l.personalized?' | Personalizado':''),45),...(l.note?wrap('Nota: '+l.note,45):[])],height=Math.max(35,description.length*12+20);if(y-height<66){finish();start()}tx(44,y,String(l.qty),10,'F2');description.forEach((s,i)=>tx(99,y-i*12,s,i===0?10:9,i===0?'F2':'F1',i===0?dark:muted));right(448,y,money(l.unit),9);right(551,y,money(l.subtotal),8.5);y-=height;line(y+12)}
+ let terms=doc.terms.flatMap(s=>wrap(s,92));if(y-62-terms.length*12<65){finish();start()}
+ rect(36,y-38,523,34,'0.98 0.91 0.77');tx(48,y-25,'TOTAL ARS',12,'F2',red);right(551,y-25,money(doc.total),13);y-=57;for(const s of terms){tx(36,y,s,9,'F1',muted);y-=12}finish();
+ // Todos los caracteres fuera de ASCII se codifican como octales para conservar offsets de xref.
+ let objs=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>'],kids=[];
+ pages.forEach((p,i)=>{let pageNo=objs.length+1,streamNo=pageNo+1;kids.push(pageNo+' 0 R');p.push('0.34 0.30 0.25 rg BT /F1 8 Tf 1 0 0 1 500 28 Tm '+lit((i+1)+' / '+pages.length)+' Tj ET');let stream=p.join('\n')+'\n';objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+streamNo+' 0 R >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream')});objs[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let output='%PDF-1.4\n',offsets=[0];objs.forEach((obj,i)=>{offsets.push(output.length);output+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});let xref=output.length;output+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return new TextEncoder().encode(output)}
+function download(doc){let bytes=pdf(doc),a=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.href=url;a.download='Mascazzini-'+(doc.title==='Presupuesto'?'Presupuesto':'Pedido')+'-'+doc.reference.replace(/[^a-zA-Z0-9_-]/g,'_')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+const api={pdf,download};if(typeof module==='object'&&module.exports)module.exports=api;else g.MSPdf1310=api;
+})(typeof window==='undefined'?globalThis:window);
