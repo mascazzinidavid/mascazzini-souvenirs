@@ -2,14 +2,14 @@
 (()=>{'use strict';
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(n/100);
-const known=p=>Number.isSafeInteger(p?.retail)&&p.retail>=0;
+const known=p=>Number.isSafeInteger(p?.retail)&&p.retail>0;
 const active=ps=>ps.filter(p=>p.active!==false);
 const qty=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000;
 function plans(ps,{occasion='',souvenirs=0,centers=0,budget=0,matching=true}={}){
  if(!qty(souvenirs)||!qty(centers)||!(souvenirs+centers)||!Number.isSafeInteger(budget)||budget<0)return {fits:[],unknown:0,cheapest:null};
  let pool=active(ps).filter(p=>!occasion||norm(p.collection)===norm(occasion));
  let a=souvenirs?pool.filter(p=>p.category==='Souvenirs'):[null],b=centers?pool.filter(p=>p.category==='Centros de mesa'):[null],fits=[],pending=[],unknown=0,cheapest=null;
- for(let s of a)for(let c of b){if(matching&&s&&c&&(s.collection!==c.collection||s.imageKey!==c.imageKey))continue;let lines=[s&&{p:s,qty:souvenirs},c&&{p:c,qty:centers}].filter(Boolean);if(lines.some(x=>!known(x.p))){unknown++;if(pending.length<8)pending.push({lines,total:lines.filter(x=>known(x.p)).reduce((n,x)=>n+x.p.retail*x.qty,0)});continue}let total=lines.reduce((n,x)=>n+x.p.retail*x.qty,0);if(!Number.isSafeInteger(total))continue;let v={lines,total};if(!cheapest||total<cheapest.total)cheapest=v;if(!budget||total<=budget)fits.push(v)}
+ for(let s of a)for(let c of b){if(s&&c&&(s.collection!==c.collection||(matching&&s.imageKey!==c.imageKey)))continue;let lines=[s&&{p:s,qty:souvenirs},c&&{p:c,qty:centers}].filter(Boolean);if(lines.some(x=>!known(x.p))){unknown++;if(pending.length<8)pending.push({lines,total:lines.filter(x=>known(x.p)).reduce((n,x)=>n+x.p.retail*x.qty,0)});continue}let total=lines.reduce((n,x)=>n+x.p.retail*x.qty,0);if(!Number.isSafeInteger(total))continue;let v={lines,total};if(!cheapest||total<cheapest.total)cheapest=v;if(!budget||total<=budget)fits.push(v)}
  fits.sort((a,b)=>a.total-b.total);return {fits:fits.slice(0,8),unknown,pending,cheapest};
 }
 function parseBudget(s){let m=String(s).trim().match(/^\$?\s*(\d{1,12}(?:\.\d{3})*)(?:,(\d{1,2}))?\s*$/);if(!m)return null;let n=Math.round((Number(m[1].replace(/\./g,''))+Number('0.'+(m[2]||'0')))*100);return Number.isSafeInteger(n)&&n>=0?n:null;}
@@ -37,3 +37,4 @@ function mount({bottom,log,input,ask,products,add,quote,images}){
 async function signature(src){let img=new Image();img.src=src;await img.decode();let c=document.createElement('canvas');c.width=c.height=12;let ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,12,12);ctx.drawImage(img,0,0,12,12);let d=ctx.getImageData(0,0,12,12).data;return Array.from(d).filter((_,i)=>i%4!==3)}
 const api={plans,parseBudget,sheet,pdf,mount,money};if(typeof module!=='undefined'&&module.exports)module.exports=api;else window.MascazzinitoPro=api;
 })();
+

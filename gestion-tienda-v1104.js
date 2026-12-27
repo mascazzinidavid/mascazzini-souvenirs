@@ -1,11 +1,11 @@
 (async()=>{
  const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
- const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js','tienda-experiencia-v1312.js','modern-v200.js']);
+ const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js','tienda-experiencia-v1312.js','modern-v200.js','motor-v1101.js','mascazzinito-pro-v1029.js']);
  scripts.push('tienda-experiencia-v1312.js');
- const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1312':'1190');
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1313':'1190');
  if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
 
- const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1312';document.head.append(extraCSS);
+ const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1313';document.head.append(extraCSS);
  for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=scriptURL(src);document.head.append(l)}
 
  const cfg=window.MS_CLOUD||{};
