@@ -1,9 +1,11 @@
 (async()=>{
  const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
- const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js']);
- const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1308':'1190');
+ const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js','tienda-experiencia-v1312.js','modern-v200.js']);
+ scripts.push('tienda-experiencia-v1312.js');
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1312':'1190');
  if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
 
+ const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1312';document.head.append(extraCSS);
  for(const src of scripts){let l=document.createElement('link');l.rel='preload';l.as='script';l.href=scriptURL(src);document.head.append(l)}
 
  const cfg=window.MS_CLOUD||{};
@@ -36,7 +38,7 @@
  await Promise.all([catalog(),account()]);
  for(const p of DATA.products){p.wholesale=null;p.reseller=null;if(window.MS_TRADE_VISIBLE)Object.assign(p,window.MS_DISCOUNTS.prices(p.retail));}
 
- for(const src of scripts){await new Promise(resolve=>{const s=document.createElement('script');s.src=scriptURL(src);s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)});}
+ await Promise.all(scripts.map(src=>new Promise(resolve=>{const s=document.createElement('script');s.src=scriptURL(src);s.async=false;s.onload=resolve;s.onerror=()=>{console.error('Error de carga:',src);let n=document.createElement('p');n.setAttribute('role','alert');n.textContent='No se pudo cargar una función de la tienda. Recargá la página antes de enviar un pedido.';document.querySelector('main')?.prepend(n);resolve() };document.body.append(s)})));
  document.dispatchEvent(new Event('ms-store-ready'));
  if(window.MS_TRADE_VISIBLE){const n=document.createElement('aside');n.className='ms1308-account-note';n.setAttribute('role','status');
  const text=document.createElement('span');text.textContent=window.MS_TRADE_APPROVED?'Precios por unidad · Mayorista −10% desde $100.000 · Revendedor −25% desde $250.000.':'Cuenta en revisión · Ya podés consultar los 3 precios. Los descuentos se habilitan al aprobar tu cuenta.';
