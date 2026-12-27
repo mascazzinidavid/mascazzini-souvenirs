@@ -2,7 +2,10 @@
  const scripts=JSON.parse(document.getElementById('ms-store-scripts').textContent);
  const revised=new Set(['tienda-v1027.js','compra-v1101.js','comercio-v300-v1027.js','inicio-commerce-v1147.js','lanzamiento-v1155-cliente.js','tienda-experiencia-v1312.js','modern-v200.js','motor-v1101.js','mascazzinito-pro-v1029.js']);
  scripts.push('tienda-experiencia-v1312.js');
- const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1314':'1190');
+ const guided=/\/(eventos|compra-pro)\.html$/.test(location.pathname);
+ if(guided){scripts.push('motor-comercial-v1315.js','planificador-v1315.js');revised.add('motor-comercial-v1315.js');revised.add('planificador-v1315.js');const css=document.createElement('link');css.rel='stylesheet';css.href='comercial-v1315.css?v=1315';document.head.append(css)}
+ 
+ const scriptURL=src=>src+(src.includes('?')?'&':'?')+'build='+(revised.has(src.split('?')[0])?'1315':'1190');
  if(!document.querySelector('link[href^="tienda-v1308.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='tienda-v1308.css?v=1308';document.head.append(css);}
 
  const extraCSS=document.createElement('link');extraCSS.rel='stylesheet';extraCSS.href='tienda-v1312.css?v=1314';document.head.append(extraCSS);
