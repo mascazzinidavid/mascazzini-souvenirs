@@ -1,0 +1,24 @@
+/* Gestión comercial 13.0.7 — priorizar acciones cotidianas */
+body.v11-private #tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+body.v11-private #tabs .ms-inbox-mainnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.v11-private #tabs .ms-inbox-mainnav button{min-height:45px;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+body.v11-private #tabs .ms-inbox-mainnav button[aria-pressed=true]{background:#ad1724;border-color:#ad1724;color:white}
+body.v11-private #tabs .ms-inbox-advanced{padding:12px 14px;border:1px solid #ddd4c5;border-radius:12px;background:#faf7f0}
+body.v11-private #tabs .ms-inbox-advanced summary,.ms-inbox-legacy summary{cursor:pointer;font-weight:700}
+body.v11-private #tabs .ms-inbox-groupgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:12px}
+.ms-inbox-legacy{font-size:13px;margin-bottom:12px}.ms-inbox-legacy p{margin:6px 0}
+.ms-inbox{min-width:0}.ms-inbox-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ms-inbox-stat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:84px;text-align:left;border:1px solid #e5d6b2;background:#fffaef;color:#31271d}
+.ms-inbox-stat strong{font-size:25px;line-height:1.1;font-weight:800;color:#a91c29}.ms-inbox-stat span{font-size:13px;font-weight:650;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.ms-inbox-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 10px}.ms-inbox-tabs button{flex:1 1 auto;min-height:44px}.ms-inbox-tabs button[aria-pressed=true]{background:#a91827;color:white;border-color:#a91827}
+.ms-inbox-toolbar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.ms-inbox-notice{font-size:13px;line-height:1.45;overflow-wrap:anywhere;color:inherit}
+.ms-inbox-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.45fr);gap:8px;margin-bottom:12px}.ms-inbox-filters input,.ms-inbox-filters select{font-size:16px;min-height:44px}
+.ms-inbox-list{display:grid;gap:8px}.ms-inbox-card{border:1px solid #e4dfd3;border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
+.ms-inbox-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.ms-inbox-card-head strong{font-size:17px}.ms-inbox-state{background:#fff1c6;color:#684609;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;text-align:center;max-width:50%;flex-shrink:0}
+.ms-inbox-card p{margin:6px 0 9px;line-height:1.45}.ms-inbox-card details{margin:8px 0}.ms-inbox-card summary{cursor:pointer;font-weight:650}
+.ms-inbox-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.ms-inbox-actions button{min-height:44px;max-width:100%;white-space:normal}.ms-inbox-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-inbox-review label{margin:0}.ms-inbox-review input,.ms-inbox-review select{font-size:16px}.ms-inbox-review input[type=checkbox]{width:20px;height:20px}
+.ms-inbox-quote{padding:12px;background:#fff9e8;border:1px solid #ddd2b6;border-radius:10px;grid-column:1/-1;color:#34291c}.ms-inbox-quote strong{font-size:20px}.ms-inbox-quote details{margin-top:7px}
+.ms-inbox-review+button{margin-right:6px;margin-top:12px}
+body.dark .ms-inbox-advanced{background:#292929;border-color:#59534a}body.dark .ms-inbox-card{border-color:#555}body.dark .ms-inbox-stat{background:#302a1c;border-color:#61583e;color:#fff}body.dark .ms-inbox-stat strong{color:#ffe176}
+@media(max-width:600px){body.v11-private #tabs .ms-inbox-mainnav{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-inbox-stats{gap:5px}.ms-inbox-stat{padding:9px 7px;min-height:77px}.ms-inbox-stat strong{font-size:22px}.ms-inbox-stat span{font-size:11px}.ms-inbox-filters,.ms-inbox-review{grid-template-columns:1fr}.ms-inbox-tabs button{flex:1 1 43%;padding:9px 7px;font-size:13px}.ms-inbox-card{padding:11px}}

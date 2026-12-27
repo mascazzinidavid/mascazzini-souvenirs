@@ -19,7 +19,20 @@ function checkout(){
  const submit=e('button','Continuar a WhatsApp','btn primary ms-simple-continue');submit.type='submit';
  const info=e('p','Sin cobro online. Al continuar, podrás revisar y enviar el mensaje en WhatsApp. Precio final, disponibilidad y entrega a confirmar.','ms55-muted');
  const privacy=link('Privacidad de tus datos','privacidad.html','ms55-textlink');
- form.append(submit,info,privacy);const status=notice(form,'');let prepared=null,fingerprint='',stale=false;
+ const direct=window.MS_TRADE_APPROVED&&window.MSCommercial1307?btn('Enviar solicitud comercial',sendDirect,'btn primary ms-simple-continue'):null;
+ if(direct){submit.className='btn outline ms-simple-continue';form.append(direct);info.textContent='Enviá tu solicitud a la bandeja comercial o coordiná por WhatsApp. No se realiza ningún cobro. No envíes el mismo pedido por ambas vías.'}
+ form.append(submit,info,privacy);const status=notice(form,'');let prepared=null,fingerprint='',stale=false,tradePrepared=null,tradeFingerprint='',tradeBusy=false,tradeSent=false;
+ async function sendDirect(){
+  if(!direct||stale||tradeBusy||tradeSent||!form.reportValidity())return;
+  try{
+   const snapshot=current(),q=quote();if(!q.missing&&q.base<DATA.settings.wholesale)throw Error('El pedido no alcanza el mínimo comercial. Podés continuar por WhatsApp.');
+   const signature=JSON.stringify(snapshot);if(!tradePrepared||tradeFingerprint!==signature){tradePrepared=M.make({id:mkid(),created:new Date().toISOString(),today:day(),customer:snapshot.customer,rows:bag,products,approved:true,settings:DATA.settings});tradeFingerprint=signature;}
+   tradeBusy=true;direct.disabled=submit.disabled=true;form.inert=true;form.setAttribute('aria-busy','true');status.textContent='Enviando solicitud comercial…';
+   const ref=await MSCommercial1307.send(tradePrepared);tradeSent=true;actions.replaceChildren(e('h2','¡Solicitud recibida!'),e('div',ref,'ms55-code'),e('p','El taller la revisará. Consultá el estado desde tu cuenta; todavía no es una compra confirmada.'),link('Ver mis pedidos','portal-mayorista.html?pedidos=1','btn primary'),link('Volver al catálogo','catalogo.html'));actions.hidden=false;
+   if(keep.checked)remember(tradePrepared);status.textContent='Solicitud enviada. No vuelvas a enviarla por WhatsApp.';actions.scrollIntoView({block:'nearest'});
+  }catch(err){status.textContent=err.message||'No se pudo verificar la recepción. Reintentá con los mismos datos.'}
+  finally{tradeBusy=false;form.inert=false;form.removeAttribute('aria-busy');direct.disabled=submit.disabled=stale||tradeSent;}}
+
  const quote=()=>M.quote(bag,products,window.MS_TRADE_APPROVED,DATA.settings);
  function display(){
   summary.replaceChildren(e('h2','Tu pedido'));
@@ -31,15 +44,15 @@ function checkout(){
    if(q.tier!=='retail')summary.append(e('p','Precio comercial calculado según el mínimo del pedido.','ms55-muted'));
    const detail=e('details'),ul=e('ul',null,'ms55-lines');detail.append(e('summary','Ver productos y cantidades'));
    for(const l of q.lines){const li=e('li'),left=e('div');left.append(e('strong',l.qty+' × '+l.name),e('small',l.sku+(l.unit===null?'':' · '+M.money(l.unit)+' c/u')),...(l.size?[e('small',l.size)]:[]),...(l.note?[e('small',l.note)]:[]));li.append(left,e('b',l.subtotal===null?'A consultar':M.money(l.subtotal)));ul.append(li)}
-   detail.append(ul);summary.append(detail,link('Editar carrito','bolsa.html','ms55-edit'));submit.disabled=stale;
-  }catch(err){summary.append(e('p',err.message),link('Revisar mi carrito','bolsa.html'));submit.disabled=true;}
+   detail.append(ul);summary.append(detail,link('Editar carrito','bolsa.html','ms55-edit'));submit.disabled=stale||tradeBusy||tradeSent;if(direct)direct.disabled=submit.disabled;
+  }catch(err){summary.append(e('p',err.message),link('Revisar mi carrito','bolsa.html'));submit.disabled=true;if(direct)direct.disabled=true;}
  }
- function invalidate(){if(prepared){prepared=null;fingerprint='';actions.hidden=true;status.textContent='Los datos cambiaron. Volvé a continuar.'}}
+ function invalidate(){if(tradeSent)return;if(prepared){prepared=null;fingerprint='';actions.hidden=true;status.textContent='Los datos cambiaron. Volvé a continuar.'}}
  form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);display();
  function current(){return {customer:{payment:'A coordinar',phone:'',...Object.fromEntries(Object.entries(names).map(([k,n])=>[k,n.value]))},bag:JSON.stringify(bag),quote:JSON.stringify(quote())}}
  function validPrepared(){try{if(stale||!prepared||JSON.stringify(current())!==fingerprint){invalidate();display();throw Error('El pedido cambió. Revisalo y volvé a continuar.')}return true}catch(err){status.textContent=err.message;return false}}
  form.onsubmit=ev=>{
-  ev.preventDefault();if(stale||!form.reportValidity())return;
+  ev.preventDefault();if(stale||tradeBusy||tradeSent||!form.reportValidity())return;
   if(prepared&&validPrepared()){actions.querySelector('a.ms55-wa:not([aria-disabled=true])')?.click();return}
   try{
    const snapshot=current(),r=M.make({id:mkid(),created:new Date().toISOString(),today:day(),customer:snapshot.customer,rows:bag,products,approved:window.MS_TRADE_APPROVED,settings:DATA.settings}),message=M.message(r),short=encodeURIComponent(message).length>6000;
@@ -64,7 +77,7 @@ function checkout(){
    actions.scrollIntoView({behavior:'auto',block:'nearest'});
   }catch(err){status.textContent=err.message;}
  };
- window.addEventListener('storage',ev=>{if(ev.key==='ms-quote-v07'||ev.key===null){stale=true;status.textContent='El carrito cambió en otra pestaña. Recargá antes de continuar.';submit.disabled=true;actions.hidden=true;prepared=null;}});
+ window.addEventListener('storage',ev=>{if(ev.key==='ms-quote-v07'||ev.key===null){stale=true;status.textContent='El carrito cambió en otra pestaña. Recargá antes de continuar.';submit.disabled=true;if(direct)direct.disabled=true;if(!tradeSent)actions.hidden=true;prepared=null;}});
  const target=document.getElementById('bagcount');if(target)new MutationObserver(()=>{invalidate();display()}).observe(target,{childList:true,subtree:true});
 }
 function tracking(){let root=document.querySelector('#ms55-tracking');if(!root)return;let code=input('text','MS-…');code.maxLength=27;code.autocapitalize='characters';let status=notice(root,'');let form=e('form',null,'ms55-inline');form.append(label('Código de referencia',code));let send=e('button','Consultar por WhatsApp','btn primary');send.type='submit';form.append(send);root.append(e('h2','Consultá tu pedido por WhatsApp'),e('p','El taller te informa el estado y la fecha de entrega. Si tenés el código del pedido, ingresalo acá.'),form);form.onsubmit=ev=>{ev.preventDefault();let id=code.value.trim().toUpperCase();if(!/^MS-[A-F0-9]{24}$/.test(id)){status.textContent='Ingresá una referencia válida generada en la solicitud.';return;}if(!/^\d{10,15}$/.test(phone())){status.textContent='WhatsApp no configurado.';return}window.open(waLink('Hola Mascazzini, ¿me pueden informar sobre mi solicitud '+id+'?'),'_blank','noopener,noreferrer');status.textContent='Consulta preparada. Enviá el mensaje para pedir información.';};let history=e('section',null,'ms55-history');root.append(link('Consultar sin código',waLink('Hola Mascazzini, quisiera saber cómo va mi pedido. Les paso mi nombre y el modelo.')),history);function draw(){history.replaceChildren(e('h3','Referencias guardadas en este dispositivo'));let rows=read();if(!rows.length){history.append(e('p','No hay referencias guardadas.'));return}for(let r of rows){let card=e('div',null,'ms55-history-row'),info=e('div');info.append(e('strong',r.id),e('small',`${r.today} · ${r.units} unidades · ${r.missing===r.models?'A cotizar':M.money(r.knownCents)}${r.missing&&r.missing!==r.models?' + cotización':''}`));card.append(info,btn('Consultar',()=>{code.value=r.id;code.focus()}),btn('Quitar',()=>{try{localStorage.setItem(K,JSON.stringify(read().filter(x=>x.id!==r.id)));draw()}catch{status.textContent='No se pudo quitar la referencia.'}}));history.append(card)}history.append(btn('Borrar historial',()=>{if(confirm('¿Borrar todas las referencias de este navegador?')){try{localStorage.removeItem(K);draw()}catch{status.textContent='No se pudo borrar el historial.'}}}));}draw();}
